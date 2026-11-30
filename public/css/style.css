@@ -977,6 +977,10 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .rules-scene, .rules-top, .rules-boards { grid-template-columns: minmax(0, 1fr); }
   .rules-board, .rules-box { min-height: 90px; }
   .rules-scene { padding-bottom: 180px; }
+  /* Rules and meters first, so she sees the meter move as she pins a rule. */
+  .rules-boards { order: 1; }
+  .rules-class { order: 2; }
+  .rules-game { order: 3; }
 }
 
 /* ---------- Mascot ---------- */

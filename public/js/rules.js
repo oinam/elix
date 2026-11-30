@@ -43,7 +43,7 @@ const SILLY = Object.keys(RULES).filter((k) => !RULES[k].good);
 const KIDS = [
   { name: 'Aditi', face: '👧' },
   { name: 'Arjun', face: '👦' },
-  { name: 'Fatima', face: '🧕' },
+  { name: 'Fatima', face: '👧' },
   { name: 'Joel', face: '🧒' },
   { name: 'Nima', face: '👧' },
   { name: 'Rohan', face: '👦' },
@@ -111,6 +111,7 @@ function ruleCard(key) {
 }
 
 function fillBox() {
+  drag.cancel(); // a card picked up before is about to be replaced
   boardEl.querySelectorAll('[data-rule]').forEach((el) => { if (el !== mineEl) el.remove(); });
   boxEl.replaceChildren(...GOOD.map(ruleCard));
   $('maker-slot').append(mineEl);
@@ -331,7 +332,7 @@ function whyNot(piece, spot) {
   return null;
 }
 
-createDrag({
+const drag = createDrag({
   root: sceneEl,
   pieces: '[data-piece]',
   spots: '[data-spot]',
