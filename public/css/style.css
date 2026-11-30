@@ -45,6 +45,14 @@
   --lamp: #ff5a5f; /* the red light on a voting machine */
   --evm: #e9eef2; /* the voting machine's gray-white case */
   --evm-ink: #22303d;
+  --map-land: #2e3f37; /* the long walk: a schematic map */
+  --map-sea: #2a6f97;
+  --map-river: #5fb4e6;
+  --map-mountain: #8a7b6b;
+  --map-snow: #eef4f8;
+  --grass-lush: #4fbf6a;
+  --grass-thin: #c2c25a;
+  --grass-dry: #a8865a;
   --radius: 22px;
   --line: 3px;
   font-family: "Nunito Variable", Nunito, "Trebuchet MS", system-ui, sans-serif;
@@ -73,6 +81,14 @@
   --lamp: #e5383b;
   --evm: #f1f4f7;
   --evm-ink: #22303d;
+  --map-land: #f3e6c4;
+  --map-sea: #7cc3e8;
+  --map-river: #3f9fd8;
+  --map-mountain: #b39b80;
+  --map-snow: #ffffff;
+  --grass-lush: #6cd383;
+  --grass-thin: #dcd77a;
+  --grass-dry: #c9a878;
 }
 
 * { box-sizing: border-box; }
@@ -1333,6 +1349,85 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .historytimeline-scene { grid-template-columns: minmax(0, 1fr); grid-template-areas: "numbers" "tray" "board"; }
   .historytimeline-tray { position: static; }
   .historytimeline-ticks span:nth-child(2n) { display: none; }
+}
+
+/* ---------- migration (Social Science) ---------- */
+
+.migration-scene { align-items: flex-start; }
+.migration-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; width: 100%;
+  padding: 8px 14px; border-radius: 16px; font-weight: 800;
+}
+.migration-herd-tag { cursor: pointer; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--orange); color: var(--pill-ink); }
+.migration-grass { display: inline-flex; align-items: center; gap: 6px; }
+.migration-meter {
+  display: inline-block; width: 70px; height: 14px; border: 2px solid var(--ink); border-radius: 6px;
+  background: linear-gradient(90deg, var(--grass-lush) calc(var(--level, 1) * 100%), var(--surface-2) 0);
+}
+.migration-meter[data-grass="0"] { background: var(--grass-dry); }
+.migration-meter[data-grass="1"] { background: linear-gradient(90deg, var(--grass-thin) calc(var(--level, 1) * 100%), var(--surface-2) 0); }
+.migration-gen { color: var(--accent); }
+.migration-era { color: var(--muted); }
+
+.migration-map {
+  position: relative; flex: none;
+  width: min(100%, calc((100vh - 310px) * 10 / 7)); aspect-ratio: 10 / 7;
+  background: var(--map-land); overflow: hidden; border-radius: 18px;
+}
+.migration-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.migration-steppe { fill: var(--grass-lush); opacity: .35; }
+.migration-sea { fill: var(--map-sea); stroke: var(--ink); stroke-width: .3; }
+.migration-river { fill: none; stroke: var(--map-river); stroke-width: .8; stroke-linecap: round; }
+.migration-mountain { fill: var(--map-mountain); stroke: var(--ink); stroke-width: .3; stroke-linejoin: round; }
+.migration-snow { fill: var(--map-snow); }
+.migration-trail { fill: none; stroke: var(--accent); stroke-width: .7; stroke-dasharray: 1.6 1.2; stroke-linecap: round; }
+
+.migration-label {
+  position: absolute; transform: translate(-50%, -50%);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  background: var(--overlay); color: var(--text); font-size: .85rem; font-weight: 800;
+}
+.migration-label[data-part] { cursor: pointer; border: 2px solid var(--ink); }
+.migration-end { transform: translate(-100%, -50%); }
+.migration-scale {
+  position: absolute; left: 8px; bottom: 6px; font-size: .75rem; font-weight: 800; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .5px;
+}
+
+.migration-patch {
+  position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; padding: 0;
+  border: var(--line) solid var(--ink); border-radius: 50%;
+  background: var(--grass-lush); box-shadow: 0 3px 0 var(--ink);
+  font-size: 1.4rem; cursor: pointer;
+}
+.migration-patch[data-grass="1"] { background: var(--grass-thin); }
+.migration-patch[data-grass="0"] { background: var(--grass-dry); }
+.migration-patch.visited { background: var(--grass-dry); opacity: .6; }
+.migration-peak { background: var(--map-snow); }
+.migration-herd {
+  position: absolute; z-index: 2; width: 52px; height: 44px; margin: -22px 0 0 -26px; padding: 0;
+  border: var(--line) solid var(--ink); border-radius: 14px;
+  background: var(--orange); box-shadow: 0 3px 0 var(--ink);
+  font-size: 1.15rem; line-height: 1; letter-spacing: -2px;
+}
+.migration-herd[data-grass="0"] { background: var(--yellow); }
+
+.migration-meet { width: 100%; max-width: 640px; padding: 12px 16px; font-size: 1.05rem; }
+.migration-meet[hidden], .migration-word[hidden] { display: none; }
+.migration-meet p { margin: 0 0 10px; }
+.migration-word { padding: 8px 12px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--surface-2); }
+.flat-stage.paused .migration-map { opacity: .8; }
+
+@media (max-width: 820px) {
+  .lesson-scene.migration-scene { padding-bottom: 190px; }
+  .migration-map .migration-locals { left: 22% !important; top: 84% !important; } /* clear of the rivers label */
+  .migration-map { width: 100%; aspect-ratio: 10 / 12; }
+  .migration-bar { gap: 6px 12px; font-size: .95rem; }
+  .migration-label { font-size: .68rem; padding: 1px 5px; }
+  .migration-label[data-part] { border-width: 1.5px; }
+  .migration-patch { width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 1.1rem; }
+  .migration-herd { width: 44px; height: 36px; margin: -18px 0 0 -22px; font-size: .95rem; }
+  .migration-scale { font-size: .6rem; }
 }
 
 /* ---------- Mascot ---------- */

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The long walk · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-6.html" aria-label="Back to Unit 6">←<span class="wide-only">&nbsp;Unit 6</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🗺️ </span>The long walk</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene migration-scene" id="scene">
+        <div class="migration-bar chunky" aria-live="polite">
+          <span class="migration-herd-tag" data-part="herd">🐄🐎 Your herd</span>
+          <span class="migration-grass" id="grass-read">Grass here: <b id="grass-word">green</b> <i class="migration-meter" id="grass-meter"></i></span>
+          <span class="migration-gen" id="gen">Generation 1</span>
+          <span class="migration-era" id="era">Long ago, on the grasslands</span>
+        </div>
+
+        <div class="migration-map chunky" id="map">
+          <svg class="migration-art" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+            <path class="migration-steppe" d="M2 4 C20 1 50 2 64 6 C66 14 60 24 46 24 C30 25 10 25 2 22 Z"/>
+            <ellipse class="migration-sea" cx="14" cy="36" rx="10" ry="5.5"/>
+            <path class="migration-sea" d="M33 27 C37 26 39 30 38 36 C38 42 40 46 36 49 C33 50 32 45 33 40 C34 35 30 30 33 27 Z"/>
+            <path class="migration-river" d="M66 52 C67 58 66 63 68 70"/>
+            <path class="migration-river" d="M69 51 C70 57 70 62 71 70"/>
+            <path class="migration-river" d="M72 50 C73 56 72 62 74 70"/>
+            <path class="migration-river" d="M75 49 C76 55 76 61 76 70"/>
+            <path class="migration-river" d="M78 48 C79 54 78 60 79 70"/>
+            <path class="migration-river" d="M81 47 C82 53 81 60 82 70"/>
+            <path class="migration-river" d="M84 46 C84 52 84 59 85 70"/>
+            <path class="migration-river" d="M86 44 C90 50 95 56 100 64"/>
+            <path class="migration-mountain" d="M44.0 64.0 L48.0 57.0 L52.0 64.0 Z M47.8 60.2 L51.8 53.2 L55.8 60.2 Z M51.6 56.4 L55.6 49.4 L59.6 56.4 Z M55.4 52.6 L59.4 45.6 L63.4 52.6 Z M66.8 41.2 L70.8 32.2 L74.8 41.2 Z M70.6 37.4 L74.6 28.4 L78.6 37.4 Z M74.4 33.6 L78.4 24.6 L82.4 33.6 Z M78.2 29.8 L82.2 22.8 L86.2 29.8 Z M82.0 26.0 L86.0 19.0 L90.0 26.0 Z"/>
+            <path class="migration-snow" d="M69.5 35.1 L70.8 32.2 L72.1 35.1 Z M73.3 31.3 L74.6 28.4 L75.9 31.3 Z M77.1 27.5 L78.4 24.6 L79.7 27.5 Z"/>
+            <polyline class="migration-trail" id="trail" points=""/>
+          </svg>
+
+          <span class="migration-label migration-steppe-label" data-part="steppe" style="left: 30%; top: 6%">Grasslands (steppes)</span>
+          <span class="migration-label" style="left: 14%; top: 51%">Black Sea</span>
+          <span class="migration-label" style="left: 38%; top: 75%">Caspian Sea</span>
+          <span class="migration-label" style="left: 50%; top: 59%">Central Asia</span>
+          <span class="migration-label migration-end" data-part="pass" style="left: 98%; top: 20%">Mountains (Hindu Kush)</span>
+          <span class="migration-label migration-locals" data-part="locals" style="left: 30%; top: 93%">🏘️ People already here</span>
+          <span class="migration-label" data-part="rivers" style="left: 66%; top: 93%">Land of seven rivers</span>
+          <span class="migration-label migration-end" data-part="plain" style="left: 98%; top: 61%">Ganga plains</span>
+          <span class="migration-scale">Not to scale</span>
+
+          <button class="migration-patch" data-spot="0" style="left: 13%; top: 20%" aria-label="Grassland, west"></button>
+          <button class="migration-patch" data-spot="1" style="left: 37%; top: 20%" aria-label="Grassland, east"></button>
+          <button class="migration-patch" data-spot="2" style="left: 52%; top: 44%" aria-label="Central Asia"></button>
+          <button class="migration-patch" data-spot="3" style="left: 64.5%; top: 65%" aria-label="Mountain pass"></button>
+          <button class="migration-patch migration-peak" data-spot="peak" style="left: 76%; top: 45%" aria-label="Snowy peaks">❄️</button>
+          <button class="migration-patch" data-spot="4" style="left: 76%; top: 80%" aria-label="Land of seven rivers"></button>
+          <button class="migration-patch" data-spot="5" style="left: 93%; top: 80%" aria-label="Ganga plains"></button>
+
+          <button class="migration-herd" data-piece="herd" id="herd" aria-label="The herd: drag it to fresh grass">🐄🐎</button>
+        </div>
+
+        <section class="migration-meet chunky" id="meet" hidden aria-label="Meeting the people already here">
+          <p><b>People already live by the seven rivers.</b> They farm, and their families once built the great Indus cities. What can the two groups learn from each other?</p>
+          <div class="buttons">
+            <button class="btn press" id="give-horse">🐎 Show them horses</button>
+            <button class="btn press" id="get-plough">🌾 Learn their plough</button>
+          </div>
+          <p class="migration-word" id="word" hidden>The word for plough in the Vedas is <b><i>langala</i></b>. Historians think it came from a language already spoken here!</p>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Lead the herd</span></h2>
+        <p class="sub">You’re a herder, long ago. Your cattle and horses eat grass, and when it dries up, you must find more. Drag the herd to the next green patch (or tap the herd, then tap the patch).</p>
+        <div class="buttons">
+          <button class="btn big press" id="season">☀️ Next dry season</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Start again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">Herds follow the grass. What if the grass never dried up?</p>
+        <div class="buttons">
+          <button class="btn press" id="rule-dry" aria-pressed="true">🌾 Grass dries</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="move">Drag the herd to <b>fresh green grass</b>.</li>
+          <li data-challenge="stay">Try to leave while the grass is <b>still green</b>. What do the herders say?</li>
+          <li data-challenge="pass">Get through the mountains, by the <b>pass</b>.</li>
+          <li data-challenge="rivers">Reach the <b>land of seven rivers</b> (Sapta Sindhu).</li>
+          <li data-challenge="mix">Meet the <b>people already living there</b>, and learn from each other.</li>
+          <li data-challenge="plain">Move on to the <b>Ganga plains</b>.</li>
+          <li data-challenge="nodry">Switch off <b>Grass dries</b>. Do the herders still move?</li>
+          <li data-challenge="parts">Tap all <b>6 parts</b> of the map to learn about them. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li><b>“Aryan”</b> is a name for a group of languages, and the people who spoke them. It isn’t a race.</li>
+          <li>Historians think these herders came from the <b>grasslands (steppes)</b> north of the Black and Caspian Seas.</li>
+          <li>It wasn’t one trip. Small groups moved a little at a time, over <b>many generations</b>.</li>
+          <li>They came through <b>passes</b> in the northwest mountains (Hindu Kush), not over the Himalayas.</li>
+          <li>Historians think they brought <b>horses</b> and <b>horse-drawn chariots</b>, which were rare in India before.</li>
+          <li>People already lived here. The great <b>Indus cities</b> began to fade about 1900 BCE, but their people and villages stayed.</li>
+          <li>Historians still discuss the details, and keep checking new clues: old <b>words</b>, <b>pots</b>, and <b>bones</b>.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/migration.js"></script>
+</body>
+</html>
