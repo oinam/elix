@@ -42,6 +42,9 @@
   --stage-bg: #0b2233; /* read by js/scene.js */
   --dough: #e8c387;
   --eyepiece-bg: #03070b; /* the dark around the view in a microscope */
+  --lamp: #ff5a5f; /* the red light on a voting machine */
+  --evm: #e9eef2; /* the voting machine's gray-white case */
+  --evm-ink: #22303d;
   --radius: 22px;
   --line: 3px;
   font-family: "Nunito Variable", Nunito, "Trebuchet MS", system-ui, sans-serif;
@@ -67,6 +70,9 @@
   --stage-bg: #cfe8f2;
   --dough: #f6dca8;
   --eyepiece-bg: #26313b;
+  --lamp: #e5383b;
+  --evm: #f1f4f7;
+  --evm-ink: #22303d;
 }
 
 * { box-sizing: border-box; }
@@ -460,6 +466,89 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   font-size: .95rem; font-weight: 700; text-decoration: underline; cursor: pointer;
 }
 
+/* ---------- 2D lesson pages (Social Science) ---------- */
+
+.flat-stage { background: var(--stage-bg); }
+.booth-scene {
+  position: absolute; inset: 0; overflow-y: auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr;
+  align-items: start; gap: 14px; padding: 14px 14px 140px;
+}
+.queue {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+  min-height: 48px; padding: 4px 12px; border-radius: 999px;
+  border: 2px solid var(--ink); background: var(--overlay);
+  font-size: 1.7rem; line-height: 1;
+}
+.queue-empty { font-size: 1rem; font-weight: 800; color: var(--muted); }
+.desk, .booth { position: relative; padding: 14px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.voter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.voter-face { font-size: 3rem; line-height: 1; white-space: nowrap; }
+.voter.empty .voter-face { opacity: .5; }
+.id-card, .finger, .control-unit, .ballot-unit, .vvpat, .screen { cursor: pointer; }
+.id-card {
+  display: flex; flex-direction: column; min-width: 96px; padding: 6px 10px;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--blue); color: var(--pill-ink);
+  transform: rotate(-2deg);
+}
+.id-title { font-size: .75rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+.finger { position: relative; display: grid; place-items: center; width: 52px; height: 52px; font-size: 2.2rem; }
+.finger.inked::after {
+  content: ''; position: absolute; top: 4px; left: 50%; width: 9px; height: 15px; margin-left: -4px;
+  border-radius: 5px; background: var(--purple); border: 2px solid var(--ink);
+}
+.desk-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.unit-label { display: block; font-size: .8rem; font-weight: 900; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+.control-unit { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 4px; }
+.control-unit .btn { width: 100%; }
+.control-unit .btn.waiting { background: var(--yellow); color: var(--pill-ink); }
+
+.booth-who { position: absolute; top: 10px; right: 12px; font-size: 2.2rem; line-height: 1; }
+.evm { display: flex; flex-direction: column; gap: 10px; }
+.ballot-unit, .vvpat {
+  padding: 8px 10px; border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--evm); color: var(--evm-ink);
+}
+.ballot-unit .unit-label, .vvpat .unit-label { color: var(--evm-ink); opacity: .7; }
+.cand {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 10px;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--surface-2); color: var(--text);
+  font-weight: 800; cursor: pointer;
+}
+.cand:disabled { cursor: default; }
+.cand .lamp {
+  margin-left: auto; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--surface);
+}
+.cand.lit .lamp { background: var(--lamp); }
+.vvpat { min-height: 64px; }
+.slip {
+  display: inline-block; margin-top: 4px; padding: 4px 10px; border: 1px dashed var(--evm-ink);
+  background: var(--surface); color: var(--text); font-weight: 800; visibility: hidden;
+}
+.vvpat.show .slip { visibility: visible; }
+.screen {
+  padding: 8px 12px; border: 2px dashed var(--ink); border-radius: 12px;
+  background: var(--surface-2); font-weight: 800; text-align: center;
+}
+.screen[hidden] { display: none; }
+.booth.busy .screen { background: var(--yellow); color: var(--pill-ink); }
+.loud { padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--pink); color: var(--pill-ink); font-weight: 800; font-size: 1rem; }
+.loud[hidden] { display: none; }
+
+.results {
+  position: absolute; top: 70px; left: 50%; z-index: 3; width: min(360px, calc(100% - 28px));
+  transform: translateX(-50%) rotate(-1deg);
+  padding: 16px 18px; background: var(--info-bg);
+}
+.results[hidden] { display: none; }
+.results h3 { margin: 0 0 10px; color: var(--accent); font-size: 1.4rem; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr 28px; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 800; }
+.bar { height: 18px; width: calc(var(--share) * 100%); min-width: 4px; border: 2px solid var(--ink); border-radius: 6px; background: var(--blue); }
+.bar-row.won .bar { background: var(--yellow); }
+.tally { margin: 4px 0 10px; color: var(--muted); font-weight: 800; }
+.flat-stage.paused .booth-scene { opacity: .8; }
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {
@@ -524,4 +613,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .mascot { width: 80px; }
   .bubble { max-width: 180px; font-size: .95rem; margin-bottom: 40px; }
   .info { max-width: calc(100% - 28px); bottom: auto; top: 60px; }
+  /* A 2D lesson grows to fit, instead of a fixed 3D window. */
+  .explorer:has(.flat-stage) { grid-template-rows: auto auto auto; }
+  .flat-stage { min-height: 60vh; }
+  .booth-scene { position: static; grid-template-columns: minmax(0, 1fr); padding-bottom: 130px; }
 }

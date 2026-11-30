@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Science · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="../" aria-label="Back to Books">←<span class="wide-only">&nbsp;Books</span></a>
+      <h1><span aria-hidden="true">🌏 </span>Social Science</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--purple)">📖 Units</p>
+      <h2>Pick a unit.</h2>
+      <p>More units show up here as new chapters get added.</p>
+
+      <div class="cards">
+        <a class="card chunky" href="unit-3.html">
+          <span class="pill">Sneak peek</span>
+          <span class="tile" style="--tile: var(--yellow)" aria-hidden="true">📜</span>
+          <h3>Unit 3: Rights and Duties</h3>
+          <p>Why we need rules, and the big rulebook that gives every Indian rights and duties.</p>
+        </a>
+        <a class="card chunky" href="unit-5.html">
+          <span class="pill live">Play now!</span>
+          <span class="tile" style="--tile: var(--teal)" aria-hidden="true">🗳️</span>
+          <h3>Unit 5: Citizens and Civic Action</h3>
+          <p>You’re a citizen already! Look after your neighborhood, and see how an election works.</p>
+          <span class="pill stars" data-topics="elections" hidden></span>
+        </a>
+        <a class="card chunky" href="unit-6.html">
+          <span class="pill">Sneak peek</span>
+          <span class="tile" style="--tile: var(--orange)" aria-hidden="true">🐄</span>
+          <h3>Unit 6: The Vedic Age</h3>
+          <p>Who lived here long ago, how they farmed and ruled, and how we know.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const cello = createMascot(document.getElementById('mascot'));
+    cello.say(showStars() ? 'Welcome back! Ready for more?' : 'Pick a unit, and let’s explore people and places!', { ms: 0 });
+  </script>
+</body>
+</html>

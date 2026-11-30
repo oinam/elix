@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 5: Citizens and Civic Action · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="index.html" aria-label="Back to Social Science">←<span class="wide-only">&nbsp;Social Science</span></a>
+      <h1><span aria-hidden="true">🗳️ </span>Unit 5: Citizens and Civic Action</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic big-questions chunky">
+      <h2>Big questions</h2>
+      <ul class="facts">
+        <li>What makes you a <b>citizen</b>?</li>
+        <li>How can you look after your <b>neighborhood</b>?</li>
+        <li>How do people choose their leaders in an <b>election</b>?</li>
+      </ul>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--teal)">Part 1</p>
+      <h2>You are a citizen</h2>
+      <p>Home, school, city, state, country: you belong to all of them.</p>
+
+      <div class="cards">
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--teal)" aria-hidden="true">🎯</span>
+          <h3>Circles of citizenship</h3>
+          <p>Rings around you, each with a right and a duty.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--green)" aria-hidden="true">🛝</span>
+          <h3>Fix the neighborhood</h3>
+          <p>A broken swing, a blocked drain: whose job is it?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--purple)">Part 2</p>
+      <h2>Choosing leaders</h2>
+      <p>In a democracy, the people choose. Here’s how.</p>
+
+      <div class="cards">
+        <a class="card chunky" href="topics/elections.html">
+          <span class="pill live">Play now!</span>
+          <span class="tile" style="--tile: var(--purple)" aria-hidden="true">🗳️</span>
+          <h3>Election day</h3>
+          <p>Run a polling booth: check voters, ink fingers, and count the votes.</p>
+          <span class="pill stars" id="stars-elections" hidden></span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const cello = createMascot(document.getElementById('mascot'));
+    cello.say(showStars() ? 'Welcome back! Can you get every star in this unit?' : 'This unit is about you, the citizen, and how people choose their leaders!', { ms: 0 });
+  </script>
+</body>
+</html>

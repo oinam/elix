@@ -54,13 +54,18 @@ favicon.ico, favicon-*.png, apple-touch-icon.png, android-chrome-*.png
 oinam-logo.svg, oinam-logo-light.svg
                          The Oinam logo (dark mark, and the knockout version), from ~/dev/oinam.com
 index.html               Home: what ELIx is (after ELI5), and a card for each age (ELI10 so far)
-10/index.html            ELI10: the bookshelf (Science; Mathematics and Social Science coming)
+10/index.html            ELI10: the bookshelf (Science and Social Science; Mathematics coming)
 10/science/index.html    Science: its units (Units 4 to 7). Back goes to /10/
 10/science/unit-4.html   Unit 4: Organization in Systems. Topic cards in the book's order,
                          "Play now" or "Coming next". Every topic page's Back goes here
 10/science/unit-5.html   Unit 5: Transportation Systems in Living Things, the same way
 10/science/unit-6.html   Unit 6: Making Waves, Light and Sound, the same way
 10/science/unit-7.html   Unit 7: Earth’s Systems, the same way
+10/social-science/       Social Science, the same shape: index.html (Units 3, 5, and 6),
+                         unit-N.html, and topics/<name>.html. Its pages are 2D (HTML and
+                         SVG, no Three.js). Plan, lesson ideas, tone for history, and the
+                         facts the book gets wrong: docs/social-science.md. Live so far:
+                         topics/elections (Unit 5: run a polling booth)
 _redirects               Old /science/, /topics/, and /organisms/ links go to their
                          new homes under /10/science/ (301)
 css/style.css            All styles, shared by every page
@@ -88,7 +93,7 @@ js/materials.js          wet(params): a material with a thin shiny coat, for liv
                          (cells, organs, organisms)
 js/explorer.js           createExplorer(): tap-to-learn parts, labels, glow, info card,
                          self-ticking "Try this!" stars, Cello, Labels/Pause buttons;
-                         bindSlider(), bindToggle()
+                         re-exports bindSlider() and bindToggle() from js/controls.js
 js/cellparts.js          Shared 3D cell parts: blob shapes, nucleus (pores, nucleolus,
                          threads that coil into chromosomes), mitochondria, vacuoles,
                          centrioles, chloroplasts, ER, Golgi body, ribosomes
@@ -103,6 +108,11 @@ js/organs.js             Shared body shapes, each a smooth ball pushed into shap
                          brainGeometry(), and shaped(push) to make more;
                          createFigure(material) is a whole standing person. Used by the
                          body pages, and by sound, ear, systems, and plant-transport
+js/lesson.js             createLesson(): the 2D twin of createExplorer(), for pages drawn in
+                         HTML (Social Science). Cello, stars, the info card, Ask Cello;
+                         parts are elements with data-part="<key>". The stage has class
+                         flat-stage (it grows to fit on a phone)
+js/controls.js           bindSlider(), bindToggle() (no Three.js; explorer.js re-exports them)
 js/mascot.js             Cello the cell: createMascot(dock).say(text, { mood }), celebrate()
 js/voice.js              Cello’s voice: speak(text) plays a line’s clip (or the clips for its parts),
                          the 🔊 Voice toggle; voiceSentences() and voiceKey() are shared
@@ -147,7 +157,7 @@ js/<name>.js             That page's models, animation, and controls
 ### Voice and Ask Cello
 
 - Voice: `mise run voice` (`scripts/voice.mjs`) reads every sentence-like string in `public/js/`, and makes one ElevenLabs clip per line into `public/audio/`: a whole Cello line, or a whole tap-to-learn card (name, then text), so they flow. A line with a number or a name spliced in plays the stretches that have clips and skips the rest. It’s a dry run (counts lines and characters) until `ELEVENLABS_API_KEY` is set in `mise.local.toml`. The clips are committed; the site never calls ElevenLabs. Only topic pages speak (`createMascot(dock, { voice: true })` in `js/explorer.js`); the home, menu, and 404 pages stay quiet, and “Welcome back” is shown, not said. After changing any line, run `mise run voice` again: it only makes the new lines, and deletes clips nothing uses. The voice is Charlotte, from the ElevenLabs voice library (`ELEVENLABS_VOICE_ID` in `mise.toml`; changing it remakes every clip); “Cello” is said “Sello”.
-- Ask Cello: `worker/index.js` answers `POST /api/ask` with Claude Haiku 5.5 (`claude-haiku-5-5`), low effort, three short sentences at most, kept to the page’s topic. Limits: 5 questions a minute per visitor and 60 a minute for the site (`ratelimits` in `wrangler.jsonc`), and 200 characters a question. Without the key, the box doesn’t appear.
+- Ask Cello: `worker/index.js` answers `POST /api/ask` with Claude Haiku 5.5 (`claude-haiku-5-5`), low effort, three short sentences at most, kept to the page’s topic (science or social science; calm and fair on history and politics). Limits: 5 questions a minute per visitor and 60 a minute for the site (`ratelimits` in `wrangler.jsonc`), and 200 characters a question. Without the key, the box doesn’t appear.
 
 Menu pages (home, `/10/`, Science, the units, and 404) end with a contact footer (`.site-footer`): a mailto link to hi@oinam.com. The site is shared with her school and the neighbors’ kids. Topic pages are full-screen explorers and skip it.
 

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Election day · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-5.html" aria-label="Back to Unit 5">←<span class="wide-only">&nbsp;Unit 5</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🗳️ </span>Election day</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="booth-scene" id="scene">
+        <div class="queue" id="queue" aria-label="People waiting in line"></div>
+
+        <section class="desk chunky" aria-label="The polling officer’s desk">
+          <div class="voter" id="voter" aria-live="polite">
+            <span class="voter-face" id="voter-face" aria-hidden="true"></span>
+            <div class="id-card" data-part="card" id="id-card">
+              <span class="id-title">Voter ID</span>
+              <b id="voter-name"></b>
+              <span id="voter-age"></span>
+            </div>
+            <span class="finger" data-part="ink" id="finger" aria-label="Left pointer finger">☝️</span>
+          </div>
+          <div class="desk-buttons">
+            <button class="btn press" id="ink-btn">🖊️ Ink finger</button>
+            <button class="btn press" id="away-btn">🚫 Turn away</button>
+            <div class="control-unit" data-part="control">
+              <span class="unit-label">Control unit</span>
+              <button class="btn press" id="ballot-btn" disabled>🎛️ Ballot</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="booth chunky" id="booth" aria-label="The voting compartment">
+          <span class="booth-who" id="booth-who" aria-hidden="true"></span>
+          <div class="screen" data-part="screen" id="screen">🔒 Behind the screen</div>
+          <div class="loud" id="loud" hidden>😠 <span>“Vote for the Umbrella!”</span></div>
+          <div class="evm">
+            <div class="ballot-unit" data-part="ballot" id="ballot-unit">
+              <span class="unit-label">Ballot unit</span>
+              <button class="cand" data-cand="rocket" disabled><span aria-hidden="true">🚀</span> Rocket<i class="lamp"></i></button>
+              <button class="cand" data-cand="umbrella" disabled><span aria-hidden="true">☂️</span> Umbrella<i class="lamp"></i></button>
+              <button class="cand" data-cand="turtle" disabled><span aria-hidden="true">🐢</span> Turtle<i class="lamp"></i></button>
+            </div>
+            <div class="vvpat" data-part="vvpat" id="vvpat"><span class="unit-label">Paper slip</span><span class="slip" id="slip"></span></div>
+          </div>
+        </section>
+
+        <div class="results chunky" id="results" hidden></div>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Run the booth</span></h2>
+        <p class="sub">You’re the polling officer for Green Park. Check each voter, ink their finger, and press <b>Ballot</b> so they can vote once. Tap the ID card, the finger, or a part of the machine to learn its job.</p>
+        <div class="buttons">
+          <button class="btn big press" id="count" disabled>📊 Count the votes</button>
+          <button class="btn press" id="mock" aria-pressed="false">🧪 Mock poll</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 New election</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">Every rule is there for a reason. Turn one off, run the election, and count.</p>
+        <div class="buttons">
+          <button class="btn press" id="rule-ink" aria-pressed="true">🖊️ Ink on fingers</button>
+          <button class="btn press" id="rule-secret" aria-pressed="true">🔒 Secret vote</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--orange)">Who’s standing?</span></h2>
+        <ul class="facts">
+          <li><b>🚀 Rocket</b> (Ms. Rao): a new playground.</li>
+          <li><b>☂️ Umbrella</b> (Mr. Bhatt): a bigger office for himself.</li>
+          <li><b>🐢 Turtle</b> (Mrs. Das): clean drains and more trees.</li>
+        </ul>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="mock">Do a <b>Mock poll</b>: test every button before voting starts.</li>
+          <li data-challenge="ballot">Ink a voter’s finger and press <b>Ballot</b> so they can vote.</li>
+          <li data-challenge="young">Spot someone who’s <b>too young</b> to vote.</li>
+          <li data-challenge="inked">Catch someone who’s <b>already voted</b>.</li>
+          <li data-challenge="count">Let everyone through, then <b>count the votes</b>.</li>
+          <li data-challenge="noink">Switch off <b>Ink on fingers</b>, run an election, and count. Anything odd?</li>
+          <li data-challenge="nosecret">Switch off <b>Secret vote</b>, run an election, and count. Who won, and why?</li>
+          <li data-challenge="parts">Tap all <b>6 parts</b> of the booth to learn their jobs. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>In India, everyone aged <b>18 or older</b> can vote. Before 1989, you had to be 21.</li>
+          <li>The <b>Election Commission</b> runs every election. It began on 25 January 1950, now <b>National Voters’ Day</b>.</li>
+          <li>The ink goes on the <b>left pointer finger</b>. It has silver nitrate in it, and it stays for days.</li>
+          <li>Voting machines (<b>EVMs</b>) have been used all over India since 2004.</li>
+          <li>Since 2013, there’s a <b>NOTA</b> button: “None of the above”.</li>
+          <li>About <b>97 crore</b> people could vote in 2024. It’s the biggest election in the world.</li>
+          <li>For years, a booth was set up deep in the <b>Gir forest</b> for just <b>one voter</b>. Every vote counts!</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/elections.js"></script>
+</body>
+</html>

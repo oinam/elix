@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3: Rights and Duties · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="index.html" aria-label="Back to Social Science">←<span class="wide-only">&nbsp;Social Science</span></a>
+      <h1><span aria-hidden="true">📜 </span>Unit 3: Rights and Duties</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic big-questions chunky">
+      <h2>Big questions</h2>
+      <ul class="facts">
+        <li>Why do we need <b>rules</b> at all?</li>
+        <li>What is the <b>Constitution</b>, and who wrote it?</li>
+        <li>What are your <b>rights</b>, and what do you owe back (<b>duties</b>)?</li>
+      </ul>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--yellow)">Part 1</p>
+      <h2>Rules and the rulebook</h2>
+      <p>A class with no rules, and the big rulebook of our country.</p>
+
+      <div class="cards">
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--yellow)" aria-hidden="true">🎲</span>
+          <h3>A class with no rules</h3>
+          <p>Switch rules on, one at a time, and watch the chaos settle.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--purple)" aria-hidden="true">📜</span>
+          <h3>Build the Preamble</h3>
+          <p>Five big words, and what each one means for a country.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--pink)">Part 2</p>
+      <h2>Rights and duties</h2>
+      <p>What the Constitution promises you, and what it asks of you.</p>
+
+      <div class="cards">
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--pink)" aria-hidden="true">🛡️</span>
+          <h3>Six rights</h3>
+          <p>Raise the right shield to protect each everyday scene.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--blue)" aria-hidden="true">📖</span>
+          <h3>The rulebook grows</h3>
+          <p>How new pages get added to the Constitution.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const cello = createMascot(document.getElementById('mascot'));
+    cello.say(showStars() ? 'Welcome back! Can you get every star in this unit?' : 'This unit is about rules: why we need them, and the rulebook of India.', { ms: 0 });
+  </script>
+</body>
+</html>

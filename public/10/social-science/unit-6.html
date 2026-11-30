@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 6: The Vedic Age · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="index.html" aria-label="Back to Social Science">←<span class="wide-only">&nbsp;Social Science</span></a>
+      <h1><span aria-hidden="true">🐄 </span>Unit 6: The Vedic Age</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic big-questions chunky">
+      <h2>Big questions</h2>
+      <ul class="facts">
+        <li>Who were the people of the <b>Vedic</b> times, and where did they come from?</li>
+        <li>How did they <b>live</b>, <b>farm</b>, and <b>rule</b>?</li>
+        <li>How do historians <b>know</b> about people from so long ago?</li>
+      </ul>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--orange)">Part 1</p>
+      <h2>New people, new ways</h2>
+      <p>Herders on the move, and the words and pots they left behind.</p>
+
+      <div class="cards">
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--orange)" aria-hidden="true">🗺️</span>
+          <h3>The long walk</h3>
+          <p>Follow the herds through the mountain passes, to the land of seven rivers.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--blue)" aria-hidden="true">🔤</span>
+          <h3>Word cousins</h3>
+          <p>Why “mother” sounds alike in Sanskrit, Latin, Greek, and German.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--yellow)" aria-hidden="true">🏺</span>
+          <h3>Clues from the ground</h3>
+          <p>Dig up pots, and work out how old they are.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--green)">Part 2</p>
+      <h2>Villages to kingdoms</h2>
+      <p>From families and tribes to the first kingdoms and republics.</p>
+
+      <div class="cards">
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--green)" aria-hidden="true">🛖</span>
+          <h3>A Vedic village</h3>
+          <p>Build a wattle and daub house, and meet the rajan and his assemblies.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--purple)" aria-hidden="true">👑</span>
+          <h3>Janapadas to mahajanapadas</h3>
+          <p>Small lands join into sixteen big ones. Who rules them?</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--pink)" aria-hidden="true">⏳</span>
+          <h3>Timeline</h3>
+          <p>Put the events in order, from the Indus cities to Ashoka.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const cello = createMascot(document.getElementById('mascot'));
+    cello.say(showStars() ? 'Welcome back! Can you get every star in this unit?' : 'This unit goes back about 3,500 years. Let’s dig in!', { ms: 0 });
+  </script>
+</body>
+</html>
