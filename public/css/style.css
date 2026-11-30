@@ -564,6 +564,99 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 .tally { margin: 4px 0 10px; color: var(--muted); font-weight: 800; }
 .flat-stage.paused .booth-scene { opacity: .8; }
 
+/* ---------- rights (Social Science) ---------- */
+
+.rights-scene {
+  display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-content: start; align-items: stretch;
+  max-width: 900px; margin: 0 auto; width: 100%;
+}
+.rights-bar, .rights-rack { grid-column: 1 / -1; }
+.rights-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rights-chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 2px solid var(--ink); border-radius: 999px; box-shadow: 0 3px 0 var(--ink);
+  background: var(--surface); font-weight: 800; cursor: pointer;
+}
+.rights-step {
+  margin-left: auto; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--pill-ink); font-weight: 900;
+}
+.rights-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 16px; text-align: center; transform: rotate(-.5deg);
+}
+.rights-pic { font-size: 2.6rem; line-height: 1.1; letter-spacing: 4px; }
+.rights-story { margin: 0; max-width: 560px; font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+.rights-card.rights-off { border-style: dashed; background: var(--surface-2); }
+.rights-card.rights-off .rights-pic { filter: grayscale(1); opacity: .7; }
+.rights-slot {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-width: 220px; min-height: 60px; padding: 8px 18px;
+  border: 3px dashed var(--ink); border-radius: 16px 16px 40% 40% / 16px 16px 30% 30%;
+  background: var(--surface-2); color: var(--text);
+  font-size: 1.05rem; font-weight: 800; cursor: pointer;
+}
+.rights-slot.filled { border-style: solid; background: var(--green); color: var(--pill-ink); box-shadow: 0 4px 0 var(--ink); cursor: default; }
+.rights-off .rights-slot { color: var(--muted); }
+.rights-duty { background: var(--teal); color: var(--pill-ink); }
+.rights-duty[hidden], .rights-duty-text[hidden] { display: none; }
+.rights-duty-text {
+  margin: 0; max-width: 560px; padding: 10px 14px;
+  border: 2px solid var(--ink); border-radius: 14px;
+  background: var(--yellow); color: var(--pill-ink); font-weight: 800; line-height: 1.35;
+}
+
+.rights-rack { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.rights-label { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 900; cursor: pointer; }
+.rights-shields { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.rights-shield, .rights-ghost {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 76px; padding: 8px 6px 14px;
+  border: 3px solid var(--ink); border-radius: 14px 14px 45% 45% / 14px 14px 32% 32%;
+  font-size: .95rem; font-weight: 800; line-height: 1.15; text-align: center;
+}
+.rights-shield { background: var(--shield, var(--blue)); color: var(--pill-ink); box-shadow: 0 4px 0 var(--ink); }
+.rights-shield span, .rights-ghost > span { font-size: 1.6rem; line-height: 1; }
+.rights-shield[data-piece="equality"] { --shield: var(--yellow); }
+.rights-shield[data-piece="freedom"] { --shield: var(--blue); }
+.rights-shield[data-piece="exploitation"] { --shield: var(--orange); }
+.rights-shield[data-piece="religion"] { --shield: var(--purple); }
+.rights-shield[data-piece="culture"] { --shield: var(--green); }
+.rights-shield[data-piece="remedies"] { --shield: var(--pink); }
+.rights-ghost { border-style: dashed; background: var(--surface-2); color: var(--muted); cursor: pointer; }
+.rights-ghost small { font-size: .78rem; font-weight: 700; }
+
+.rights-scale { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 4px; }
+.rights-pan {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 60px; padding: 4px 8px 8px;
+  border: 3px solid var(--ink); border-radius: 12px 12px 28px 28px; box-shadow: 0 4px 0 var(--ink);
+  background: var(--surface); transform: translateY(var(--drop, 0)); transition: transform .4s;
+}
+.rights-pan-name { min-height: 44px; display: inline-flex; align-items: center; font-size: .95rem; font-weight: 900; white-space: nowrap; }
+.rights-pan-name[data-part] { cursor: pointer; }
+.rights-tokens { min-height: 1.3em; font-size: 1.1rem; line-height: 1.3; word-break: break-all; text-align: center; }
+.rights-fulcrum { font-size: 1.8rem; line-height: 1; }
+.rights-scale.balanced .rights-pan { background: var(--green); color: var(--pill-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rights-slot:not(.filled) { animation: rights-glow 1.6s ease-in-out infinite alternate; }
+  .flat-stage.paused .rights-slot { animation-play-state: paused; }
+}
+@keyframes rights-glow { to { background: var(--yellow); color: var(--pill-ink); } }
+@media (prefers-reduced-motion: reduce) {
+  .rights-pan { transition: none; }
+}
+
+@media (max-width: 820px) {
+  .rights-scene { display: flex; }
+  .rights-scale { align-items: end; gap: 10px; }
+  .rights-pic { font-size: 2.4rem; }
+  .rights-story { font-size: 1.05rem; }
+  .rights-shields { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .rights-pic { letter-spacing: 2px; }
+  .rights-slot { min-width: 0; width: 100%; }
+}
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {
