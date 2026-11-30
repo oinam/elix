@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The rulebook grows · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-3.html" aria-label="Back to Unit 3">←<span class="wide-only">&nbsp;Unit 3</span></a>
+      <h1><span class="wide-only" aria-hidden="true">📖 </span>The rulebook grows</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene amendments-scene" id="scene">
+        <section class="amendments-tray" aria-label="Ideas for changes">
+          <span class="amendments-label">💡 Ideas for a change</span>
+          <div class="amendments-ideas" id="tray">
+            <button class="amendments-idea" data-piece="1976"><b>1976</b> Add duties for every citizen</button>
+            <button class="amendments-idea" data-piece="1978"><b>1978</b> Take property off the rights list</button>
+            <button class="amendments-idea" data-piece="1988"><b>1988</b> Let 18-year-olds vote</button>
+            <button class="amendments-idea" data-piece="2002"><b>2002</b> Free school for every child</button>
+            <button class="amendments-idea amendments-silly" data-piece="silly"><b>🎩</b> Everyone must clap for me!</button>
+            <span class="amendments-empty" id="tray-empty" hidden>Every idea is in the book, or on the table.</span>
+          </div>
+        </section>
+
+        <section class="amendments-hall chunky" aria-label="Parliament">
+          <button class="amendments-table" data-spot="table" id="table"></button>
+          <div class="amendments-loud" id="loud" hidden>🎩😠 <span>“I say so, so it’s in!”</span></div>
+          <div class="amendments-houses">
+            <div class="amendments-house" id="house-lok">
+              <span class="amendments-house-name" data-part="lok">Lok Sabha</span>
+              <div class="amendments-seats" id="seats-lok" aria-hidden="true"></div>
+              <div class="amendments-meter" aria-hidden="true"><i id="fill-lok"></i><span class="amendments-line"></span></div>
+              <label class="control">
+                <span class="name">Agree <output id="lok-out"></output></span>
+                <input type="range" id="lok" min="0" max="30" step="1" value="15">
+              </label>
+            </div>
+            <div class="amendments-house" id="house-rajya">
+              <span class="amendments-house-name" data-part="rajya">Rajya Sabha</span>
+              <div class="amendments-seats" id="seats-rajya" aria-hidden="true"></div>
+              <div class="amendments-meter" aria-hidden="true"><i id="fill-rajya"></i><span class="amendments-line"></span></div>
+              <label class="control">
+                <span class="name">Agree <output id="rajya-out"></output></span>
+                <input type="range" id="rajya" min="0" max="30" step="1" value="15">
+              </label>
+            </div>
+          </div>
+          <p class="amendments-rule"><span data-part="line">✌️ Two out of three</span> must agree, in both houses.</p>
+          <div class="amendments-actions">
+            <button class="btn big press" id="vote" disabled>🗳️ Vote</button>
+            <span class="amendments-president" data-part="president" id="president">🖋️ President</span>
+          </div>
+        </section>
+
+        <section class="amendments-book chunky" aria-label="The Constitution">
+          <span class="amendments-book-title" data-part="book">📖 The Constitution</span>
+          <ol class="amendments-pages" id="pages"></ol>
+          <span class="amendments-count" data-part="page" id="count"></span>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Change the rulebook</span></h2>
+        <p class="sub">Drag an idea to Parliament’s table (or tap it, then tap the table). Slide how many members agree in each house, and press <b>Vote</b>. Each house here has 30 seats, to keep it small.</p>
+        <div class="buttons">
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Start the book again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">Why change the rulebook at all? Because times change. So why make it hard? Switch this rule off and see.</p>
+        <div class="buttons">
+          <button class="btn big press" id="rule-two" aria-pressed="true">✌️ Two out of three must agree</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="pass">Get a change through <b>both houses</b>, and watch the new page go in.</li>
+          <li data-challenge="split">Pass a change in <b>one house but not the other</b>. What happens?</li>
+          <li data-challenge="vote18">Add the page that lets <b>18-year-olds vote</b>.</li>
+          <li data-challenge="stopped">Put <b>“Everyone must clap for me!”</b> to a fair vote.</li>
+          <li data-challenge="whim">Switch off <b>Two out of three</b>, and let the loud man have his way.</li>
+          <li data-challenge="all">Add all <b>four real pages</b> to the book.</li>
+          <li data-challenge="parts">Tap all <b>6 parts</b> to learn what they are. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>A change to the Constitution is an <b>amendment</b>. It has been changed <b>more than 100 times</b> since 1950.</li>
+          <li>A change needs <b>two out of every three</b> members who vote (and more than half of all the members), in <b>both houses</b>. Then the <b>President</b> signs it.</li>
+          <li>A few changes, about how the states and the country share power, also need <b>half of the states</b> to agree.</li>
+          <li><b>1976</b>: ten Fundamental Duties came in, and the words “socialist” and “secular” joined the Preamble.</li>
+          <li><b>1978</b>: property came off the list of Fundamental Rights.</li>
+          <li>The voting age went from <b>21 to 18</b> with a change passed in 1988, used from 1989.</li>
+          <li><b>2002</b>: free school became a right for children aged 6 to 14, and parents got the eleventh duty.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/amendments.js"></script>
+</body>
+</html>
