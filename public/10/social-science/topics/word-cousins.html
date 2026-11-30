@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word cousins · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-6.html" aria-label="Back to Unit 6">←<span class="wide-only">&nbsp;Unit 6</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🔤 </span>Word cousins</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene wordcousins-scene" id="scene">
+        <div class="wordcousins-meanings" role="group" aria-label="Pick a word">
+          <button class="btn press" data-meaning="mother" aria-pressed="true">👩 Mother</button>
+          <button class="btn press" data-meaning="father" aria-pressed="false">👨 Father</button>
+          <button class="btn press" data-meaning="three" aria-pressed="false">3️⃣ Three</button>
+          <button class="btn press" data-meaning="new" aria-pressed="false">✨ New</button>
+        </div>
+
+        <section class="wordcousins-tree chunky" aria-label="A family tree of languages">
+          <div class="wordcousins-root" data-part="root">🌳 A very old language <small>(no one wrote it down)</small></div>
+          <div class="wordcousins-branches">
+            <div class="wordcousins-branch" data-part="east">Eastern branch</div>
+            <div class="wordcousins-branch" data-part="south">Southern branch</div>
+            <div class="wordcousins-branch" data-part="north">Northern branch</div>
+          </div>
+          <div class="wordcousins-leaves" id="leaves"></div>
+          <div class="wordcousins-drift" id="drift" aria-live="polite"></div>
+        </section>
+
+        <section class="wordcousins-line chunky" data-part="lineup" aria-label="The line-up">
+          <h3>Line them up<span id="line-note"></span></h3>
+          <div class="wordcousins-slots" id="slots"></div>
+        </section>
+
+        <div class="wordcousins-bottom">
+          <div class="wordcousins-tray" id="tray" aria-label="Word cards"></div>
+          <section class="wordcousins-other" data-spot="other" data-part="other" aria-label="Another family">
+            <b>Another family</b> <small>(Dravidian)</small>
+            <div class="wordcousins-other-words" id="other-words"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Find the cousins</span></h2>
+        <p class="sub">Pick a word. Drag each card into the line-up (or tap a card, then a slot), and watch which sounds light up. Words that share sounds in the same places are cousins.</p>
+        <label class="control">
+          <span class="name">🕰️ Walk down the northern branch <output id="walk-out"></output></span>
+          <input type="range" id="walk" min="0" max="3" step="1" value="0">
+          <span class="ends"><span>Very long ago</span><span>Today</span></span>
+        </label>
+        <div class="buttons">
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Shuffle again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">Detectives test sounds, word after word. What if you judged by looks alone?</p>
+        <div class="buttons">
+          <button class="btn press" id="rule-sound" aria-pressed="true">🔊 Sound test</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="line">Drag a word card into the <b>line-up</b>.</li>
+          <li data-challenge="mother">Line up all six words for <b>mother</b>. Which sounds light up?</li>
+          <li data-challenge="father">Line up all six words for <b>father</b>. Spot the <b>p</b> and the <b>f</b>.</li>
+          <li data-challenge="more">Line up all six for <b>three</b> or <b>new</b>.</li>
+          <li data-challenge="decoy">Try the <b>Tamil</b> word in the line-up. What happens?</li>
+          <li data-challenge="drift">Walk down the <b>northern branch</b>, and watch <b>p</b> turn into <b>f</b>.</li>
+          <li data-challenge="looks">Switch off <b>Sound test</b>, and try the Tamil words for <b>mother</b> and <b>three</b>.</li>
+          <li data-challenge="parts">Tap all <b>6 parts</b> of the tree to learn about them. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>Sanskrit, Hindi, Greek, Latin, German, and English are one big family of languages, called <b>Indo-European</b>.</li>
+          <li>Sanskrit isn’t the parent of Latin or English. They’re <b>cousins</b>, grown from one very old language that no one wrote down.</li>
+          <li>Latin for mother is <b><i>mater</i></b>. Some books print “mateer”, but that’s a mistake.</li>
+          <li>Over many lifetimes, <b>p</b> turned into <b>f</b> on the northern branch: <i>pater</i>, but <i>father</i> and <i>Vater</i> (German says V like f).</li>
+          <li>Words like <b>mama</b> and <b>papa</b> turn up all over the world, because babies say m, p, and a first. So looking alike isn’t the test.</li>
+          <li>Tamil, Telugu, Kannada, and Malayalam are another family, called <b>Dravidian</b>. Their words for three are cousins: <i>mūṉṟu</i>, <i>mūḍu</i>, <i>mūru</i>, <i>mūnnu</i>.</li>
+          <li>Word cousins are one clue that makes historians think the language of the Vedas came with people from far away.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/wordcousins.js"></script>
+</body>
+</html>

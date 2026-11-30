@@ -1430,6 +1430,95 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .migration-scale { font-size: .6rem; }
 }
 
+/* ---------- wordcousins (Social Science) ---------- */
+
+.wordcousins-meanings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wordcousins-meanings .btn { padding: 8px 6px; }
+
+.wordcousins-tree { padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.wordcousins-root {
+  align-self: center; padding: 6px 16px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--green); color: var(--pill-ink); font-weight: 900; text-align: center; cursor: pointer;
+}
+.wordcousins-root small { font-weight: 700; }
+.wordcousins-branches, .wordcousins-leaves { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.wordcousins-branch {
+  grid-column: span 2; position: relative; padding: 4px 6px; border: 2px solid var(--ink); border-radius: 12px;
+  font-weight: 900; text-align: center; color: var(--pill-ink); cursor: pointer;
+}
+/* A line up to the root. */
+.wordcousins-branch::before {
+  content: ''; position: absolute; left: 50%; bottom: 100%; width: 3px; height: 10px; background: var(--ink);
+}
+.wordcousins-branch[data-part="east"], .wordcousins-east { --branch: var(--orange); }
+.wordcousins-branch[data-part="south"], .wordcousins-south { --branch: var(--blue); }
+.wordcousins-branch[data-part="north"], .wordcousins-north { --branch: var(--purple); }
+.wordcousins-branch { background: var(--branch); }
+.wordcousins-leaf {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
+  padding: 6px 4px; border: 2px dashed var(--ink); border-radius: 12px; background: var(--surface-2);
+  text-align: center;
+}
+.wordcousins-leaf.grown { border-style: solid; border-top: 6px solid var(--branch); }
+.wordcousins-leaf-name { font-size: .85rem; font-weight: 900; color: var(--muted); }
+.wordcousins-leaf-word { font-size: 1.2rem; font-weight: 900; overflow-wrap: break-word; }
+.wordcousins-leaf small { font-size: .75rem; color: var(--muted); }
+.wordcousins-lit { padding: 0 1px; border-radius: 4px; background: var(--yellow); color: var(--pill-ink); }
+.wordcousins-shift { background: var(--orange); }
+.wordcousins-look { background: var(--pink); }
+
+.wordcousins-drift {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  padding: 6px 10px; border-radius: 12px; background: var(--surface-2); font-weight: 800;
+}
+.wordcousins-drift-label { color: var(--muted); }
+.wordcousins-step { padding: 2px 8px; border-radius: 8px; opacity: .55; font-size: 1.1rem; }
+.wordcousins-step.now { opacity: 1; border: 2px solid var(--ink); background: var(--surface); }
+.wordcousins-drift-note { flex-basis: 100%; color: var(--muted); font-size: .95rem; }
+
+.wordcousins-line { padding: 10px 12px; background: var(--surface); }
+.wordcousins-line h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.wordcousins-line h3 span { color: var(--muted); font-size: 1rem; }
+.wordcousins-slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.wordcousins-slot {
+  min-height: 64px; min-width: 0; padding: 0; border: 2px dashed var(--ink); border-radius: 12px;
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+
+.wordcousins-bottom { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; align-items: start; }
+.wordcousins-other { order: -1; } /* left, clear of Cello */
+.wordcousins-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; max-width: 300px; } /* wraps before Cello */
+.wordcousins-card {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 84px; min-height: 56px; padding: 4px 10px;
+  border: var(--line) solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink);
+  background: var(--surface); color: var(--text);
+}
+.wordcousins-card.placed { width: 100%; height: 100%; min-width: 0; padding: 4px 2px; border: 0; box-shadow: none; background: none; }
+.wordcousins-word { font-size: 1.2rem; font-weight: 900; overflow-wrap: break-word; }
+.wordcousins-lang { font-size: .8rem; font-weight: 800; color: var(--muted); }
+.wordcousins-other {
+  padding: 8px 10px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--surface-2); cursor: pointer;
+}
+.wordcousins-other-words { min-height: 44px; margin-top: 6px; }
+.wordcousins-other .wordcousins-card.placed { height: auto; }
+.flat-stage.paused .wordcousins-scene { opacity: .8; }
+
+@media (max-width: 820px) {
+  .wordcousins-meanings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Three columns, one per branch, with its two languages stacked. */
+  .wordcousins-branches, .wordcousins-leaves { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .wordcousins-leaves { grid-template-rows: auto auto; grid-auto-flow: column; }
+  .wordcousins-branch { grid-column: span 1; font-size: .85rem; padding: 4px 2px; }
+  .wordcousins-leaf-word { font-size: 1.05rem; }
+  .wordcousins-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .wordcousins-bottom { grid-template-columns: minmax(0, 1fr); }
+  .wordcousins-other { order: 0; }
+  .wordcousins-tray { max-width: none; }
+  .wordcousins-card { min-width: 72px; }
+  .wordcousins-word { font-size: 1.05rem; }
+}
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {
