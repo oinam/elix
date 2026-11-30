@@ -15,7 +15,7 @@ const PARTS = {
   herd: { name: 'Cattle and horses', text: 'Cattle gave milk, butter, and meat, and a big herd meant a rich family. Historians think these herders brought horses and horse-drawn chariots, which were rare in India before.' },
   pass: { name: 'Mountain pass', text: 'The Hindu Kush mountains are high and snowy. People and herds crossed them through low gaps called passes, in the northwest.' },
   rivers: { name: 'Land of seven rivers', text: 'The herders’ oldest songs, in the Rig Veda, call this land Sapta Sindhu: the land of seven rivers, around the Indus. Historians think they settled here about 1500 BCE.' },
-  locals: { name: 'People already here', text: 'People lived here long before the herders came. Their families had built the great Indus cities, and they knew how to farm with a plough.' },
+  locals: { name: 'People already here', text: 'People lived here long before the herders came. Some of their ancestors had lived in the great Indus cities, and they knew how to farm with a plough.' },
   plain: { name: 'River plains', text: 'Later, from about 1000 BCE, historians think people spread east onto the wide plains of the Ganga. They cleared forests to make farms.' },
 };
 
