@@ -64,8 +64,12 @@ index.html               Home: what ELIx is (after ELI5), and a card for each ag
 10/social-science/       Social Science, the same shape: index.html (Units 3, 5, and 6),
                          unit-N.html, and topics/<name>.html. Its pages are 2D (HTML and
                          SVG, no Three.js). Plan, lesson ideas, tone for history, and the
-                         facts the book gets wrong: docs/social-science.md. Live so far:
-                         topics/elections (Unit 5: run a polling booth)
+                         facts the book gets wrong: docs/social-science.md. Topics:
+                         Unit 3: rules, preamble, rights, amendments. Unit 5: citizenship,
+                         neighborhood, elections. Unit 6: migration, word-cousins, clues,
+                         vedic-village, janapadas, timeline (topic id historytimeline).
+                         Each lesson's CSS is one block in style.css, its classes prefixed
+                         with its topic id, placed before the Mascot section
 _redirects               Old /science/, /topics/, and /organisms/ links go to their
                          new homes under /10/science/ (301)
 css/style.css            All styles, shared by every page
@@ -113,6 +117,8 @@ js/lesson.js             createLesson(): the 2D twin of createExplorer(), for pa
                          parts are elements with data-part="<key>". The stage has class
                          flat-stage (it grows to fit on a phone)
 js/controls.js           bindSlider(), bindToggle() (no Three.js; explorer.js re-exports them)
+js/drag.js               createDrag(): drag a piece onto a spot (pointer events), or tap a
+                         piece then a spot; canDrop() is the rule, onRefuse() says why
 js/mascot.js             Cello the cell: createMascot(dock).say(text, { mood }), celebrate()
 js/voice.js              Cello’s voice: speak(text) plays a line’s clip (or the clips for its parts),
                          the 🔊 Voice toggle; voiceSentences() and voiceKey() are shared

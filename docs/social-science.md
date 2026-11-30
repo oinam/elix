@@ -23,7 +23,7 @@ The model is DragDropMath (see `references.md`): in it, you drag the parts of an
 
 ## Units and lessons
 
-The pilot is **Election day** (Unit 5). It’s live; the rest are planned, in the book’s order.
+All of these are live (2026-11-30). Election day was the pilot, and the rest followed its pattern. Each lesson’s “Fast facts” were checked by the builder; the list of what each page states is in the commit history.
 
 ### Unit 3: You’ve got Rights and Duties
 
@@ -36,7 +36,7 @@ The pilot is **Election day** (Unit 5). It’s live; the rest are planned, in th
 
 1. **Circles of citizenship.** Rings around her: home, school, neighborhood, city, state, country. Tap a ring to see a right and a duty at that level.
 2. **Fix the neighborhood.** A walk around a colony with a broken swing, a blocked drain, litter, a leaky tap. Public and private property; who fixes what, and what citizens can do (Task 1 in the book, played).
-3. **Election day (live).** She runs a polling booth: check the voter card (18 and over), check the finger for ink, ink it, and send them to the voting machine. Switch off the ink and someone sneaks back to vote twice; switch off the secret screen and a bossy man changes how people vote. Count the votes at the end.
+3. **Election day.** She runs a polling booth: check the voter card (18 and over), check the finger for ink, ink it, and send them to the voting machine. Switch off the ink and someone sneaks back to vote twice; switch off the secret screen and a bossy man changes how people vote. Count the votes at the end.
 
 ### Unit 6: Aryan Migration and Vedic Ages
 
@@ -91,5 +91,5 @@ Checked on 2026-11-30 against a second source: the 86th Amendment (2002) added d
 
 ## Next steps
 
-- Build Unit 5 first (it’s closest to her life), then Unit 3, then Unit 6 once its tone and facts are checked.
+- Read each Unit 6 page with her, and watch for anything that lands wrong; that unit carries the most care.
 - Units 1, 2, and 4 when their chapters are scanned. Greek city-states (Unit 2) pair well with janapadas (Unit 6).
