@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build the Preamble · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-3.html" aria-label="Back to Unit 3">←<span class="wide-only">&nbsp;Unit 3</span></a>
+      <h1><span class="wide-only" aria-hidden="true">📜 </span>Build the Preamble</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene preamble-scene" id="scene">
+        <div class="preamble-tray" data-spot="tray" id="tray" aria-label="Word tiles">
+          <button class="preamble-tile press" data-piece="word" data-word="sovereign">Sovereign</button>
+          <button class="preamble-tile press" data-piece="word" data-word="socialist">Socialist</button>
+          <button class="preamble-tile press" data-piece="word" data-word="secular">Secular</button>
+          <button class="preamble-tile press" data-piece="word" data-word="democratic">Democratic</button>
+          <button class="preamble-tile press" data-piece="word" data-word="republic">Republic</button>
+        </div>
+
+        <section class="preamble-frame chunky" data-spot="frame" id="frame" aria-label="The Preamble: drop words here">
+          <p class="preamble-title">The Constitution of India<br><b>Preamble</b></p>
+          <p class="preamble-text">
+            <span class="preamble-part preamble-people" data-part="people">We, the People of India,</span>
+            having solemnly resolved to constitute India into a
+          </p>
+          <div class="preamble-slots">
+            <span class="preamble-slot" data-slot="sovereign"></span>
+            <span class="preamble-slot" data-slot="socialist"></span>
+            <span class="preamble-slot" data-slot="secular"></span>
+            <span class="preamble-slot" data-slot="democratic"></span>
+            <span class="preamble-slot" data-slot="republic"></span>
+          </div>
+          <p class="preamble-text">and to secure to all its citizens:</p>
+          <div class="preamble-promises">
+            <span class="preamble-part" data-part="justice"><b>Justice</b> <small>social, economic and political</small></span>
+            <span class="preamble-part" data-part="liberty"><b>Liberty</b> <small>of thought, expression, belief, faith and worship</small></span>
+            <span class="preamble-part" data-part="equality"><b>Equality</b> <small>of status and of opportunity</small></span>
+            <span class="preamble-part" data-part="fraternity"><b>Fraternity</b> <small>assuring the dignity of the individual and the unity and integrity of the Nation</small></span>
+          </div>
+          <p class="preamble-text"><span class="preamble-part" data-part="assembly">In our Constituent Assembly, 26 November 1949</span></p>
+        </section>
+
+        <section class="preamble-land chunky" data-spot="country" id="country" aria-label="A toy country">
+          <h3 class="preamble-h">🏞️ A toy country</h3>
+
+          <div class="preamble-row" id="row-sovereign">
+            <span class="preamble-pole" aria-hidden="true"><span class="preamble-flag" id="flag"><span class="preamble-star">★</span></span></span>
+            <p class="preamble-note" id="note-sovereign"></p>
+          </div>
+
+          <div class="preamble-row" id="row-republic">
+            <span class="preamble-head" aria-hidden="true"><span id="head-hat" class="preamble-hat"></span><span id="head-face"></span></span>
+            <p class="preamble-note" id="note-republic"></p>
+          </div>
+
+          <div class="preamble-row" id="row-democratic">
+            <span class="preamble-line" id="voters" aria-hidden="true"></span>
+            <span class="preamble-box" aria-hidden="true">🗳️</span>
+            <p class="preamble-note" id="note-democratic"></p>
+          </div>
+
+          <div class="preamble-row preamble-wrap" id="row-socialist">
+            <div class="preamble-homes" id="homes"></div>
+            <p class="preamble-note" id="note-socialist"></p>
+          </div>
+
+          <div class="preamble-row preamble-wrap" id="row-secular">
+            <div class="preamble-faiths" id="faiths">
+              <span class="preamble-faith"><span aria-hidden="true">🛕</span> Temple</span>
+              <span class="preamble-faith"><span aria-hidden="true">🕌</span> Mosque</span>
+              <span class="preamble-faith"><span aria-hidden="true">⛪</span> Church</span>
+              <span class="preamble-faith"><span aria-hidden="true">🪯</span> Gurdwara</span>
+            </div>
+            <p class="preamble-note" id="note-secular"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Build it</span></h2>
+        <p class="sub">The Preamble is the first page of India’s Constitution. It says what kind of country India is, in five big words. Drag each word into the Preamble (or tap a word, then tap the Preamble), and watch the toy country change.</p>
+        <div class="buttons">
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Start again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a word off</span></h2>
+        <p class="sub">Drag a word out of the Preamble, back to the tiles, and see what the country loses. Then tap <b>We, the People</b>, and the four promises.</p>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="flag">Make the country <b>free</b>, so its own flag goes up.</li>
+          <li data-challenge="crown">Take the <b>crown</b> away: the head of the country is chosen, not born to it.</li>
+          <li data-challenge="vote">Get people <b>lining up to vote</b>.</li>
+          <li data-challenge="welcome">Make every place of worship <b>equally welcome</b>.</li>
+          <li data-challenge="whole">Build the <b>whole Preamble</b>: all five words.</li>
+          <li data-challenge="off">Take a word out again. What does the country lose?</li>
+          <li data-challenge="parts">Tap <b>We, the People</b>, the four promises, and the date: <b>6 parts</b>. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>The Constituent Assembly adopted the Constitution on <b>26 November 1949</b>. That day is now <b>Constitution Day</b>.</li>
+          <li>It came into force on <b>26 January 1950</b>. We celebrate that day as <b>Republic Day</b>.</li>
+          <li><b>Dr B. R. Ambedkar</b> led the team that wrote it (the Drafting Committee). <b>Dr Rajendra Prasad</b> was President of the Assembly.</li>
+          <li>The words <b>socialist</b> and <b>secular</b> were added to the Preamble in <b>1976</b> (the 42nd Amendment).</li>
+          <li>India has the <b>longest written constitution</b> of any country.</li>
+          <li>The original was written <b>by hand</b>, in flowing letters, by Prem Behari Narain Raizada. Artists led by Nandalal Bose decorated its pages.</li>
+          <li>India’s President is <b>elected</b> by the members of Parliament and the state assemblies, who were elected by the people.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/preamble.js"></script>
+</body>
+</html>

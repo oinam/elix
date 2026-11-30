@@ -983,6 +983,99 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .rules-game { order: 3; }
 }
 
+/* ---------- preamble (Social Science) ---------- */
+
+/* Build the Preamble: word tiles on top, the Preamble's frame on the left, and
+   a toy country on the right that changes with each word. */
+.preamble-scene {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start; align-content: start;
+}
+.preamble-tray {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  min-height: 74px; padding: 10px; border: var(--line) dashed var(--ink); border-radius: var(--radius);
+  background: var(--overlay);
+}
+.preamble-tray:not(:has(.preamble-tile))::after { content: 'All five words are in!'; align-self: center; font-weight: 900; color: var(--muted); }
+.preamble-tile {
+  min-height: 48px; padding: 6px 14px; border-radius: 12px;
+  background: var(--purple); color: var(--pill-ink);
+  font-size: 1.1rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+}
+.preamble-frame {
+  padding: 16px 18px; background: var(--surface-2);
+  border-style: double; border-width: 6px; text-align: center;
+}
+.preamble-title { margin: 0 0 10px; font-weight: 800; color: var(--muted); }
+.preamble-title b { color: var(--accent); font-size: 1.3rem; }
+.preamble-text { margin: 8px 0; font-size: 1.05rem; line-height: 1.5; }
+.preamble-part { cursor: pointer; border-bottom: 2px dotted var(--muted); }
+.preamble-people { font-weight: 900; font-size: 1.2rem; }
+.preamble-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0; }
+.preamble-slot {
+  display: inline-flex; min-width: 92px; min-height: 52px; border: 2px dashed var(--ink); border-radius: 12px;
+  background: var(--surface);
+}
+.preamble-slot:has(.preamble-tile) { border-color: transparent; background: transparent; }
+.preamble-slot .preamble-tile { background: var(--yellow); }
+.preamble-promises { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.preamble-promises .preamble-part {
+  display: grid; gap: 2px; padding: 8px; border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--surface); text-align: center; font-size: 1.05rem;
+}
+.preamble-promises small { color: var(--muted); font-size: .8rem; font-weight: 700; line-height: 1.25; }
+
+.preamble-land { padding: 12px 14px; background: var(--surface); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.preamble-h { margin: 0; font-size: 1.1rem; }
+.preamble-row {
+  display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px; padding: 4px 10px;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--surface-2);
+}
+.preamble-row.preamble-on { background: var(--green); color: var(--pill-ink); }
+.preamble-wrap { flex-wrap: wrap; }
+.preamble-note { margin: 0; flex: 1 1 140px; font-weight: 800; line-height: 1.3; }
+.preamble-pole { position: relative; flex: none; width: 56px; height: 50px; border-left: 4px solid var(--ink); margin-left: 4px; }
+.preamble-flag {
+  position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 44px; height: 28px;
+  border: 2px solid var(--ink); border-radius: 0 6px 6px 0; background: var(--yellow); transform-origin: left center;
+}
+.preamble-flag[hidden] { display: none; }
+.preamble-star { color: var(--teal); font-size: 1.1rem; line-height: 1; -webkit-text-stroke: 1px var(--ink); }
+.preamble-head { position: relative; flex: none; display: grid; justify-items: center; width: 56px; font-size: 2.2rem; line-height: 1; }
+.preamble-hat { font-size: 1.3rem; height: 1.3rem; }
+.preamble-line { min-width: 0; font-size: 1.6rem; line-height: 1; overflow-wrap: anywhere; }
+.preamble-box { font-size: 1.9rem; line-height: 1; }
+.preamble-row:not(.preamble-on) .preamble-box { opacity: .4; }
+.preamble-homes { display: flex; gap: 8px; }
+.preamble-home { display: grid; justify-items: center; font-size: 1.7rem; line-height: 1.1; }
+.preamble-home > span { font-size: .9rem; min-height: 1.1rem; }
+.preamble-faiths { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.preamble-faith {
+  display: grid; justify-items: center; min-width: 66px; padding: 4px 6px; border: 2px solid var(--ink); border-radius: 10px;
+  background: var(--surface); color: var(--text); font-size: .85rem; font-weight: 800;
+}
+.preamble-faith span { font-size: 1.6rem; line-height: 1.1; }
+.preamble-equal .preamble-faith { background: var(--yellow); color: var(--pill-ink); }
+.flat-stage.paused .preamble-land { opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .preamble-flag { animation: preamble-wave 1.6s ease-in-out infinite alternate; }
+  .preamble-flash { animation: preamble-flash .8s; }
+  .flat-stage.paused .preamble-flag { animation-play-state: paused; }
+}
+@keyframes preamble-wave { to { transform: skewY(-6deg) scaleX(.92); } }
+@keyframes preamble-flash { 40% { scale: 1.04; } }
+
+@media (max-width: 820px) {
+  .preamble-scene { grid-template-columns: minmax(0, 1fr); padding-bottom: 180px; }
+  .preamble-frame { padding: 12px 10px; }
+  .preamble-slot { min-width: 84px; }
+  .preamble-tile { font-size: 1rem; padding: 6px 10px; }
+  .preamble-line { font-size: 1.3rem; }
+  .preamble-faiths { flex: 1 1 100%; flex-wrap: nowrap; }
+  .preamble-faith { min-width: 0; flex: 1 1 0; padding: 4px 2px; font-size: .75rem; }
+}
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {
