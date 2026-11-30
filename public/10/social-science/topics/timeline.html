@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timeline · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-6.html" aria-label="Back to Unit 6">←<span class="wide-only">&nbsp;Unit 6</span></a>
+      <h1><span class="wide-only" aria-hidden="true">⏳ </span>Timeline</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene historytimeline-scene" id="scene">
+        <section class="tile-box chunky historytimeline-numbers" aria-label="The number line">
+          <h3 class="historytimeline-title">1. Count the years</h3>
+          <div class="historytimeline-line" id="numberline">
+            <div class="historytimeline-dots" id="dots" aria-hidden="true"></div>
+            <div class="historytimeline-bar">
+              <span class="historytimeline-side historytimeline-bce" data-part="bce">BCE</span>
+              <span class="historytimeline-zero" data-part="zero" aria-label="Where BCE ends and CE begins"></span>
+              <span class="historytimeline-side historytimeline-ce" data-part="ce">CE</span>
+              <span class="historytimeline-marker" id="marker" aria-hidden="true"></span>
+            </div>
+            <div class="historytimeline-ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+          <label class="control historytimeline-slide">
+            <span class="name">Slide through time <output id="year-out"></output></span>
+            <input type="range" id="year" min="-2000" max="300" step="10" value="-2000">
+            <span class="ends"><span>Older</span><span>Newer</span></span>
+          </label>
+          <p class="historytimeline-note" id="year-note" aria-live="polite"></p>
+        </section>
+
+        <section class="tile-box chunky historytimeline-tray" aria-label="Events to place">
+          <h3 class="historytimeline-title">2. Events <span class="historytimeline-about" data-part="about">≈ about</span></h3>
+          <p class="historytimeline-rule" id="rule-text">A spot takes an event only if it fits: older things above it, newer things below it.</p>
+          <div class="historytimeline-cards" id="cards"></div>
+        </section>
+
+        <section class="tile-box chunky historytimeline-board" aria-label="The timeline">
+          <h3 class="historytimeline-title">3. The timeline <span class="historytimeline-century" data-part="century">100 years = a century</span></h3>
+          <p class="historytimeline-end">⬆️ Older</p>
+          <ol class="historytimeline-list" id="list"></ol>
+          <p class="historytimeline-end">⬇️ Newer</p>
+          <p class="historytimeline-gap" id="gap" aria-live="polite">Tap two events on the timeline to count the years between them.</p>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">From the Indus cities to Ashoka</span></h2>
+        <p class="sub">First, slide along the years. Then drag each event onto the timeline, in the order it happened.</p>
+        <div class="buttons">
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Start again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">A timeline keeps things in order. Turn the order rule off, and see what happens to the story.</p>
+        <div class="buttons">
+          <button class="btn press" id="rule-order" aria-pressed="true">↕️ Keep the order</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="slide">Slide from <b>2000 BCE</b> to <b>500 BCE</b>. Do the numbers grow or shrink?</li>
+          <li data-challenge="zero">Slide on, past the end of <b>BCE</b>, into <b>CE</b>.</li>
+          <li data-challenge="first">Drag an event onto the <b>timeline</b>.</li>
+          <li data-challenge="wrong">Try to put <b>Ashoka</b> above the <b>Indus cities</b>. What happens?</li>
+          <li data-challenge="all">Put all <b>8 events</b> in order.</li>
+          <li data-challenge="between">Tap two events to count the <b>years between</b> them.</li>
+          <li data-challenge="norule">Switch off <b>Keep the order</b>, and mix up the story.</li>
+          <li data-challenge="parts">Tap all <b>5 time words</b> to learn them. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Fast facts</span></h2>
+        <ul class="facts">
+          <li><b>BCE</b> means “Before Common Era”. It counts the same years as BC.</li>
+          <li>In BCE, a <b>bigger</b> number is <b>longer ago</b>. 1900 BCE came before 268 BCE.</li>
+          <li>There’s no year 0. The year after 1 BCE is <b>1 CE</b>.</li>
+          <li>The <b>Rig Veda</b> wasn’t written down for a very long time. People learned it by heart, and taught it to their students.</li>
+          <li>Dates this old are found from clues, like pots, coins, old books, and carvings, so most of them are <b>about</b>.</li>
+          <li>The Buddha and Mahavira lived at the same time as each other, in the same part of India.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/historytimeline.js"></script>
+</body>
+</html>

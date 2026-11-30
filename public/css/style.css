@@ -1257,6 +1257,84 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .janapadas-swipe { display: block; }
 }
 
+/* ---------- historytimeline (Social Science) ---------- */
+
+.historytimeline-scene {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  grid-template-areas: "numbers numbers" "tray board";
+}
+.historytimeline-numbers { grid-area: numbers; }
+.historytimeline-tray { grid-area: tray; position: sticky; top: 0; z-index: 1; } /* stays in view while she scrolls to a spot */
+.historytimeline-board { grid-area: board; }
+.historytimeline-title { margin: 0 0 10px; font-size: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.historytimeline-about, .historytimeline-century {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--pill-ink);
+  font-size: .9rem; cursor: pointer; transform: rotate(-2deg);
+}
+.historytimeline-century { background: var(--blue); }
+.historytimeline-line { position: relative; margin: 0 22px; padding-top: 34px; }
+.historytimeline-dots { position: absolute; left: 0; right: 0; top: 0; height: 30px; }
+.historytimeline-dots span { position: absolute; top: 0; transform: translateX(-50%); font-size: 1.3rem; line-height: 1; }
+.historytimeline-bar {
+  position: relative; display: flex; height: 48px;
+  border: 2px solid var(--ink); border-radius: 12px; overflow: visible;
+}
+.historytimeline-side {
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; cursor: pointer;
+}
+.historytimeline-bce { flex: 2000; background: var(--orange); color: var(--pill-ink); border-radius: 10px 0 0 10px; }
+.historytimeline-ce { flex: 300; background: var(--teal); color: var(--pill-ink); border-radius: 0 10px 10px 0; }
+.historytimeline-zero {
+  position: absolute; top: -10px; bottom: -10px; width: 44px; margin-left: -22px; cursor: pointer;
+  background: linear-gradient(90deg, transparent 19px, var(--ink) 19px, var(--ink) 25px, transparent 25px);
+}
+.historytimeline-marker {
+  position: absolute; top: -8px; bottom: -8px; width: 8px; margin-left: -4px;
+  border: 2px solid var(--ink); border-radius: 4px; background: var(--accent); pointer-events: none;
+}
+.historytimeline-ticks { position: relative; height: 26px; margin-top: 6px; }
+.historytimeline-ticks span {
+  position: absolute; transform: translateX(-50%); font-size: .8rem; font-weight: 800; color: var(--muted); white-space: nowrap;
+}
+.historytimeline-slide { margin: 6px 0 0; }
+.historytimeline-slide output { font-size: 1.3rem; }
+.historytimeline-note { min-height: 1.3em; margin: 4px 0 0; font-weight: 800; }
+
+.historytimeline-rule { margin: 0 0 10px; font-weight: 800; color: var(--muted); }
+.historytimeline-cards { display: flex; flex-direction: column; gap: 8px; }
+.historytimeline-card, .historytimeline-placed {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 10px;
+  border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); color: var(--text);
+  text-align: left; font-size: .95rem;
+}
+.historytimeline-card { box-shadow: 0 3px 0 var(--ink); }
+.historytimeline-card b, .historytimeline-placed b { display: block; }
+.historytimeline-card small, .historytimeline-placed small { display: block; color: var(--muted); font-weight: 700; }
+.historytimeline-icon { font-size: 1.5rem; }
+.historytimeline-done { margin: 0; font-weight: 900; }
+
+.historytimeline-end { margin: 0; font-weight: 900; color: var(--muted); }
+.historytimeline-list { list-style: none; margin: 4px 0; padding: 0 0 0 14px; border-left: 4px solid var(--ink); }
+.historytimeline-spot, .historytimeline-event { margin: 4px 0; }
+.historytimeline-drop {
+  width: 100%; min-height: 44px; border: 2px dashed var(--muted); border-radius: 12px;
+  background: none; color: var(--muted); font-weight: 800; cursor: pointer;
+}
+.historytimeline-placed { background: var(--surface-2); cursor: pointer; }
+.historytimeline-event.picked .historytimeline-placed { background: var(--yellow); color: var(--pill-ink); }
+.historytimeline-event.picked small { color: var(--pill-ink); }
+.historytimeline-event.wrong .historytimeline-placed { background: var(--pink); color: var(--pill-ink); }
+.historytimeline-event.wrong small { color: var(--pill-ink); }
+.historytimeline-gap { min-height: 1.3em; margin: 10px 0 0; font-weight: 800; }
+.flat-stage.paused .historytimeline-scene { opacity: .8; }
+@media (max-width: 820px) {
+  .historytimeline-scene { grid-template-columns: minmax(0, 1fr); grid-template-areas: "numbers" "tray" "board"; }
+  .historytimeline-tray { position: static; }
+  .historytimeline-ticks span:nth-child(2n) { display: none; }
+}
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {
