@@ -217,7 +217,7 @@ $('give-horse').addEventListener('click', () => {
   if (walk.at !== 4) return;
   walk.gave = true;
   $('give-horse').disabled = true;
-  cello.say('Horses! They were rare here before. The newcomers knew how to ride them, and to hitch them to chariots.', { ms: 5000 });
+  cello.say('Horses! They were rare here before. The newcomers kept horses, and hitched them to chariots.', { ms: 5000 });
   maybeMixed();
 });
 

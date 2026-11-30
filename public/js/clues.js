@@ -11,7 +11,7 @@ import { bindToggle } from './controls.js';
 
 const PARTS = {
   pgw: { name: 'Painted gray ware', text: 'Fine gray pots, painted with black lines and dots. Archaeologists date them to about 1200 to 600 BCE. They were found at Hastinapur and many other places.' },
-  brw: { name: 'Black-and-red ware', text: 'Pots that are black inside and around the rim, and red outside. People in India made them for a very long time, so the layers around them help to date them.' },
+  brw: { name: 'Black-and-red ware', text: 'Pots that are partly black and partly red. People in India made them for a very long time, so the layers around them help to date them.' },
   charcoal: { name: 'Charcoal', text: 'Burnt wood from an old cooking fire. A lab can test charcoal to find out how old it is (radiocarbon dating).' },
   bone: { name: 'Cattle bone', text: 'A bone from a cow. Bones tell us which animals people kept and ate. Cattle were very important to the Vedic people.' },
   tool: { name: 'Little tool', text: 'A small, sharp tool for cutting. What it’s made of, and how, tells us what people knew how to make.' },
@@ -131,7 +131,7 @@ function onFound(key, row) {
   } else if (find === 'pgw') {
     if (complete('pgw')) cello.say('A gray pot with black lines: painted gray ware! Tap it to learn more.', { mood: 'wow', ms: 5000 });
   } else if (find === 'brw') {
-    if (complete('brw')) cello.say('Black around the rim, red below: black-and-red ware! It’s deeper, so it’s older.', { mood: 'wow', ms: 5000 });
+    if (complete('brw')) cello.say('Black and red: black-and-red ware! It’s deeper, so it’s older.', { mood: 'wow', ms: 5000 });
   } else if (find === 'coin') {
     cello.say('A coin from our time, in the top layer. The top is the youngest!', { ms: 4000 });
   } else if (find) {

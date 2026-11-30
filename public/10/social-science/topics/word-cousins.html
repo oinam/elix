@@ -33,24 +33,25 @@
           <div class="wordcousins-root" data-part="root">🌳 A very old language <small>(no one wrote it down)</small></div>
           <div class="wordcousins-branches">
             <div class="wordcousins-branch" data-part="east">Eastern branch</div>
-            <div class="wordcousins-branch" data-part="south">Southern branch</div>
+            <div class="wordcousins-branch wordcousins-greek" data-part="south">Greek branch</div>
+            <div class="wordcousins-branch wordcousins-latin" data-part="south">Latin branch</div>
             <div class="wordcousins-branch" data-part="north">Northern branch</div>
           </div>
           <div class="wordcousins-leaves" id="leaves"></div>
           <div class="wordcousins-drift" id="drift" aria-live="polite"></div>
         </section>
 
-        <section class="wordcousins-line chunky" data-part="lineup" aria-label="The line-up">
-          <h3>Line them up<span id="line-note"></span></h3>
+        <section class="wordcousins-line chunky" aria-label="The line-up">
+          <h3 data-part="lineup">Line them up<span id="line-note"></span></h3>
           <div class="wordcousins-slots" id="slots"></div>
         </section>
 
         <div class="wordcousins-bottom">
           <div class="wordcousins-tray" id="tray" aria-label="Word cards"></div>
-          <section class="wordcousins-other" data-spot="other" data-part="other" aria-label="Another family">
-            <b>Another family</b> <small>(Dravidian)</small>
-            <div class="wordcousins-other-words" id="other-words"></div>
-          </section>
+          <div class="wordcousins-other">
+            <span class="wordcousins-other-name" data-part="other"><b>Another family</b> <small>(Dravidian)</small></span>
+            <div class="wordcousins-other-words" data-spot="other" id="other-words" aria-label="Another family: drop a word here"></div>
+          </div>
         </div>
       </div>
 

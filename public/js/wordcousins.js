@@ -13,18 +13,18 @@ import { bindSlider, bindToggle } from './controls.js';
 const PARTS = {
   root: { name: 'Oldest ancestor', text: 'A language spoken very, very long ago. No one wrote it down, but experts can rebuild some of its words by comparing its children.' },
   east: { name: 'Eastern branch', text: 'Sanskrit, the language of the Vedas, grew on this branch. Hindi, Bengali, Marathi, and many more languages of India grew on it later.' },
-  south: { name: 'Southern branch', text: 'Greek and Latin, two old languages of Europe. Spanish, French, and Italian grew out of Latin.' },
-  north: { name: 'Northern branch', text: 'German and English. On this branch, the old p sound slowly turned into f, so pater became father.' },
+  south: { name: 'Two southern branches', text: 'Greek and Latin, two old languages of Europe. Each has a branch of its own. Spanish, French, and Italian grew out of Latin.' },
+  north: { name: 'Northern branch', text: 'German and English. On this branch, the old p sound slowly turned into f. So where Latin has pater, English has father.' },
   lineup: { name: 'Line-up', text: 'Words that mean the same thing, side by side. When sounds match in the same places, word after word, the languages are cousins.' },
-  other: { name: 'Other family', text: 'Tamil, Telugu, Kannada, and Malayalam belong to a different family, called Dravidian. It is just as old, with its own cousins.' },
+  other: { name: 'Other family', text: 'Tamil, Telugu, Kannada, and Malayalam belong to a different family, called Dravidian. It has its own cousins, and a long history of its own.' },
 };
 
 // The languages on the tree, left to right. when: old or today.
 const LANGS = [
   { id: 'sa', name: 'Sanskrit', when: 'old', branch: 'east' },
   { id: 'hi', name: 'Hindi', when: 'today', branch: 'east' },
-  { id: 'el', name: 'Greek', when: 'old', branch: 'south' },
-  { id: 'la', name: 'Latin', when: 'old', branch: 'south' },
+  { id: 'el', name: 'Greek', when: 'old', branch: 'greek' },
+  { id: 'la', name: 'Latin', when: 'old', branch: 'latin' },
   { id: 'de', name: 'German', when: 'today', branch: 'north' },
   { id: 'en', name: 'English', when: 'today', branch: 'north' },
 ];
@@ -36,11 +36,11 @@ const WORDS = {
   mother: { sa: '[m]ā[t][ṛ]', hi: '[m]ā[t]ā', el: '[m]ē[t]ē[r]', la: '[m]a[t]e[r]', de: '[M]u[tt]e[r]', en: '[m]o[th]e[r]', ta: 'a[mm]ā', shared: 'm, then t, then r' },
   father: { sa: '[p]i[t][ṛ]', hi: '[p]i[t]ā', el: '[p]a[t]ē[r]', la: '[p]a[t]e[r]', de: '{V}a[t]e[r]', en: '{f}a[th]e[r]', ta: 'a[pp]ā', shared: 'p (or f), then t, then r' },
   three: { sa: '[t][r]ayas', hi: '[t]īn', el: '[t][r]eis', la: '[t][r]ēs', de: '[d][r]ei', en: '[th][r]ee', ta: 'mūṉṟu', shared: 't, then r' },
-  new: { sa: '[n]ava', hi: '[n]ayā', el: '[n]eos', la: '[n]ovus', de: '[n]eu', en: '[n]ew', ta: 'pudhiya', shared: 'n at the start' },
+  new: { sa: '[n]ava', hi: '[n]ayā', el: '[n]eos', la: '[n]ovus', de: '[n]eu', en: '[n]ew', ta: 'putiya', shared: 'n at the start' },
 };
 // Does the Tamil word look like the others, to the eye alone?
 const LOOKS_ALIKE = { mother: true, father: true, three: false, new: false };
-const TAMIL_SAYS = { mother: 'ammā', father: 'appā', three: 'mūṉṟu', new: 'pudhiya' };
+const TAMIL_SAYS = { mother: 'ammā', father: 'appā', three: 'mūṉṟu', new: 'putiya' };
 
 // Down the northern branch, for father: p slowly becomes f.
 const WALK = [
