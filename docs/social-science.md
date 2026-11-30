@@ -23,7 +23,7 @@ The model is DragDropMath (see `references.md`): in it, you drag the parts of an
 
 ## Units and lessons
 
-All of these are live (2026-11-30). Election day was the pilot, and the rest followed its pattern. Each lesson’s “Fast facts” were checked by the builder; the list of what each page states is in the commit history.
+All of these are live (2026-11-30). Election day was the pilot, and the rest followed its pattern. What each page states, and how it was checked, is in “Fact register” below.
 
 ### Unit 3: You’ve got Rights and Duties
 
@@ -86,8 +86,32 @@ Checked on 2026-11-30 against a second source: the 86th Amendment (2002) added d
 - Electronic voting machines have been used everywhere in India since the 2004 general election. A paper slip (VVPAT) shows the voter’s choice for about seven seconds, then drops into a sealed box.
 - Since 2013, the machine has a NOTA (“None of the above”) button.
 - Voting is secret: no one may see or ask how you voted.
-- About 97 crore people could vote in the 2024 general election, the biggest election in the world.
+- About 98 crore people could vote in the 2024 general election (97.98 crore by the Election Commission’s count), the biggest election in the world.
 - Every general election, a polling booth is set up deep in the Gir forest for just one voter, a temple priest (again in 2024), because no voter should have to go more than 2 km to vote.
+
+## Fact register
+
+What each lesson states beyond the book, and how it was checked (2026-11-30). “Search” means checked with a web search against at least one solid source; “known” means common knowledge, not searched. Recheck a “known” line before leaning on it.
+
+- **Rules:** Snakes and Ladders began in India as Gyan Chaupar, with no date given (search). The MCC has kept the Laws of Cricket since 1788 (search). Vehicles in India keep to the left (search).
+- **Preamble:** The Constitution was adopted on 26 November 1949 (Constitution Day) and came into force on 26 January 1950 (Republic Day). Ambedkar chaired the Drafting Committee, and Rajendra Prasad presided over the Assembly. “Socialist”, “secular”, and “integrity” were added in 1976 (search). Prem Behari Narain Raizada handwrote the English original, and Nandalal Bose’s artists decorated it (search). The President is elected by MPs and MLAs (search). The Preamble text matches legislative.gov.in.
+- **Six rights:** Property came off the list in 1978 and is still protected by law, under Article 300A (search). Ambedkar called Constitutional Remedies “the very soul … and the very heart” in his 9 December 1948 speech (search). The Right to Education Act was passed in 2009, and the 86th Amendment came in 2002 (table).
+- **The rulebook grows:** More than 100 amendments, 106 by 2023 (search). Article 368 needs two-thirds of members present and voting, plus a majority of each house (search). Some changes also need half of the states (search). The Lok Sabha has 543 elected seats (search). Most Rajya Sabha members are elected by state assemblies, and 12 are nominated (known). The 61st Amendment was passed in December 1988 and took effect on 28 March 1989 (search).
+- **Circles of citizenship:** 28 states and 8 union territories (search). MLAs and MPs (search). Article 21A and 51A(a) (search).
+- **Fix the neighborhood:** City bodies look after drains, streetlights, and trash, and some states have water boards (search, 12th Schedule). What an RWA does (search). The ASI cleans monuments, and defacing one is an offense (search).
+- **Election day:** 18 since 1989 (search). Ink goes on the left forefinger, under Rule 49K, and is made with silver nitrate (search). VVPAT shows the slip for about 7 seconds (search). There was a Gir forest booth for one voter in 2024 (search). About 98 crore registered voters in 2024 (search, Election Commission). The Election Commission dates from 25 January 1950, NOTA from 2013, and EVMs in every seat from 2004 (known).
+- **The long walk:** The earliest undisputed horse remains are from the Swat culture (search). The Indus fading is dated about 1900 BCE, with sources from 2000 to 1700 (search). *langala* came from a local language, and whether it was Munda or Dravidian is disputed (search).
+- **Word cousins:** The mother, father, three, and new sets in Sanskrit, Latin, Greek, German, and English (search). Hindi *pitā* (search). Hindi *mātā* (search). Hindi *tīn* and *nayā*, and Tamil *putiya* (known). Tamil *ammā*, *appā*, and *mūṉṟu* (search).
+- **Clues from the ground:** Superposition and intrusive pits (search). Painted gray ware about 1200 to 600 BCE (search). B. B. Lal at Hastinapur, 1950 to 1952 (search). Radiocarbon dating of charcoal (search).
+- **A Vedic village:** From the book and the table. “About 3,000 years ago” is a round number inside the Vedic period.
+- **Janapadas:** The 16 names and their rough places (search). Bimbisara took Anga, and Ajatashatru took Kosala and the Vajjis (search). Rajagriha came first, then Pataliputra (search). “Janapada” means the land where the jana set its foot, and women, dasas, and kammakaras were kept out of gana assemblies (search, NCERT Class 6). Magadha’s rivers, iron, and elephants (search, study guides).
+- **Timeline:** Bimbisara about 540 BCE, with sources giving 546 to 543 (search; one source dates him much later). Chandragupta Maurya about 321 BCE (search). Ashoka about 268 BCE (search). The Buddha and Mahavira lived at the same time, in the same region (known).
+
+## Still open
+
+- **Six rights, remedies scene:** a village goes to court over a dirty river. That rests on the right to life (Article 21), which sits under Right to Freedom; the page just says the courts can give a right back.
+- **Fix the neighborhood:** the colony park is “public property”, following the book’s simple split, though a colony park is really shared by its residents.
+- **Dragging:** `js/drag.js` doesn’t scroll the page during a drag; on a long page, tap-to-pick, then scroll, then tap.
 
 ## Next steps
 
