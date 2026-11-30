@@ -12,7 +12,7 @@ const PARTS = {
   private: { name: 'Private property', text: 'Things that belong to a person or a family, like their books, clothes, TV, or gate. Looking after them is their own job.' },
   civic: { name: 'Civic-minded citizen', text: 'Someone who cares for the people and places around them. They don’t litter or waste water, and they speak up when something needs fixing.' },
   rwa: { name: 'Residents’ association', text: 'Neighbors in a colony often team up as a residents’ welfare association (RWA). They choose leaders, collect a little money, and look after shared things, like the park.' },
-  municipal: { name: 'Municipal corporation', text: 'The local government of a big city. It looks after drains, streetlights, and rubbish. In some cities, a water board runs the water pipes.' },
+  municipal: { name: 'Municipal corporation', text: 'The local government of a big city. It looks after drains, streetlights, and trash. In some cities, a water board runs the water pipes.' },
   neighbor: { name: 'Good neighbor', text: 'Know the people who live near you. Be polite, help when someone needs it, and never do anything that upsets or harms them.' },
 };
 
@@ -111,8 +111,12 @@ function tile(p) {
   return `${head}<span class="neighborhood-tag">${tag}</span><span class="neighborhood-small">Send a helper here!</span>`;
 }
 
-function draw() {
-  mapEl.innerHTML = PROBLEMS.map((p) => `<div class="neighborhood-spot neighborhood-${state[p.id].stage}" data-spot="${p.id}">${tile(p)}</div>`).join('');
+const spotHtml = (p) => `<div class="neighborhood-spot neighborhood-${state[p.id].stage}" data-spot="${p.id}">${tile(p)}</div>`;
+
+// With an id, only that place is redrawn, so a tap on another one isn't lost.
+function draw(only) {
+  if (only) mapEl.querySelector(`[data-spot="${only}"]`).outerHTML = spotHtml(byId[only]);
+  else mapEl.innerHTML = PROBLEMS.map(spotHtml).join('');
   $('list').innerHTML = spotted.map((id) => {
     const p = byId[id];
     return `<li class="${state[id].stage === 'fixed' ? 'neighborhood-done' : ''}">${p.pic} ${p.problem}</li>`;
@@ -206,14 +210,16 @@ setInterval(() => {
   if (!notMyJob || paused) return;
   const fixed = PROBLEMS.filter((p) => state[p.id].stage === 'fixed');
   const open = PROBLEMS.filter((p) => state[p.id].stage !== 'fixed' && state[p.id].worse < 3);
+  let changed = null;
   if (fixed.length && Math.random() < 0.5) {
-    const p = fixed[Math.floor(Math.random() * fixed.length)];
-    state[p.id] = { stage: 'sorted', worse: 0 }; // she already knows whose it is
-    if (!spotted.includes(p.id)) spotted.push(p.id);
+    changed = fixed[Math.floor(Math.random() * fixed.length)].id;
+    state[changed] = { stage: 'sorted', worse: 0 }; // she already knows whose it is
+    if (!spotted.includes(changed)) spotted.push(changed);
   } else if (open.length) {
-    state[open[Math.floor(Math.random() * open.length)].id].worse += 1;
+    changed = open[Math.floor(Math.random() * open.length)].id;
+    state[changed].worse += 1;
   }
-  draw();
+  if (changed) draw(changed);
   if (mess() - messAtStart >= 5 && complete('notmyjob')) {
     cello.say('Look at it pile up! When everyone waits for someone else, nothing gets fixed.', { mood: 'wow', ms: 6000 });
   }
