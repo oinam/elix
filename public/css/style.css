@@ -864,6 +864,119 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .neighborhood-helper-row, .neighborhood-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .neighborhood-notes { grid-template-columns: minmax(0, 1fr); }
   .neighborhood-spot { min-height: 140px; }
+/* ---------- rules (Social Science) ---------- */
+
+/* A class with no rules: meters on top, the classroom and the game corner side
+   by side, then the rule board, the rule box, and the fair-rule maker. */
+.rules-scene {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start; align-content: start;
+}
+.rules-h { margin: 0 0 8px; font-size: 1.05rem; }
+.rules-top { grid-column: 1 / -1; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px 18px; align-items: center; }
+.rules-status { margin: 0; font-size: 1.2rem; font-weight: 900; color: var(--accent); }
+.rules-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rules-meter-box { cursor: pointer; }
+.rules-meter-name { display: flex; justify-content: space-between; font-weight: 800; }
+.rules-meter { display: block; height: 18px; margin-top: 4px; border: var(--line) solid var(--ink); border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.rules-fill { display: block; height: 100%; width: 0; }
+.rules-chaos { background: var(--orange); }
+.rules-fun { background: var(--green); }
+
+.rules-class, .rules-game { position: relative; padding: 12px; background: var(--surface); }
+.rules-front { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rules-clock {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px;
+  border: 2px solid var(--ink); border-radius: 999px; background: var(--surface-2);
+  font-size: 1.15rem; cursor: pointer;
+}
+.rules-bell { display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.8rem; cursor: pointer; }
+.rules-period {
+  margin-left: auto; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--pill-ink); font-weight: 900;
+}
+.rules-teacher { display: flex; align-items: center; gap: 8px; margin: 10px 0; cursor: pointer; }
+.rules-teacher-face { font-size: 2.4rem; line-height: 1; }
+.rules-say {
+  padding: 6px 12px; border: 2px solid var(--ink); border-radius: 14px 14px 14px 2px;
+  background: var(--surface-2); font-weight: 800;
+}
+.rules-desks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rules-desk {
+  display: grid; justify-items: center; gap: 2px; min-height: 104px; padding: 6px 4px;
+  border: 2px solid var(--ink); border-radius: 12px; background: var(--surface-2); text-align: center;
+}
+.rules-desk.rules-trouble { background: var(--pink); color: var(--pill-ink); }
+.rules-kid { font-size: 2rem; line-height: 1.1; }
+.rules-empty .rules-kid { opacity: .45; }
+.rules-name { font-weight: 900; font-size: .95rem; }
+.rules-tag { min-height: 1.3em; font-size: .85rem; font-weight: 800; line-height: 1.2; }
+
+.rules-players { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.rules-player {
+  display: grid; justify-items: center; padding: 6px; min-height: 76px;
+  border: 2px dashed var(--ink); border-radius: 14px; background: var(--surface-2); font-weight: 800;
+}
+.rules-player.rules-turn { border-style: solid; background: var(--yellow); color: var(--pill-ink); }
+.rules-pface { font-size: 2rem; line-height: 1.1; }
+.rules-dice {
+  width: 60px; height: 60px; border-radius: 14px; background: var(--surface);
+  font-size: 2rem; line-height: 1; padding: 0;
+}
+.rules-shout { min-height: 2.6em; margin: 8px 0; font-weight: 800; text-align: center; }
+.rules-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+.rules-sq {
+  position: relative; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 2px;
+  min-height: 46px; padding: 14px 2px 2px; border: 2px solid var(--ink); border-radius: 8px;
+  background: var(--surface-2); font-size: 1rem;
+}
+.rules-sq small { position: absolute; top: 1px; left: 4px; font-size: .7rem; font-weight: 900; color: var(--muted); }
+.rules-goal { background: var(--teal); }
+.rules-goal small { color: var(--pill-ink); }
+.rules-token { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); vertical-align: middle; }
+.rules-t-zoya { background: var(--pink); }
+.rules-t-ishaan { background: var(--blue); }
+.rules-closed {
+  position: absolute; inset: 44px 12px 12px; display: grid; place-items: center;
+  border: var(--line) dashed var(--ink); border-radius: 14px; background: var(--overlay);
+  font-size: 1.2rem; font-weight: 900; text-align: center;
+}
+.rules-closed[hidden] { display: none; }
+
+.rules-boards { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 14px; align-items: start; }
+.rules-board, .rules-box, .rules-slot { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 10px; }
+.rules-board { background: var(--yellow); color: var(--pill-ink); }
+.rules-box { border: var(--line) dashed var(--ink); border-radius: var(--radius); background: var(--overlay); }
+.rules-slot { min-height: 64px; padding: 0; }
+.rules-maker { padding: 12px; }
+.rules-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rules-chip {
+  min-height: 44px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
+}
+.rules-chip[aria-pressed="true"] { background: var(--purple); color: var(--pill-ink); }
+.rules-chip:disabled { opacity: .5; cursor: default; }
+.rules-rule {
+  width: 100%; min-height: 48px; padding: 6px 10px; text-align: left;
+  border: 2px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink);
+  background: var(--surface); color: var(--text); font-weight: 800; font-size: 1rem;
+}
+.rules-silly { background: var(--pink); color: var(--pill-ink); }
+.rules-mine { background: var(--blue); color: var(--pill-ink); }
+.rules-board .rules-rule:nth-child(2n) { rotate: .8deg; }
+.rules-board .rules-rule:nth-child(2n+1) { rotate: -.8deg; }
+.flat-stage.paused .rules-class { opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rules-fill { transition: width .4s; }
+  .rules-bell.rules-ring { animation: rules-ring .5s 2; }
+}
+@keyframes rules-ring { 25% { rotate: -18deg; } 75% { rotate: 18deg; } }
+
+@media (max-width: 820px) {
+  .rules-scene, .rules-top, .rules-boards { grid-template-columns: minmax(0, 1fr); }
+  .rules-board, .rules-box { min-height: 90px; }
+  .rules-scene { padding-bottom: 180px; }
 }
 
 /* ---------- Mascot ---------- */

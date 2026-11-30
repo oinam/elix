@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A class with no rules · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-3.html" aria-label="Back to Unit 3">←<span class="wide-only">&nbsp;Unit 3</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🎲 </span>A class with no rules</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene rules-scene" id="scene">
+        <div class="rules-top chunky">
+          <p class="rules-status" id="status" aria-live="polite"></p>
+          <div class="rules-meters">
+            <div class="rules-meter-box" data-part="chaos">
+              <span class="rules-meter-name">🌪️ Chaos <b id="chaos-out"></b></span>
+              <span class="rules-meter"><span class="rules-fill rules-chaos" id="chaos-fill"></span></span>
+            </div>
+            <div class="rules-meter-box" data-part="fun">
+              <span class="rules-meter-name">🎈 Fun <b id="fun-out"></b></span>
+              <span class="rules-meter"><span class="rules-fill rules-fun" id="fun-fill"></span></span>
+            </div>
+          </div>
+        </div>
+
+        <section class="rules-class chunky" aria-label="The classroom">
+          <div class="rules-front">
+            <span class="rules-clock" data-part="clock"><span aria-hidden="true">🕗</span> <b id="clock"></b></span>
+            <span class="rules-bell" data-part="bell" id="bell" aria-label="School bell">🔔</span>
+            <span class="rules-period" id="period"></span>
+          </div>
+          <div class="rules-teacher" data-part="teacher">
+            <span class="rules-teacher-face" id="teacher-face" aria-hidden="true"></span>
+            <span class="rules-say" id="teacher-say"></span>
+          </div>
+          <div class="rules-desks" id="desks"></div>
+        </section>
+
+        <section class="rules-game chunky" aria-label="The game corner">
+          <h3 class="rules-h">Game corner: Snakes and Ladders</h3>
+          <div class="rules-players">
+            <div class="rules-player" data-spot="zoya"><span class="rules-pface" id="face-zoya">👧</span><span><i class="rules-token rules-t-zoya"></i> Zoya</span></div>
+            <button class="rules-dice press" data-piece="dice" id="dice" aria-label="The dice">🎲</button>
+            <div class="rules-player" data-spot="ishaan"><span class="rules-pface" id="face-ishaan">👦</span><span><i class="rules-token rules-t-ishaan"></i> Ishaan</span></div>
+          </div>
+          <p class="rules-shout" id="shout" aria-live="polite"></p>
+          <div class="rules-track" id="track"></div>
+          <div class="rules-closed" id="closed" hidden>🚫 Closed: no games, ever</div>
+        </section>
+
+        <section class="rules-boards">
+          <div class="rules-board-wrap">
+            <h3 class="rules-h"><span data-part="board">📌 Rule board</span></h3>
+            <div class="rules-board chunky" data-spot="board" id="board" aria-label="Rule board: drop rules here"></div>
+          </div>
+          <div class="rules-board-wrap">
+            <h3 class="rules-h">📦 Rule box</h3>
+            <div class="rules-box" data-spot="box" id="box" aria-label="Rule box: rules not in use"></div>
+          </div>
+          <div class="rules-maker chunky" id="maker">
+            <h3 class="rules-h">✏️ Make a fair rule</h3>
+            <div class="rules-chips" role="group" aria-label="The rule">
+              <button class="rules-chip" data-what="bags" aria-pressed="true">🎒 Bags</button>
+              <button class="rules-chip" data-what="tap" aria-pressed="false">🚰 Water tap</button>
+              <button class="rules-chip" data-what="books" aria-pressed="false">📚 Books</button>
+            </div>
+            <div class="rules-chips" role="group" aria-label="Who it’s for">
+              <button class="rules-chip" data-who="all" aria-pressed="false">Everyone</button>
+              <button class="rules-chip" data-who="blue" aria-pressed="false">Only blue bags</button>
+              <button class="rules-chip" data-who="s" aria-pressed="false">Only names with S</button>
+            </div>
+            <div class="rules-chips" role="group" aria-label="Why">
+              <button class="rules-chip" data-why="reason" aria-pressed="false" id="why-reason"></button>
+              <button class="rules-chip" data-why="none" aria-pressed="false">Just because</button>
+            </div>
+            <div class="rules-slot" data-spot="maker" id="maker-slot">
+              <button class="rules-rule rules-mine" data-piece="rule" data-rule="mine" id="mine"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Run the class</span></h2>
+        <p class="sub">This class has no rules, and it’s chaos! Drag a rule from the box onto the rule board (or tap a rule, then tap the board). Then pass the dice to whoever’s turn it is.</p>
+        <div class="buttons">
+          <button class="btn big press" id="pile">📜 Pile on more rules</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 New day</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">Drag a rule off the board, back into the box, and watch what comes back.</p>
+        <div class="buttons">
+          <button class="btn big press" id="clear-rules">🧹 Take every rule down</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="first">Pin a rule on the board, and watch <b>one problem stop</b>.</li>
+          <li data-challenge="calm">Get the <b>chaos meter</b> all the way down.</li>
+          <li data-challenge="game">Finish a game of <b>Snakes and Ladders</b>, taking turns.</li>
+          <li data-challenge="off">Take a good rule off the board. What comes back?</li>
+          <li data-challenge="toomany">Press <b>Pile on more rules</b> until the fun runs out.</li>
+          <li data-challenge="justright">Take the silly rules down, and keep the good ones: <b>just right</b>.</li>
+          <li data-challenge="fair">Make a <b>fair rule</b> of your own and pin it up.</li>
+          <li data-challenge="parts">Tap all <b>6 parts</b>: the meters, the clock, the bell, the teacher, and the board. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>A good rule is <b>for everyone</b>, is <b>fair</b>, and has a <b>reason</b>.</li>
+          <li>Rules for a whole country are called <b>laws</b>.</li>
+          <li><b>Snakes and Ladders</b> began in India, as an old game called <b>Gyan Chaupar</b> (the game of knowledge).</li>
+          <li>Cricket’s rules are called the <b>Laws of Cricket</b>. A club in London (the MCC) has looked after them since <b>1788</b>.</li>
+          <li>In India, cars, buses, and bikes keep to the <b>left</b> side of the road.</li>
+          <li>India’s biggest rulebook is the <b>Constitution</b>. It’s the longest written constitution of any country.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/rules.js"></script>
+</body>
+</html>
