@@ -1057,6 +1057,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 .preamble-faith span { font-size: 1.6rem; line-height: 1.1; }
 .preamble-equal .preamble-faith { background: var(--yellow); color: var(--pill-ink); }
 .flat-stage.paused .preamble-land { opacity: .8; }
+/* The info card sits over the country, not over the promises she's tapping. */
+.flat-stage:has(.preamble-scene) .info { left: auto; right: 14px; top: 14px; bottom: auto; }
 
 @media (prefers-reduced-motion: no-preference) {
   .preamble-flag { animation: preamble-wave 1.6s ease-in-out infinite alternate; }

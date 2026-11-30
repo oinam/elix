@@ -98,7 +98,7 @@ function draw() {
 
 // ---------- Dragging ----------
 
-createDrag({
+const drag = createDrag({
   root: sceneEl,
   pieces: '[data-piece]',
   spots: '[data-spot]',
@@ -153,6 +153,7 @@ bindToggle('pause', (p) => {
 });
 
 $('reset').addEventListener('click', () => {
+  drag.cancel();
   ORDER.forEach((w) => trayEl.append(tile(w)));
   votes = 0;
   draw();
