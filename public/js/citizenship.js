@@ -8,9 +8,9 @@ import { bindToggle } from './controls.js';
 
 const PARTS = {
   home: { name: 'Home circle', text: 'The people you live with: your smallest community. Right: to be cared for, fed, and kept safe. Duty: help out at home, and be kind to your family.' },
-  school: { name: 'School circle', text: 'Your class, your teachers, and your friends. Right: to learn, and in India school is free for every child from 6 to 14. Duty: follow class rules, and let others learn too.' },
+  school: { name: 'School circle', text: 'Your class, your teachers, and your friends. Right: to learn. In India, every child from 6 to 14 has the right to free school. Duty: follow class rules, and let others learn too.' },
   neighborhood: { name: 'Neighborhood circle', text: 'The people who live near you, in your colony or village. Right: to use the park and the lanes. Duty: keep them clean, and help your neighbors.' },
-  city: { name: 'City circle', text: 'Your city or district. Its local government (in a big city, the municipal corporation) runs things for everyone. Right: water, streetlights, and rubbish pickup. Duty: grown-ups pay for them, and everyone saves water.' },
+  city: { name: 'City circle', text: 'Your city or district. Its local government (in a big city, the municipal corporation) runs things for everyone. Right: water, streetlights, and trash pickup. Duty: grown-ups pay for them, and everyone saves water.' },
   state: { name: 'State circle', text: 'India has 28 states and 8 union territories. Right: at 18, you can vote for an MLA, who helps make your state’s laws. Duty: follow those laws.' },
   country: { name: 'Country circle', text: 'India! Many people are citizens from the day they’re born; others become citizens later. Right: the rights in the Constitution, like being treated equally. Duty: respect the Constitution, the flag, and the anthem.' },
 };
@@ -55,7 +55,7 @@ const PIECES = [
 // What stops when a circle is switched off.
 const LOST = {
   school: ['📚 No lessons, and no teachers to ask', '⚽ No classmates to play with', '📏 No class rules, so no fair turns'],
-  city: ['🚱 The taps run dry', '🗑️ Rubbish piles up in the lanes', '🌑 The streetlights go dark', '🚧 Broken roads stay broken'],
+  city: ['🚱 The taps run dry', '🗑️ Trash piles up in the lanes', '🌑 The streetlights go dark', '🚧 Broken roads stay broken'],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -190,10 +190,10 @@ bindToggle('ring-school', (isOn) => {
 
 bindToggle('ring-city', (isOn) => {
   switchRing('city', isOn);
-  if (isOn) cello.say('The city is back: water, lights, and rubbish pickup for everyone.', { ms: 4500 });
+  if (isOn) cello.say('The city is back: water, lights, and trash pickup for everyone.', { ms: 4500 });
   else {
     complete('nocity');
-    cello.say('No city circle: dry taps, dark streets, and rubbish everywhere. Even your home needs the city!', { mood: 'wow', ms: 6000 });
+    cello.say('No city circle: dry taps, dark streets, and trash everywhere. Even your home needs the city!', { mood: 'wow', ms: 6000 });
   }
 });
 
