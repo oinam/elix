@@ -41,7 +41,11 @@ export function createLesson({
   // itself for those, so a tap both acts and explains.
   stageEl.addEventListener('click', (e) => {
     const el = e.target.closest('[data-part]');
-    if (!el || el.closest('button') || !parts[el.dataset.part]) return;
+    if (!el || !parts[el.dataset.part]) return;
+    // A button or a piece inside the part does its own job; only the part's
+    // own surface (or a part that is itself a button) opens the card.
+    const inner = e.target.closest('button, [data-piece]');
+    if (inner && inner !== el && el.contains(inner)) return;
     showInfo(el.dataset.part);
   });
 
