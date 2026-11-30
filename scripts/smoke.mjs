@@ -75,6 +75,8 @@ async function startChrome() {
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader', // WebGL without a GPU
     '--mute-audio', '--no-first-run', '--no-default-browser-check', '--hide-scrollbars',
+    // Pages run in parallel tabs; don't let Chrome slow the timers of the ones in the background.
+    '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
     'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
   children.push(chrome);
