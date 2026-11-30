@@ -1082,6 +1082,115 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .preamble-faith { min-width: 0; flex: 1 1 0; padding: 4px 2px; font-size: .75rem; }
 }
 
+/* ---------- vedicvillage (Social Science) ---------- */
+
+.vedicvillage-scene {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start;
+  grid-template-areas: "house market" "people market" "council council";
+}
+.vedicvillage-house { grid-area: house; }
+.vedicvillage-market { grid-area: market; }
+.vedicvillage-title { margin: 0 0 10px; font-size: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vedicvillage-nocoins {
+  padding: 2px 10px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yellow); color: var(--pill-ink); font-size: .85rem; transform: rotate(-2deg);
+}
+.vedicvillage-build { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.vedicvillage-plot {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 8px;
+  border: 2px dashed var(--ink); border-radius: 16px; background: var(--surface-2); color: var(--text); cursor: pointer;
+}
+.vedicvillage-plot svg { width: 100%; max-width: 240px; height: auto; display: block; }
+.vedicvillage-step { font-weight: 900; }
+.vedicvillage-ground { fill: var(--green); opacity: .6; }
+.vedicvillage-layer { opacity: 0; transition: opacity .4s; }
+.vedicvillage-layer.on { opacity: 1; }
+.vedicvillage-layer[data-layer="posts"] rect { fill: var(--dough); stroke: var(--ink); stroke-width: 2; }
+.vedicvillage-layer[data-layer="wattle"] path { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round; }
+.vedicvillage-daub { fill: var(--orange); stroke: var(--ink); stroke-width: 2; }
+.vedicvillage-thatch { fill: var(--yellow); stroke: var(--ink); stroke-width: 2; }
+.vedicvillage-tray { display: flex; flex-direction: column; gap: 8px; }
+.vedicvillage-piece {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 4px 12px;
+  border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 3px 0 var(--ink);
+  background: var(--surface); color: var(--text); font-weight: 800; text-align: left;
+}
+.vedicvillage-piece[hidden] { display: none; }
+.vedicvillage-tray .vedicvillage-piece { justify-content: flex-start; }
+
+.vedicvillage-traders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vedicvillage-trader {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 8px;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--surface-2); color: var(--text);
+  font-size: .9rem; text-align: left; cursor: pointer;
+}
+.vedicvillage-trader b { font-size: .95rem; }
+.vedicvillage-trader.done { background: var(--green); color: var(--pill-ink); }
+.vedicvillage-trader.done::after { content: "✓ Swapped"; font-weight: 900; }
+.vedicvillage-face { font-size: 1.8rem; line-height: 1; }
+.vedicvillage-label { margin: 10px 0 6px; font-weight: 800; color: var(--muted); }
+.vedicvillage-bag, .vedicvillage-wealth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vedicvillage-wealth {
+  margin-top: 8px; padding: 6px 10px; border: 2px dashed var(--ink); border-radius: 14px;
+}
+.vedicvillage-herdlabel { font-weight: 900; margin-right: 4px; padding: 10px 4px; cursor: pointer; text-decoration: underline dotted; }
+.vedicvillage-cow { min-width: 48px; font-size: 1.5rem; padding: 0 6px; }
+
+.vedicvillage-council { grid-area: council; }
+.vedicvillage-rulers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vedicvillage-ruler {
+  display: flex; flex-direction: column; align-items: center; padding: 8px 4px; min-width: 0;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--surface-2); cursor: pointer; text-align: center;
+}
+.vedicvillage-ruler > span { font-size: 2rem; line-height: 1.1; }
+.vedicvillage-ruler small { color: var(--muted); font-weight: 800; }
+.vedicvillage-rajan { background: var(--yellow); color: var(--pill-ink); }
+.vedicvillage-rajan small { color: var(--pill-ink); }
+.vedicvillage-assemblies {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 8px;
+  border: 2px dashed var(--ink); border-radius: 14px; cursor: pointer;
+}
+.vedicvillage-assembly {
+  display: flex; flex-direction: column; align-items: center; padding: 6px; border-radius: 12px;
+  background: var(--blue); color: var(--pill-ink); font-size: 1.3rem;
+}
+.vedicvillage-assembly b { font-size: 1rem; }
+.vedicvillage-assemblies.gone .vedicvillage-assembly { display: none; }
+.vedicvillage-empty { grid-column: 1 / -1; margin: 6px; text-align: center; font-weight: 800; color: var(--muted); }
+.vedicvillage-empty[hidden] { display: none; }
+.vedicvillage-question { margin: 12px 0 8px; font-size: 1.15rem; font-weight: 900; }
+.vedicvillage-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
+.vedicvillage-choices .btn { min-height: 48px; text-align: left; }
+.vedicvillage-outcome { min-height: 1.4em; margin: 10px 0 0; font-weight: 800; line-height: 1.35; }
+.vedicvillage-next { margin-top: 10px; }
+
+.vedicvillage-people { grid-area: people; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.vedicvillage-people .vedicvillage-title { margin: 0; }
+.vedicvillage-nest { cursor: pointer; }
+.vedicvillage-ring { padding: 6px 8px; border: 2px solid var(--ink); border-radius: 16px; }
+.vedicvillage-ring > b { display: block; font-size: .9rem; margin-bottom: 4px; }
+.vedicvillage-jana { background: var(--surface-2); }
+.vedicvillage-vis { background: var(--purple); color: var(--pill-ink); display: flex; flex-wrap: wrap; gap: 6px; }
+.vedicvillage-vis > b { flex-basis: 100%; }
+.vedicvillage-kula { background: var(--surface); color: var(--text); font-size: 1.1rem; }
+.vedicvillage-work {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px;
+  border: 2px solid var(--ink); border-radius: 16px; background: var(--surface-2); cursor: pointer; font-size: 1.2rem;
+}
+.vedicvillage-work b { font-size: 1rem; }
+.flat-stage.paused .vedicvillage-scene { opacity: .8; }
+@media (prefers-reduced-motion: reduce) {
+  .vedicvillage-layer { transition: none; }
+}
+@media (max-width: 820px) {
+  .vedicvillage-scene { grid-template-columns: minmax(0, 1fr); grid-template-areas: "house" "market" "people" "council"; }
+  .vedicvillage-build { grid-template-columns: minmax(0, 1fr); }
+  .vedicvillage-tray { flex-direction: row; flex-wrap: wrap; }
+  .vedicvillage-traders { grid-template-columns: minmax(0, 1fr); }
+  .vedicvillage-trader { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; }
+  .vedicvillage-trader .vedicvillage-face { grid-row: span 3; }
+}
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {

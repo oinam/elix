@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Vedic village · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../unit-6.html" aria-label="Back to Unit 6">←<span class="wide-only">&nbsp;Unit 6</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🛖 </span>A Vedic village</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky flat-stage" id="stage">
+      <div class="lesson-scene vedicvillage-scene" id="scene">
+        <section class="tile-box chunky vedicvillage-house" aria-label="Build a house">
+          <h3 class="vedicvillage-title">1. Build a house</h3>
+          <div class="vedicvillage-build">
+            <button class="vedicvillage-plot" data-spot="plot" id="plot" aria-label="The house plot: drop a step here">
+              <svg viewBox="0 0 200 150" aria-hidden="true">
+                <ellipse class="vedicvillage-ground" cx="100" cy="138" rx="96" ry="10"/>
+                <g class="vedicvillage-layer" data-layer="posts">
+                  <rect x="28" y="62" width="9" height="76" rx="3"/>
+                  <rect x="70" y="56" width="9" height="82" rx="3"/>
+                  <rect x="121" y="56" width="9" height="82" rx="3"/>
+                  <rect x="163" y="62" width="9" height="76" rx="3"/>
+                </g>
+                <g class="vedicvillage-layer" data-layer="wattle">
+                  <path d="M32 72 Q55 80 74 70 Q100 62 126 70 Q148 80 168 72"/>
+                  <path d="M32 88 Q55 96 74 86 Q100 78 126 86 Q148 96 168 88"/>
+                  <path d="M32 104 Q55 112 74 102 Q100 94 126 102 Q148 112 168 104"/>
+                  <path d="M32 120 Q55 128 74 118 Q100 110 126 118 Q148 128 168 120"/>
+                </g>
+                <path class="vedicvillage-layer vedicvillage-daub" data-layer="daub" d="M28 64 L172 64 L172 138 L28 138 Z M88 138 L88 100 Q100 88 112 100 L112 138 Z" fill-rule="evenodd"/>
+                <path class="vedicvillage-layer vedicvillage-thatch" data-layer="thatch" d="M10 70 Q100 -10 190 70 Q100 52 10 70 Z"/>
+              </svg>
+              <span class="vedicvillage-step" id="house-step">Step 1: posts</span>
+            </button>
+            <div class="vedicvillage-tray" id="house-tray" aria-label="Building things">
+              <button class="vedicvillage-piece" data-piece="posts"><span aria-hidden="true">🪵</span> Wooden posts</button>
+              <button class="vedicvillage-piece" data-piece="thatch"><span aria-hidden="true">🌾</span> Thatch roof</button>
+              <button class="vedicvillage-piece" data-piece="daub"><span aria-hidden="true">🟫</span> Wet clay (daub)</button>
+              <button class="vedicvillage-piece" data-piece="wattle"><span aria-hidden="true">🌿</span> Woven branches (wattle)</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tile-box chunky vedicvillage-market" aria-label="The market">
+          <h3 class="vedicvillage-title">2. Swap at the market <span class="vedicvillage-nocoins">No coins yet!</span></h3>
+          <div class="vedicvillage-traders">
+            <button class="vedicvillage-trader" data-spot="potter">
+              <span class="vedicvillage-face" aria-hidden="true">👨</span>
+              <b>Gopa, a potter</b>
+              <span>Has: <span aria-hidden="true">🏺</span> a pot</span>
+              <span>Wants: <span aria-hidden="true">🌾</span> barley</span>
+            </button>
+            <button class="vedicvillage-trader" data-spot="weaver">
+              <span class="vedicvillage-face" aria-hidden="true">👩</span>
+              <b>Ila, a weaver</b>
+              <span>Has: <span aria-hidden="true">🧵</span> cloth</span>
+              <span>Wants: <span aria-hidden="true">🏺</span> a pot</span>
+            </button>
+            <button class="vedicvillage-trader" data-spot="carpenter">
+              <span class="vedicvillage-face" aria-hidden="true">🧔</span>
+              <b>Vasu, a chariot maker</b>
+              <span>Has: <span aria-hidden="true">🛞</span> a wheel</span>
+              <span>Wants: <span aria-hidden="true">🐄</span> a cow</span>
+            </button>
+          </div>
+          <p class="vedicvillage-label">Your things: drag one to someone who wants it.</p>
+          <div class="vedicvillage-bag" id="bag" aria-label="Your things"></div>
+          <div class="vedicvillage-wealth" id="herd" aria-label="Your herd"></div>
+        </section>
+
+        <section class="tile-box chunky vedicvillage-council" aria-label="The tribe’s council">
+          <h3 class="vedicvillage-title">4. Run the tribe</h3>
+          <div class="vedicvillage-rulers">
+            <div class="vedicvillage-ruler vedicvillage-rajan" data-part="rajan"><span aria-hidden="true">🧑‍🦱</span><b id="rajan-name">Rajan</b><small>chief</small></div>
+            <div class="vedicvillage-ruler" data-part="senani"><span aria-hidden="true">🛡️</span><b>Senani</b><small>army chief</small></div>
+            <div class="vedicvillage-ruler" data-part="purohit"><span aria-hidden="true">🔥</span><b>Purohit</b><small>priest</small></div>
+          </div>
+          <div class="vedicvillage-assemblies" id="assemblies" data-part="assemblies">
+            <div class="vedicvillage-assembly"><b>Sabha</b><span aria-hidden="true">👴👩👨👵</span></div>
+            <div class="vedicvillage-assembly"><b>Samiti</b><span aria-hidden="true">👨👩🧔👩👴</span></div>
+            <p class="vedicvillage-empty" id="no-assemblies" hidden>The assembly ground is empty.</p>
+          </div>
+          <div class="vedicvillage-question" id="question"></div>
+          <div class="vedicvillage-choices" id="choices"></div>
+          <p class="vedicvillage-outcome" id="outcome" aria-live="polite"></p>
+          <button class="btn press vedicvillage-next" id="next-question">➡️ Next question</button>
+        </section>
+
+        <section class="tile-box chunky vedicvillage-people" aria-label="The people">
+          <h3 class="vedicvillage-title">3. The people</h3>
+          <div class="vedicvillage-nest" data-part="kula">
+            <div class="vedicvillage-ring vedicvillage-jana"><b>Tribe (jana)</b>
+              <div class="vedicvillage-ring vedicvillage-vis"><b>Clan (vis)</b>
+                <div class="vedicvillage-ring vedicvillage-kula"><b>Family (kula)</b> <span aria-hidden="true">👵👨👩👧👦</span></div>
+                <div class="vedicvillage-ring vedicvillage-kula"><b>Family (kula)</b> <span aria-hidden="true">👴👩👦</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="vedicvillage-work" data-part="varna">
+            <span aria-hidden="true">🌾 🐄 🏺 🧵 🪚 🛞 🔥</span>
+            <b>Work in the village</b>
+          </div>
+        </section>
+      </div>
+
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--green)">Life in a village</span></h2>
+        <p class="sub">About 3,000 years ago, in the north of India. Build a house, swap at the market, and help the tribe decide. Tap the people and groups to learn who they are.</p>
+        <div class="buttons">
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🔁 Start again</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Switch a rule off</span></h2>
+        <p class="sub">The rajan had to listen to two assemblies. Turn them off, and he decides alone.</p>
+        <div class="buttons">
+          <button class="btn press" id="rule-assemblies" aria-pressed="true">🗣️ Sabha and samiti</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="house">Build a <b>wattle and daub</b> house, step by step.</li>
+          <li data-challenge="order">Try to put the <b>roof</b> on first. What goes wrong?</li>
+          <li data-challenge="trade">Make a <b>swap</b> at the market.</li>
+          <li data-challenge="cloth">Get some <b>cloth</b>. The weaver doesn’t want barley!</li>
+          <li data-challenge="choose">Help the people <b>choose a rajan</b>.</li>
+          <li data-challenge="alone">Switch off the <b>sabha and samiti</b>, and see what the rajan does alone.</li>
+          <li data-challenge="parts">Tap all <b>7 people and groups</b> to learn about them. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>We know about these times from the <b>Rig Veda</b>, a book of hymns. For a very long time it wasn’t written down; people learned it <b>by heart</b>.</li>
+          <li>A family’s wealth was its <b>cattle</b>. Cows gave milk and ghee.</li>
+          <li>People grew <b>barley</b> and <b>wheat</b>, and later <b>rice</b>.</li>
+          <li>There were <b>no coins</b>. People swapped things (barter).</li>
+          <li>The word for plough, <b>langala</b>, came from a language spoken here before. The newcomers learned from the people already living here.</li>
+          <li>Early on, some <b>women</b> spoke in the assemblies. Later they were shut out, which wasn’t fair.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/vedicvillage.js"></script>
+</body>
+</html>
