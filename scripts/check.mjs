@@ -116,10 +116,11 @@ for (const f of menuPages) {
 // ---------- topics ----------
 
 const unitPages = html.filter((f) => /\/unit-\d+\.html$/.test(f));
-const listed = (f) => new Set((source[f].match(/data-topics="([^"]+)"/)?.[1] ?? '').split(/\s+/).filter(Boolean));
+// Every data-topics list on a page (the ELI10 shelf has one per book).
+const listed = (f) => new Set([...source[f].matchAll(/data-topics="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
 const menus = ['index.html', '10/index.html'].map((p) => join(PUBLIC, p));
-const sciencePills = new Set([...source[join(PUBLIC, '10/science/index.html')].matchAll(/data-topics="([^"]+)"/g)]
-  .flatMap((m) => m[1].split(/\s+/)));
+// Each book's page (10/science/, 10/social-science/) has one data-topics list per unit.
+const bookPage = (f) => join(PUBLIC, relative(PUBLIC, f).split('/').slice(0, 2).join('/'), 'index.html');
 const pillOnUnit = new Map(); // topic id → the unit page with its stars pill
 for (const f of unitPages) {
   for (const m of source[f].matchAll(/id="stars-([\w-]+)"/g)) pillOnUnit.set(m[1], f);
@@ -179,8 +180,9 @@ for (const f of topicPages) {
   for (const menu of menus) {
     if (!listed(menu).has(topic)) fail('topics', rel(menu), `data-topics is missing “${topic}”`);
   }
-  // The Science page has one data-topics list per unit.
-  if (!sciencePills.has(topic)) fail('topics', '10/science/index.html', `no unit card lists “${topic}”`);
+  // Its book's page lists it on the right unit's card.
+  const book = bookPage(f);
+  if (!source[book] || !listed(book).has(topic)) fail('topics', rel(book), `no unit card lists “${topic}”`);
   pass('topics', `${where} (${topic}, ${challenges.length} challenges)`);
 }
 for (const menu of menus) {
@@ -206,8 +208,8 @@ for (const m of outsideThemes.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(/gi)
 }
 const used = new Set([...[css, ...html.map((f) => source[f]), ...js.map((f) => source[f])].join('\n').matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
 for (const v of used) {
-  // A var set inline by the page (style="--wave: …") counts as defined.
-  if (!defined.has(v) && !html.some((f) => source[f].includes(`${v}:`)) && !js.some((f) => source[f].includes(`'${v}'`))) {
+  // A var set inline by the page (style="--wave: …"), or by its script, counts as defined.
+  if (!defined.has(v) && ![...html, ...js].some((f) => source[f].includes(`${v}:`)) && !js.some((f) => source[f].includes(`'${v}'`))) {
     fail('css', 'var()', `${v} is used but never defined`);
   }
 }

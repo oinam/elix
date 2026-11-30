@@ -10,6 +10,10 @@ import { createMascot, celebrate } from './mascot.js';
 import { loadProgress, saveProgress, clearProgress } from './progress.js';
 import { speak, stopSpeaking } from './voice.js';
 import { addAsk } from './ask.js';
+import { bindToggle } from './controls.js';
+
+// The DOM helpers live in js/controls.js (no Three.js), so 2D pages can use them too.
+export { bindSlider, bindToggle } from './controls.js';
 
 export function createExplorer({
   topic,
@@ -200,28 +204,4 @@ export function createExplorer({
   }, 600);
 
   return { addLabel, tagPart, untagPart, showLabels, complete, cello };
-}
-
-// A slider with a live readout in <output id="<id>-out">. Calls onChange now
-// and on every move.
-export function bindSlider(id, format, onChange) {
-  const input = document.getElementById(id);
-  const out = document.getElementById(`${id}-out`);
-  const update = () => {
-    const value = Number(input.value);
-    out.textContent = format(value);
-    onChange(value);
-  };
-  input.addEventListener('input', update);
-  update();
-}
-
-// A button that flips aria-pressed on each click.
-export function bindToggle(id, onChange) {
-  const button = document.getElementById(id);
-  button.addEventListener('click', () => {
-    const on = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(on));
-    onChange(on);
-  });
 }

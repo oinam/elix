@@ -224,10 +224,12 @@ async function check(tab, base, path) {
     const stage = await tab.eval(`(() => {
       // The 3D view is the biggest canvas (the microscope also has a 2D one).
       const area = (el) => el.getBoundingClientRect().width * el.getBoundingClientRect().height;
-      const c = [...document.querySelectorAll('#stage canvas')].sort((a, b) => area(b) - area(a))[0];
+      // A 2D lesson (.flat-stage, js/lesson.js) is drawn in HTML: tap the stage itself.
+      const flat = document.querySelector('#stage.flat-stage');
+      const c = flat ?? [...document.querySelectorAll('#stage canvas')].sort((a, b) => area(b) - area(a))[0];
       if (!c) return { error: 'no canvas in #stage' };
       const r = c.getBoundingClientRect();
-      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      const gl = flat ? true : !!(c.getContext('webgl2') || c.getContext('webgl'));
       return { x: r.x, y: r.y, w: r.width, h: r.height, gl: !!gl,
         stars: document.getElementById('try-count')?.textContent ?? '' };
     })()`);
