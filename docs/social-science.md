@@ -70,13 +70,13 @@ Where the book disagrees, the site keeps the right fact (as with Science).
 | Latin for mother is “mateer” | *mater* (Greek *mētēr*, German *Mutter*, Sanskrit *mātṛ*) |
 | The Aryans came from the Caspian Sea area in southern Russia | The grasslands (steppes) north of the Caspian and Black Seas, then Central Asia; historians still discuss the details |
 | They crossed the Himalayas | They came through the passes of the northwest (the Hindu Kush) |
-| They brought iron | The early Vedic people used copper and bronze; iron came into use in north India later, around 1200 to 1000 BCE |
-| kula, then vis, then jana, then grama | Historians usually give kula (family), grama, vis, then jana (tribe); the page shows family inside clan inside tribe, and doesn’t lean on the order |
-| Ashoka came to the throne in 213 BCE (timeline) | About 268 BCE |
+| They brought iron | Iron’s start in India is still debated. The Rig Veda’s metal (*ayas*) was most likely copper or bronze; iron spread in north India in later Vedic times, from about 1200 to 1000 BCE. Say “historians think” |
+| kula, then vis, then jana, then grama | The usual textbook order is kula (family), grama, vis (clan), then jana (tribe), but sources disagree about grama and vis. The page nests family inside clan inside tribe, and leaves grama out of the order |
+| Ashoka came to the throne in 213 BCE (timeline) | About 268 BCE (crowned about 269; some say he took power about 273) |
 | Mahavira born 599 BCE, Buddha 563 BCE | Those are the traditional dates; many historians now place both later. Say “about” |
 | Vedas written down around the 2nd century BCE | Not known for sure; they were passed on by memory for a very long time. Keep to that |
 
-Check each of these against an NCERT book (Class 6 *Our Pasts*, Class 6 to 8 *Social and Political Life*) before its lesson is built.
+Checked on 2026-11-30 against a second source: the 86th Amendment (2002) added duty 51A(k); Ashoka about 268 BCE; the kula, grama, vis, and jana order, and iron’s dates, are both still debated. A lesson states only what this table holds, and hedges where it says “debated”.
 
 ## Pilot facts (Election day)
 
@@ -87,7 +87,7 @@ Check each of these against an NCERT book (Class 6 *Our Pasts*, Class 6 to 8 *So
 - Since 2013, the machine has a NOTA (“None of the above”) button.
 - Voting is secret: no one may see or ask how you voted.
 - About 97 crore people could vote in the 2024 general election, the biggest election in the world.
-- For years, a polling booth was set up in the Gir forest for just one voter.
+- Every general election, a polling booth is set up deep in the Gir forest for just one voter, a temple priest (again in 2024), because no voter should have to go more than 2 km to vote.
 
 ## Next steps
 

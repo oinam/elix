@@ -21,8 +21,8 @@ const CANDIDATES = {
 };
 
 // The line, in order. pick is who they'd choose in secret; brave voters stick
-// to it even when someone's watching. repeat: Farhan, back in a hat with his
-// brother’s card.
+// to it even when someone's watching. One of the first few voters comes back
+// later in a hat (see newElection), a different one each time.
 const VOTERS = [
   { name: 'Asha', age: 34, face: '👩', pick: 'turtle', brave: true },
   { name: 'Dev', age: 19, face: '👦', pick: 'rocket' },
@@ -30,7 +30,6 @@ const VOTERS = [
   { name: 'Meena', age: 71, face: '👵', pick: 'umbrella' },
   { name: 'Farhan', age: 52, face: '👨', pick: 'turtle' },
   { name: 'Kabir', age: 18, face: '🧑', pick: 'rocket' },
-  { name: 'Imran', age: 50, face: '👨', hat: true, pick: 'turtle', repeat: 'Farhan' },
   { name: 'Lakshmi', age: 45, face: '👩', pick: 'turtle' },
   { name: 'Tenzin', age: 17, face: '🧒' },
   { name: 'Joseph', age: 28, face: '🧔', pick: 'turtle' },
@@ -61,9 +60,18 @@ let paused = false;
 let mock = null; // a Set of the buttons tested, while the mock poll is on
 let election;
 
+// Someone who voted early comes back in a hat, with a borrowed card.
+function withRepeater() {
+  const line = VOTERS.map((v) => ({ ...v }));
+  const early = line.slice(0, 5).filter((v) => v.age >= 18);
+  const who = early[Math.floor(Math.random() * early.length)];
+  line.splice(6, 0, { ...who, name: 'Someone in a hat', hat: true, brave: false, repeat: who.name });
+  return line;
+}
+
 function newElection() {
   election = {
-    line: VOTERS.map((v) => ({ ...v })),
+    line: withRepeater(),
     voter: null, // at the desk
     inBooth: null, // waiting for Ballot, or voting
     inked: new Set(), // who has ink on their finger
@@ -71,6 +79,7 @@ function newElection() {
     votes: { rocket: 0, umbrella: 0, turtle: 0 },
     ballots: 0,
     doubles: 0,
+    doubler: '', // who voted twice
     pressured: 0,
     closed: false,
   };
@@ -202,7 +211,10 @@ ballotBtn.addEventListener('click', async () => {
   // Watched, most people give in. Brave ones don't.
   const choice = rules.secret || v.brave ? v.pick : 'umbrella';
   if (choice !== v.pick) election.pressured += 1;
-  if (election.voted.has(v.repeat ?? v.name)) election.doubles += 1;
+  if (election.voted.has(v.repeat ?? v.name)) {
+    election.doubles += 1;
+    election.doubler = v.repeat;
+  }
   election.voted.add(v.repeat ?? v.name);
   election.votes[choice] += 1;
   election.ballots += 1;
@@ -274,7 +286,7 @@ countBtn.addEventListener('click', () => {
   if (pushed) complete('nosecret');
   if (election.doubles > 0) {
     complete('noink');
-    cello.say(`Uh-oh! ${ballots} votes, but only ${voted.size} voters. Farhan came back in a hat and voted twice. Ink stops that!`, { mood: 'wow', ms: 8000 });
+    cello.say(`Uh-oh! ${ballots} votes, but only ${voted.size} voters. ${election.doubler} came back in a hat and voted twice. Ink stops that!`, { mood: 'wow', ms: 8000 });
   } else if (pushed) {
     cello.say('Umbrella won, but most people really wanted someone else. They were scared of the loud man. That’s why votes are secret!', { mood: 'wow', ms: 8000 });
   } else if (ballots === 0) {
