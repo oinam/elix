@@ -100,11 +100,35 @@ export async function speak(text) {
     });
     try {
       await clip.play();
-    } catch {
-      return; // browsers block sound until the first tap, so the greeting may stay quiet
+    } catch (err) {
+      if (err?.name === 'NotAllowedError') saveForFirstTap(text, mine);
+      return;
     }
     await done;
   }
+}
+
+// Browsers keep a page quiet until its first tap or key press, so the
+// greeting Cello says on arrival is blocked. Keep that line, and say it
+// right after the first tap, unless the tap made Cello say something newer
+// (or turned Voice off): either one bumps `turn`.
+let waiting = null; // { text, turn } of the line the browser blocked
+
+function saveForFirstTap(text, mine) {
+  const armed = waiting !== null;
+  waiting = { text, turn: mine };
+  if (armed) return;
+  const events = ['pointerup', 'keydown'];
+  const unlock = () => {
+    for (const type of events) removeEventListener(type, unlock, true);
+    // After the tap's own click handlers, so a line they say wins.
+    setTimeout(() => {
+      const line = waiting;
+      waiting = null;
+      if (line && line.turn === turn) speak(line.text);
+    });
+  };
+  for (const type of events) addEventListener(type, unlock, true);
 }
 
 // A Voice on/off button in the top bar, next to Light/Dark. Only shows up
