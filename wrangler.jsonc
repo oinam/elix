@@ -11,7 +11,7 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Ask Cello's limits: questions per visitor per minute, and for the whole site.
+  // Ask Elix's limits: questions per visitor per minute, and for the whole site.
   // The namespace ids are ours to pick; they only need to be unique in the account.
   "ratelimits": [
     { "name": "ASK_PER_VISITOR", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },

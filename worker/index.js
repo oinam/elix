@@ -1,4 +1,4 @@
-// The site's one bit of server code: Ask Cello. Everything else is a static
+// The site's one bit of server code: Ask Elix. Everything else is a static
 // file from public/; wrangler.jsonc only sends /api/* here.
 //
 //   GET  /api/ask  → { ready }  (is the Anthropic key set?)
@@ -14,7 +14,7 @@ const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 200;
 const MAX_CONTEXT = 2500;
 
-const SYSTEM = `You are Cello, a friendly cartoon cell on ELIx, a learning website (science and social science) for a 10-year-old in Grade 5 in India who follows the NCERT syllabus. She is exploring one page and has typed a question.
+const SYSTEM = `You are Elix, a friendly cartoon cell on ELIx, a learning website (science and social science) for a 10-year-old in Grade 5 in India who follows the NCERT syllabus. She is exploring one page and has typed a question.
 
 How to answer:
 - At most three short sentences, in everyday words a 10-year-old knows. Plain text only: no lists, no headings, no markdown.
@@ -33,7 +33,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
 });
 
-// Lines Cello says when there's no real answer. Curly quotes: she reads these.
+// Lines Elix says when there's no real answer. Curly quotes: she reads these.
 const SAY = {
   off: 'My thinking cap is off right now. Try exploring the page instead!',
   busy: 'Phew, so many questions! Let’s wait a minute, then ask again.',
@@ -96,7 +96,7 @@ async function ask(request, env) {
     return json({ answer: answer || SAY.oops });
   } catch (error) {
     if (error instanceof Anthropic.RateLimitError) return json({ answer: SAY.busy }, 429);
-    console.error('Ask Cello failed:', error instanceof Anthropic.APIError ? error.status : error.name);
+    console.error('Ask Elix failed:', error instanceof Anthropic.APIError ? error.status : error.name);
     return json({ answer: SAY.oops }, 502);
   }
 }

@@ -39,7 +39,7 @@ const explorer = createExplorer({
   greeting: 'We’re deep inside a lung, at the end of the tiniest tubes. This is where the magic happens!',
   allPartsLine: 'All 7 parts! You know how oxygen gets into your blood.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -204,7 +204,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   setView(b.dataset.view);
   if (b.dataset.view === 'one') {
     levelCard.textContent = 'One air sac, with a capillary underneath. Watch the gases swap!';
-    if (complete('zoom')) cello.say('One air sac, up close! Its wall is only one cell thick.', { mood: 'wow', ms: 4500 });
+    if (complete('zoom')) elix.say('One air sac, up close! Its wall is only one cell thick.', { mood: 'wow', ms: 4500 });
   } else {
     levelCard.textContent = 'At the end of the smallest tubes: bunches of tiny air sacs, like grapes.';
   }
@@ -213,7 +213,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 bindSlider('pace', (value) => (value <= 3 ? 'resting' : value >= 8 ? 'exercising!' : 'walking'), (value) => {
   state.pace = value;
   if (value >= 10 && complete('exercise')) {
-    cello.say('Exercising! Blood rushes through faster, and you breathe harder to keep up.', { mood: 'wow', ms: 5000 });
+    elix.say('Exercising! Blood rushes through faster, and you breathe harder to keep up.', { mood: 'wow', ms: 5000 });
   }
 });
 
@@ -221,9 +221,9 @@ bindToggle('hold', (on) => {
   state.hold = on;
   if (on) {
     levelCard.textContent = 'Holding your breath: no fresh air comes in, and carbon dioxide piles up.';
-    cello.say('Holding… The oxygen in the air sacs is running low!', { ms: 4000 });
+    elix.say('Holding… The oxygen in the air sacs is running low!', { ms: 4000 });
   } else {
-    cello.say('Phew! A big breath of fresh air.', { ms: 3000 });
+    elix.say('Phew! A big breath of fresh air.', { ms: 3000 });
   }
 });
 
@@ -301,17 +301,17 @@ stage.onFrame((dt) => {
   if (state.view === 'one') {
     state.swapTime += dt;
     if (state.swapTime > 4 && !state.hold && complete('swap')) {
-      cello.say('Oxygen slips through the thin walls into the red blood cells. Now they’re bright red!', { mood: 'wow', ms: 5500 });
+      elix.say('Oxygen slips through the thin walls into the red blood cells. Now they’re bright red!', { mood: 'wow', ms: 5500 });
     }
   }
   if (state.exhaleTime > 0 && state.view === 'one' && complete('out')) {
-    cello.say('Whoosh! The carbon dioxide goes up the tube and out of your body.', { mood: 'wow', ms: 5000 });
+    elix.say('Whoosh! The carbon dioxide goes up the tube and out of your body.', { mood: 'wow', ms: 5000 });
   }
   if (state.hold) {
     state.holdTime += dt;
     if (state.holdTime > 5 && complete('hold')) {
       levelCard.textContent = 'No fresh air: less oxygen for the blood, and carbon dioxide builds up. Time to breathe!';
-      cello.say('The oxygen is running out, and carbon dioxide is piling up. That’s why you have to breathe!', { mood: 'wow', ms: 6000 });
+      elix.say('The oxygen is running out, and carbon dioxide is piling up. That’s why you have to breathe!', { mood: 'wow', ms: 6000 });
     }
   } else {
     state.holdTime = 0;

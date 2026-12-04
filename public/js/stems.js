@@ -39,7 +39,7 @@ const explorer = createExplorer({
   greeting: 'Two stems, cut across! One is woody, like a tree. One is soft, like a sunflower.',
   allPartsLine: 'All 8 parts! You can read a stem like a book.',
 });
-const { addLabel, tagPart, untagPart, complete, cello } = explorer;
+const { addLabel, tagPart, untagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -217,7 +217,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   if (b.dataset.view === 'rings') {
     if (mystery) endMystery();
     levelCard.textContent = 'A slice of a tree trunk. Every light ring and dark ring together is one year.';
-    cello.say('A slice of tree trunk! Grow it one year at a time and watch the rings.', { ms: 4500 });
+    elix.say('A slice of tree trunk! Grow it one year at a time and watch the rings.', { ms: 4500 });
   } else {
     levelCard.textContent = 'Two stems, cut across. Spot the differences!';
   }
@@ -227,12 +227,12 @@ bindToggle('tint', (on) => {
   TINTS.forEach(([material, real, follow]) => material.color.copy(on ? follow : real));
   if (!on) return;
   levelCard.textContent = 'Blue is xylem, orange is phloem. Woody stem: rings. Soft stem: bundles.';
-  if (complete('tint')) cello.say('In the woody stem, the tubes make rings. In the soft stem, they come in bundles!', { mood: 'wow', ms: 6000 });
+  if (complete('tint')) elix.say('In the woody stem, the tubes make rings. In the soft stem, they come in bundles!', { mood: 'wow', ms: 6000 });
 });
 
 document.getElementById('grow-stem').addEventListener('click', () => {
   if (state.grownStem >= 5) {
-    cello.say('That stem is nice and thick! Real stems take a whole year for each ring.', { ms: 4500 });
+    elix.say('That stem is nice and thick! Real stems take a whole year for each ring.', { ms: 4500 });
     return;
   }
   state.grownStem += 1;
@@ -241,34 +241,34 @@ document.getElementById('grow-stem').addEventListener('click', () => {
   bundles.forEach((b) => b.scale.setScalar(1 + state.grownStem * 0.08));
   state.pulse = 1.5;
   levelCard.textContent = 'The cambium made new xylem on its inside, and new phloem on its outside.';
-  if (complete('cambium')) cello.say('Look! The cambium made new tubes, so the stem got thicker.', { mood: 'wow', ms: 5000 });
-  else cello.say('A bit thicker!', { ms: 2000, important: false });
+  if (complete('cambium')) elix.say('Look! The cambium made new tubes, so the stem got thicker.', { mood: 'wow', ms: 5000 });
+  else elix.say('A bit thicker!', { ms: 2000, important: false });
 });
 
 function grow(widths) {
   if (mystery) endMystery();
   if (years.length + widths.length > 40) {
-    cello.say('What a big old tree! Start a new one to grow more.', { ms: 4000 });
+    elix.say('What a big old tree! Start a new one to grow more.', { ms: 4000 });
     return;
   }
   years = years.concat(widths);
   buildStump(years);
   showAge();
   if (years.length >= 10 && complete('grow')) {
-    cello.say(`${years.length} years old! Count the dark rings, and you’ll get the same number.`, { mood: 'wow', ms: 5000 });
+    elix.say(`${years.length} years old! Count the dark rings, and you’ll get the same number.`, { mood: 'wow', ms: 5000 });
   }
 }
 
 document.getElementById('wet-year').addEventListener('click', () => {
   grow([WET]);
-  cello.say('A rainy year: lots of water, so a nice wide ring.', { ms: 3500, important: false });
+  elix.say('A rainy year: lots of water, so a nice wide ring.', { ms: 3500, important: false });
 });
 
 document.getElementById('dry-year').addEventListener('click', () => {
   grow([DRY]);
   levelCard.textContent = 'A dry year makes a thin ring. Look at the outside edge!';
-  if (complete('dry')) cello.say('See that thin ring at the edge? Not much rain, so the tree grew only a little.', { mood: 'wow', ms: 5500 });
-  else cello.say('A dry year: a thin ring.', { ms: 2500, important: false });
+  if (complete('dry')) elix.say('See that thin ring at the edge? Not much rain, so the tree grew only a little.', { mood: 'wow', ms: 5500 });
+  else elix.say('A dry year: a thin ring.', { ms: 2500, important: false });
 });
 
 document.getElementById('ten-years').addEventListener('click', () => {
@@ -280,7 +280,7 @@ document.getElementById('sapling').addEventListener('click', () => {
   years = [WET];
   buildStump(years);
   showAge();
-  cello.say('A brand new tree, just one year old.', { ms: 3000, important: false });
+  elix.say('A brand new tree, just one year old.', { ms: 3000, important: false });
 });
 
 // Mystery stump: count the rings and pick an answer.
@@ -309,17 +309,17 @@ document.getElementById('mystery').addEventListener('click', () => {
     return b;
   }));
   mysteryText.textContent = 'How old was this tree? Count the dark rings, from the middle out.';
-  cello.say('Mystery stump! How old was this tree?', { ms: 3500 });
+  elix.say('Mystery stump! How old was this tree?', { ms: 3500 });
 });
 
 function guess(n) {
   if (n === mystery) {
     mysteryText.textContent = `Yes! ${n} dark rings, so ${n} years old.`;
-    if (complete('count')) cello.say('You got it! You can tell a tree’s age just by counting its rings.', { mood: 'wow', ms: 5000 });
-    else cello.say('Right again! You’re a ring reader.', { ms: 3000 });
+    if (complete('count')) elix.say('You got it! You can tell a tree’s age just by counting its rings.', { mood: 'wow', ms: 5000 });
+    else elix.say('Right again! You’re a ring reader.', { ms: 3000 });
     guessesEl.querySelectorAll('button').forEach((b) => { b.disabled = true; });
   } else {
-    cello.say('So close! Count the dark rings again, from the middle out.', { ms: 4000 });
+    elix.say('So close! Count the dark rings again, from the middle out.', { ms: 4000 });
   }
 }
 

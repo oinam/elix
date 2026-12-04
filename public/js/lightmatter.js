@@ -47,7 +47,7 @@ const explorer = createExplorer({
   greeting: 'Light can go through things, bounce off them, or bend. Let’s test all three!',
   allPartsLine: 'All 8 parts! You know what light does when it meets things.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.5, ...extra });
@@ -226,7 +226,7 @@ function setView(key) {
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 function setBlock(key) {
@@ -248,8 +248,8 @@ document.querySelectorAll('[data-block]').forEach((b) => b.addEventListener('cli
   const key = b.dataset.block;
   setBlock(key);
   levelCard.textContent = BLOCKS[key].line;
-  if (complete(key)) cello.say(BLOCKS[key].line, { mood: 'wow', ms: 4500 });
-  else cello.say(BLOCKS[key].line, { ms: 4000, important: false });
+  if (complete(key)) elix.say(BLOCKS[key].line, { mood: 'wow', ms: 4500 });
+  else elix.say(BLOCKS[key].line, { ms: 4000, important: false });
 }));
 
 // Aim: the beam hits the mirror and bounces back at the same angle.
@@ -272,7 +272,7 @@ function updateMirror() {
   star.material.emissive.setHex(hitStar ? 0xffaa00 : 0x6a5000);
   if (hitStar && complete('mirror')) {
     levelCard.textContent = `The light hit the mirror at ${Math.abs(state.aim)}° and bounced off at ${Math.abs(state.aim)}°. Same angle in and out!`;
-    cello.say('Bullseye! The light bounced off the mirror at the same angle it came in.', { mood: 'wow', ms: 5000 });
+    elix.say('Bullseye! The light bounced off the mirror at the same angle it came in.', { mood: 'wow', ms: 5000 });
   }
 }
 bindSlider('aim', (value) => `${value}°`, (value) => {
@@ -297,7 +297,7 @@ document.getElementById('water').addEventListener('click', (e) => {
   showStraw();
   if (!state.water) {
     levelCard.textContent = 'No water: the straw looks straight. It was never really broken!';
-    if (complete('straw')) cello.say('See? Straight! The water bent the light, and that made the straw look broken.', { mood: 'wow', ms: 5500 });
+    if (complete('straw')) elix.say('See? Straight! The water bent the light, and that made the straw look broken.', { mood: 'wow', ms: 5500 });
   } else {
     levelCard.textContent = 'Water back in. The light bends at the surface, so the straw looks broken again.';
   }

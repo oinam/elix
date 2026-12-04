@@ -54,7 +54,7 @@ const explorer = createExplorer({
   allPartsLine: 'All 9 parts! You can tell a plant cell from an animal cell.',
   onPart: (key) => spotted(key),
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- The plant cell (from a leaf) ----------
 
@@ -198,7 +198,7 @@ function spotted(key) {
   found.add(key);
   showSpotCount();
   if (found.size === DIFFERENCES.length && complete('spot')) {
-    setTimeout(() => cello.say('All 4 differences! Wall, chloroplasts, and a big vacuole for plants. Centrioles for animals.', { mood: 'wow', ms: 6500 }), 2600);
+    setTimeout(() => elix.say('All 4 differences! Wall, chloroplasts, and a big vacuole for plants. Centrioles for animals.', { mood: 'wow', ms: 6500 }), 2600);
   }
 }
 
@@ -219,14 +219,14 @@ document.querySelectorAll('[data-sort]').forEach((b) => {
     const item = SORT[sortOrder[sortAt]];
     if (b.dataset.sort !== item.answer) {
       const hint = item.answer === 'both' ? 'Look at both cells closely!' : 'Look for it in both cells!';
-      cello.say(`Not quite. ${hint}`, { mood: 'sad', ms: 3000 });
+      elix.say(`Not quite. ${hint}`, { mood: 'sad', ms: 3000 });
       return;
     }
     sorted.add(item.thing);
     if (sorted.size === SORT.length && complete('sort')) {
-      cello.say(`${item.why} You sorted them all!`, { mood: 'wow', ms: 6000 });
+      elix.say(`${item.why} You sorted them all!`, { mood: 'wow', ms: 6000 });
     } else {
-      cello.say(item.why, { ms: 4000 });
+      elix.say(item.why, { ms: 4000 });
     }
     sortAt = (sortAt + 1) % sortOrder.length;
     if (sortAt === 0) sortOrder = [...SORT.keys()].sort(() => Math.random() - 0.5);
@@ -254,9 +254,9 @@ bindToggle('sun', (on) => {
     : 'Tap the parts only one cell has · Drag to spin';
   if (!on) return;
   if (complete('sun')) {
-    cello.say('Only the plant cell makes food! Its chloroplasts turn sunlight into sugar. Animal cells can’t, so you have to eat!', { mood: 'wow', ms: 7000 });
+    elix.say('Only the plant cell makes food! Its chloroplasts turn sunlight into sugar. Animal cells can’t, so you have to eat!', { mood: 'wow', ms: 7000 });
   } else {
-    cello.say('Sunshine! The chloroplasts get busy making sugar.', { ms: 3000 });
+    elix.say('Sunshine! The chloroplasts get busy making sugar.', { ms: 3000 });
   }
 });
 
@@ -299,11 +299,11 @@ bindSlider('water', (v) => (v <= 1 ? 'Dried out' : v >= 9 ? 'Soaking' : v === 5 
   if (v <= 1 && !tried.has('dry')) {
     tried.add('dry');
     complete('dry');
-    cello.say('Thirsty! The plant cell’s vacuole shrinks, and the inside pulls away from the wall. That’s why plants droop. The animal cell shrivels up.', { mood: 'sad', ms: 8000 });
+    elix.say('Thirsty! The plant cell’s vacuole shrinks, and the inside pulls away from the wall. That’s why plants droop. The animal cell shrivels up.', { mood: 'sad', ms: 8000 });
   } else if (v >= 9 && !tried.has('soak')) {
     tried.add('soak');
     complete('soak');
-    cello.say('The plant cell’s vacuole swells and presses on the wall, but the wall stops it from bursting. The animal cell has no wall, so too much water could make it burst!', { mood: 'wow', ms: 9000 });
+    elix.say('The plant cell’s vacuole swells and presses on the wall, but the wall stops it from bursting. The animal cell has no wall, so too much water could make it burst!', { mood: 'wow', ms: 9000 });
   } else if (v > 1 && v < 9) {
     tried.delete('dry');
     tried.delete('soak');

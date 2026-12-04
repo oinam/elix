@@ -48,7 +48,7 @@ const lesson = createLesson({
   allPartsLine: 'You know the whole map! That’s a long, long walk.',
   doneLine: 'Every star! You followed the grass all the way, over many lifetimes. 🐄',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let rules = { dry: true };
 let paused = false;
@@ -104,18 +104,18 @@ function draw() {
 
 function dryOnce({ quiet = false } = {}) {
   if (!rules.dry) {
-    if (!quiet) cello.say('No dry season now. The grass stays green all year round.', { ms: 3500 });
+    if (!quiet) elix.say('No dry season now. The grass stays green all year round.', { ms: 3500 });
     return;
   }
   const g = walk.grass[walk.at];
   if (g === 0) {
-    if (!quiet) cello.say(walk.at === LAST ? 'This is the end of the map. Press Start again for a new walk!' : 'The grass is all gone. Lead the herd to fresh green grass!', { ms: 3500 });
+    if (!quiet) elix.say(walk.at === LAST ? 'This is the end of the map. Press Start again for a new walk!' : 'The grass is all gone. Lead the herd to fresh green grass!', { ms: 3500 });
     return;
   }
   walk.grass[walk.at] = g - 1;
   draw();
   if (g - 1 === 0 && walk.at < LAST) {
-    cello.say(walk.at === 4 && !walk.mixed
+    elix.say(walk.at === 4 && !walk.mixed
       ? 'The grass is gone. But first, say hello to your new neighbors!'
       : 'The grass is all eaten. Time to find fresh grass!', { important: false });
   }
@@ -183,7 +183,7 @@ createDrag({
   pieces: '[data-piece]',
   spots: '[data-spot]',
   canDrop: canMove,
-  onRefuse: () => { if (refusal) cello.say(refusal, { mood: 'wow', ms: 5000 }); },
+  onRefuse: () => { if (refusal) elix.say(refusal, { mood: 'wow', ms: 5000 }); },
   onDrop: (piece, spot) => {
     const to = Number(spot.dataset.spot);
     walk.at = to;
@@ -198,8 +198,8 @@ createDrag({
       complete('rivers');
     }
     if (to === LAST) complete('plain');
-    if (complete('move')) cello.say('Fresh grass! Many years pass here. Now it’s your children’s turn to lead.', { ms: 5000 });
-    else cello.say(ARRIVALS[to], { ms: 4500 });
+    if (complete('move')) elix.say('Fresh grass! Many years pass here. Now it’s your children’s turn to lead.', { ms: 5000 });
+    else elix.say(ARRIVALS[to], { ms: 4500 });
   },
 });
 
@@ -210,14 +210,14 @@ function maybeMixed() {
   walk.mixed = true;
   $('word').hidden = false;
   complete('mix');
-  cello.say('The two groups mixed, and learned from each other. Even the word for plough, langala, came from here!', { mood: 'wow', ms: 7000 });
+  elix.say('The two groups mixed, and learned from each other. Even the word for plough, langala, came from here!', { mood: 'wow', ms: 7000 });
 }
 
 $('give-horse').addEventListener('click', () => {
   if (walk.at !== 4) return;
   walk.gave = true;
   $('give-horse').disabled = true;
-  cello.say('Horses! They were rare here before. The newcomers kept horses, and hitched them to chariots.', { ms: 5000 });
+  elix.say('Horses! They were rare here before. The newcomers kept horses, and hitched them to chariots.', { ms: 5000 });
   maybeMixed();
 });
 
@@ -225,7 +225,7 @@ $('get-plough').addEventListener('click', () => {
   if (walk.at !== 4) return;
   walk.got = true;
   $('get-plough').disabled = true;
-  cello.say('A plough! The farmers here had used one for a very long time. The herders learned to farm too.', { ms: 5000 });
+  elix.say('A plough! The farmers here had used one for a very long time. The herders learned to farm too.', { ms: 5000 });
   maybeMixed();
 });
 
@@ -239,10 +239,10 @@ $('season').addEventListener('click', () => {
 bindToggle('rule-dry', (on) => {
   rules.dry = on;
   if (on) {
-    cello.say('The dry seasons are back. Herds follow the grass again.', { ms: 4000 });
+    elix.say('The dry seasons are back. Herds follow the grass again.', { ms: 4000 });
   } else {
     walk.grass[walk.at] = LUSH;
-    cello.say('Now the grass stays green all year. Try moving the herd. Will they want to go?', { mood: 'wow', ms: 5000 });
+    elix.say('Now the grass stays green all year. Try moving the herd. Will they want to go?', { mood: 'wow', ms: 5000 });
   }
   draw();
 });
@@ -256,7 +256,7 @@ bindToggle('pause', (on) => {
 $('reset').addEventListener('click', () => {
   newWalk();
   startSeasons();
-  cello.say('A new walk, from the grasslands. Watch the grass!', { important: false });
+  elix.say('A new walk, from the grasslands. Watch the grass!', { important: false });
 });
 
 newWalk();

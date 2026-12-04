@@ -58,7 +58,7 @@ const lesson = createLesson({
   allPartsLine: 'You know every clue on the map!',
   doneLine: 'Every star! You could draw the map of 600 BCE yourself! 👑',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 const rules = { neighbors: true };
 let paused = false;
@@ -117,11 +117,11 @@ createDrag({
   onRefuse: (piece, spot) => {
     if (state.stray) return;
     if (state.formed.has(spot.dataset.spot)) {
-      cello.say(`${byId[spot.dataset.spot].name} is already a mahajanapada. Join one of the little huts.`, { ms: 4000 });
+      elix.say(`${byId[spot.dataset.spot].name} is already a mahajanapada. Join one of the little huts.`, { ms: 4000 });
       return;
     }
     const far = dist(byId[piece.dataset.piece].extra, byId[spot.dataset.spot].seed) > 150;
-    cello.say(far
+    elix.say(far
       ? 'Those two lands are far apart! Only neighbors can join.'
       : 'Close! But this land is joining the hut right next to it. Look for the nearest one.', { mood: 'wow', ms: 4500 });
   },
@@ -135,11 +135,11 @@ createDrag({
     state.formed.add(to);
     draw();
     const n = state.formed.size;
-    if (complete('join')) cello.say(`Two tribes’ lands became one: ${byId[to].name}! It’s a mahajanapada, a great janapada.`, { ms: 5000 });
+    if (complete('join')) elix.say(`Two tribes’ lands became one: ${byId[to].name}! It’s a mahajanapada, a great janapada.`, { ms: 5000 });
     else if (n === 16) {
       complete('sixteen');
-      cello.say('All 16 mahajanapadas! By about 600 BCE, the map looked like this. Now look at Magadha’s clues…', { mood: 'wow', ms: 7000 });
-    } else cello.say(`${byId[to].name}! That’s ${n} of 16.`, { important: false });
+      elix.say('All 16 mahajanapadas! By about 600 BCE, the map looked like this. Now look at Magadha’s clues…', { mood: 'wow', ms: 7000 });
+    } else elix.say(`${byId[to].name}! That’s ${n} of 16.`, { important: false });
   },
 });
 
@@ -151,7 +151,7 @@ async function strayJoin(piece, spot) {
   piece.style.left = `${(b[0] / 760) * 100}%`;
   piece.style.top = `${(b[1] / 560) * 100}%`;
   piece.classList.add('stray');
-  cello.say('Joined! But it’s far away, with other lands in between. Hard to reach, hard to keep…', { mood: 'wow', ms: 4500 });
+  elix.say('Joined! But it’s far away, with other lands in between. Hard to reach, hard to keep…', { mood: 'wow', ms: 4500 });
   const map = state;
   await wait(2200);
   if (map !== state) return;
@@ -160,7 +160,7 @@ async function strayJoin(piece, spot) {
   piece.classList.remove('stray');
   state.stray = null;
   complete('far');
-  cello.say('It broke away! A far land is hard to rule. That’s why lands grew by joining their neighbors.', { ms: 6000 });
+  elix.say('It broke away! A far land is hard to rule. That’s why lands grew by joining their neighbors.', { ms: 6000 });
 }
 
 // ---------- Who rules? ----------
@@ -189,8 +189,8 @@ tokensEl.addEventListener('click', (e) => {
   select(id);
   $('ruler').scrollIntoView({ block: 'center' });
   if (byId[id].republic) {
-    if (complete('republic')) cello.say(`${byId[id].name} was a republic! Its leading men met in an assembly and chose the chief. Women and workers couldn’t take part.`, { mood: 'wow', ms: 7000 });
-    else cello.say(`${byId[id].name}: a republic, run by an assembly.`, { important: false });
+    if (complete('republic')) elix.say(`${byId[id].name} was a republic! Its leading men met in an assembly and chose the chief. Women and workers couldn’t take part.`, { mood: 'wow', ms: 7000 });
+    else elix.say(`${byId[id].name}: a republic, run by an assembly.`, { important: false });
   }
 });
 
@@ -214,10 +214,10 @@ $('next-ruler').addEventListener('click', () => {
   const n = state.rulers[id];
   if (state.form[id] === 'king') {
     $('ruler-story').textContent = `The king grew old. His son became king number ${n}. No one else could have a turn.`;
-    if (complete('king')) cello.say('In a monarchy, the crown passed from father to son. The people didn’t choose.', { ms: 5000 });
+    if (complete('king')) elix.say('In a monarchy, the crown passed from father to son. The people didn’t choose.', { ms: 5000 });
   } else {
     $('ruler-story').textContent = `The assembly met and talked. They chose chief number ${n} from among themselves.`;
-    if (state.switched?.has(id) && complete('switch')) cello.say('Now the assembly chooses, not the king’s family. That’s a republic!', { mood: 'wow', ms: 5000 });
+    if (state.switched?.has(id) && complete('switch')) elix.say('Now the assembly chooses, not the king’s family. That’s a republic!', { mood: 'wow', ms: 5000 });
   }
 });
 
@@ -228,7 +228,7 @@ $('grow').addEventListener('click', async () => {
   state.growing = true;
   const map = state;
   draw();
-  cello.say('Magadha’s kings took over their neighbors, one by one…', { ms: 4000 });
+  elix.say('Magadha’s kings took over their neighbors, one by one…', { ms: 4000 });
   while (state.grown < SWALLOWED.length) {
     await wait(900);
     if (map !== state) return;
@@ -239,14 +239,14 @@ $('grow').addEventListener('click', async () => {
   state.growing = false;
   draw();
   complete('grow');
-  cello.say('Anga, Kashi, Kosala, and the Vajjis all became part of Magadha. Tap the clues around it to see why it grew so strong!', { mood: 'wow', ms: 7000 });
+  elix.say('Anga, Kashi, Kosala, and the Vajjis all became part of Magadha. Tap the clues around it to see why it grew so strong!', { mood: 'wow', ms: 7000 });
 });
 
 // ---------- The rest of the panel ----------
 
 bindToggle('rule-neighbors', (on) => {
   rules.neighbors = on;
-  cello.say(on
+  elix.say(on
     ? 'Back to the rule: only neighbors can join.'
     : 'No rule now. Try joining a little hut to a land far away!', { mood: on ? 'happy' : 'wow', ms: 4500 });
 });
@@ -258,7 +258,7 @@ bindToggle('pause', (on) => {
 
 $('reset').addEventListener('click', () => {
   newMap();
-  cello.say('Back to lots of little tribal lands.', { important: false });
+  elix.say('Back to lots of little tribal lands.', { important: false });
 });
 
 newMap();

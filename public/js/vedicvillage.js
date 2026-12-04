@@ -27,7 +27,7 @@ const lesson = createLesson({
   allPartsLine: 'You’ve met everyone in the village!',
   doneLine: 'Every star! You’d fit right in, about 3,000 years ago! 🛖',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 const wait = (ms) => new Promise((done) => {
@@ -65,17 +65,17 @@ createDrag({
   onRefuse: (piece) => {
     const tried = piece.dataset.piece;
     const why = TOO_SOON[tried];
-    cello.say(typeof why === 'string' ? why : why[ORDER[step]], { mood: 'wow', ms: 4500 });
+    elix.say(typeof why === 'string' ? why : why[ORDER[step]], { mood: 'wow', ms: 4500 });
     if (tried === 'thatch') complete('order');
   },
   onDrop: (piece) => {
     step += 1;
     drawHouse();
-    if (step === 1) cello.say('Posts in the ground. That’s the frame!', { important: false });
-    else if (step === 2) cello.say('Woven branches make the wall’s frame. That’s the wattle.', { ms: 4000 });
-    else if (step === 3) cello.say('Smear on the wet clay. That’s the daub! It dries hard.', { ms: 4000 });
+    if (step === 1) elix.say('Posts in the ground. That’s the frame!', { important: false });
+    else if (step === 2) elix.say('Woven branches make the wall’s frame. That’s the wattle.', { ms: 4000 });
+    else if (step === 3) elix.say('Smear on the wet clay. That’s the daub! It dries hard.', { ms: 4000 });
     else {
-      cello.say('A wattle and daub house, with a thatch roof. Cozy!', { mood: 'wow', ms: 4500 });
+      elix.say('A wattle and daub house, with a thatch roof. Cozy!', { mood: 'wow', ms: 4500 });
       complete('house');
     }
   },
@@ -121,10 +121,10 @@ createDrag({
   onRefuse: (piece, spot) => {
     const t = TRADERS[spot.dataset.spot];
     if (swapped.has(spot.dataset.spot)) {
-      cello.say(`${t.name} has swapped already. Try someone else!`);
+      elix.say(`${t.name} has swapped already. Try someone else!`);
       return;
     }
-    cello.say(`${t.name} doesn’t need ${ITEMS[piece.dataset.piece].name}. ${t.name} wants ${ITEMS[t.wants].name}. A swap works only if both want something.`, { mood: 'wow', ms: 5500 });
+    elix.say(`${t.name} doesn’t need ${ITEMS[piece.dataset.piece].name}. ${t.name} wants ${ITEMS[t.wants].name}. A swap works only if both want something.`, { mood: 'wow', ms: 5500 });
   },
   onDrop: (piece, spot) => {
     const key = spot.dataset.spot;
@@ -137,13 +137,13 @@ createDrag({
     const first = complete('trade');
     if (t.has === 'cloth') {
       complete('cloth');
-      cello.say('Barley for a pot, then the pot for cloth. Two swaps, and no coins!', { mood: 'wow', ms: 5000 });
+      elix.say('Barley for a pot, then the pot for cloth. Two swaps, and no coins!', { mood: 'wow', ms: 5000 });
     } else if (t.has === 'wheel') {
-      cello.say('One cow for a whole chariot wheel. Cattle were worth a lot!', { ms: 4500 });
+      elix.say('One cow for a whole chariot wheel. Cattle were worth a lot!', { ms: 4500 });
     } else if (first) {
-      cello.say(`A fair swap! You both got what you wanted.`, { ms: 3500 });
+      elix.say(`A fair swap! You both got what you wanted.`, { ms: 3500 });
     } else {
-      cello.say(`Now you have ${ITEMS[t.has].name}. Who wants that?`, { ms: 3500 });
+      elix.say(`Now you have ${ITEMS[t.has].name}. Who wants that?`, { ms: 3500 });
     }
   },
 });
@@ -217,13 +217,13 @@ $('choices').addEventListener('click', async (e) => {
   if (btn.dataset.choice === 'alone') {
     $('outcome').textContent = q.alone;
     if (q.aloneRajan) rajan = q.aloneRajan;
-    if (complete('alone')) cello.say('Without the assemblies, no one could stop the rajan. Later on, rajans grew powerful, and the assemblies faded away like this.', { mood: 'wow', ms: 8000 });
+    if (complete('alone')) elix.say('Without the assemblies, no one could stop the rajan. Later on, rajans grew powerful, and the assemblies faded away like this.', { mood: 'wow', ms: 8000 });
   } else {
     const c = q.choices[Number(btn.dataset.choice)];
     $('outcome').textContent = q.together(c);
     if (c.pick) {
       rajan = c.pick;
-      if (complete('choose')) cello.say('In the early days, the people chose their rajan, just like that.', { ms: 5000 });
+      if (complete('choose')) elix.say('In the early days, the people chose their rajan, just like that.', { ms: 5000 });
     }
   }
   drawCouncil();
@@ -239,7 +239,7 @@ $('next-question').addEventListener('click', nextQuestion);
 
 bindToggle('rule-assemblies', (on) => {
   rules.assemblies = on;
-  cello.say(on
+  elix.say(on
     ? 'The sabha and samiti are back. Now the rajan has to listen.'
     : 'The assemblies are gone. Now the rajan decides everything alone. Ask him a question!', { mood: on ? 'happy' : 'wow', ms: 4500 });
   deciding = false;
@@ -270,7 +270,7 @@ function newVillage() {
 
 $('reset').addEventListener('click', () => {
   newVillage();
-  cello.say('A fresh start: an empty plot, a full bag, and a new question.', { important: false });
+  elix.say('A fresh start: an empty plot, a full bag, and a new question.', { important: false });
 });
 
 newVillage();

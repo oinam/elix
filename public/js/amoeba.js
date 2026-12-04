@@ -66,7 +66,7 @@ const explorer = createExplorer({
   },
   onEmptyTap: dropFoodAt,
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Pond floor ----------
 
@@ -448,25 +448,25 @@ function updateHeroLabels() {
   if (vacuole) foodVacuoleLabel.position.copy(vacuole.position).setY(0.5);
 }
 
-// ---------- Stars and Cello ----------
+// ---------- Stars and Elix ----------
 
 const YUMS = ['Gulp!', 'Yum, algae!', 'Wrapped it up!', 'Into a food vacuole!'];
 
 function onEat(food) {
   if (food.dropped && complete('eat')) {
-    cello.say('Gulp! The false feet wrapped around the food and closed it in a food vacuole.', { ms: 5000 });
+    elix.say('Gulp! The false feet wrapped around the food and closed it in a food vacuole.', { ms: 5000 });
   } else if (Math.random() < 0.35) {
-    cello.say(YUMS[Math.floor(Math.random() * YUMS.length)], { ms: 1800, important: false });
+    elix.say(YUMS[Math.floor(Math.random() * YUMS.length)], { ms: 1800, important: false });
   }
 }
 
 function onSplit() {
   if (complete('split')) {
-    cello.say('One Amoeba became two! Each half got its own nucleus.', { mood: 'wow', ms: 5000 });
+    elix.say('One Amoeba became two! Each half got its own nucleus.', { mood: 'wow', ms: 5000 });
   } else if (amoebas.length >= 4 && complete('family')) {
-    cello.say(`Look, ${amoebas.length} Amoebas! They all came from just one.`, { mood: 'wow', ms: 5000 });
+    elix.say(`Look, ${amoebas.length} Amoebas! They all came from just one.`, { mood: 'wow', ms: 5000 });
   } else {
-    cello.say(`Now there are ${amoebas.length}!`, { ms: 2000, important: false });
+    elix.say(`Now there are ${amoebas.length}!`, { ms: 2000, important: false });
   }
 }
 
@@ -476,12 +476,12 @@ const settings = { activity: 6, pods: 2 };
 
 bindSlider('activity', (v) => (v === 0 ? 'resting' : `${v} / 10`), (v) => {
   settings.activity = v;
-  if (v === 0) cello.say('Resting. No false feet, so it stays still.', { mood: 'sad', important: false });
+  if (v === 0) elix.say('Resting. No false feet, so it stays still.', { mood: 'sad', important: false });
 });
 bindSlider('pods', (v) => `${v} at a time`, (v) => {
   settings.pods = v;
   if (v >= 5 && complete('many')) {
-    cello.say('Five false feet at once! It can reach in every direction.', { mood: 'wow', ms: 4500 });
+    elix.say('Five false feet at once! It can reach in every direction.', { mood: 'wow', ms: 4500 });
   }
 });
 
@@ -491,12 +491,12 @@ document.getElementById('split').addEventListener('click', () => {
   // Split the biggest Amoeba that is ready.
   const ready = amoebas.filter((a) => !a.splitting && a.size >= 0.8).sort((a, b) => b.size - a.size)[0];
   if (amoebas.length >= MAX_AMOEBAS) {
-    cello.say('The pond is full! Six Amoebas is plenty.', { important: false });
+    elix.say('The pond is full! Six Amoebas is plenty.', { important: false });
   } else if (!ready) {
-    cello.say('They need to grow a bit first. Give them a few seconds!', { important: false });
+    elix.say('They need to grow a bit first. Give them a few seconds!', { important: false });
   } else {
     ready.split();
-    cello.say('Watch the nucleus split first…', { ms: 2500 });
+    elix.say('Watch the nucleus split first…', { ms: 2500 });
   }
 });
 document.getElementById('reset').addEventListener('click', () => {

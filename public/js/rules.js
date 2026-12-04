@@ -86,7 +86,7 @@ const lesson = createLesson({
   allPartsLine: 'You know every part of this class! Rules, meters, and all.',
   doneLine: 'Every star! You know why rules matter, and what makes a good one. 📜',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 let day; // { t, kids: [{ arrive, leave, snack }] }
@@ -263,7 +263,7 @@ function roll(player) {
   if (to === 12) {
     game.over = true;
     note = `${PLAYERS[player]} wins! “Good game!” “Good game!”`;
-    if (complete('game')) cello.say('A whole game, and no fighting! Taking turns makes it fair.', { mood: 'wow', ms: 5000 });
+    if (complete('game')) elix.say('A whole game, and no fighting! Taking turns makes it fair.', { mood: 'wow', ms: 5000 });
     const g = game;
     setTimeout(() => {
       if (g !== game) return;
@@ -337,7 +337,7 @@ const drag = createDrag({
   pieces: '[data-piece]',
   spots: '[data-spot]',
   canDrop: (piece, spot) => !whyNot(piece, spot),
-  onRefuse: (piece, spot) => cello.say(whyNot(piece, spot), { mood: 'wow', ms: 4500 }),
+  onRefuse: (piece, spot) => elix.say(whyNot(piece, spot), { mood: 'wow', ms: 4500 }),
   onDrop: (piece, spot) => {
     const where = spot.dataset.spot;
     if (piece.dataset.piece === 'dice') {
@@ -345,7 +345,7 @@ const drag = createDrag({
         game.shout = '“Mine!” “No, MINE!” They both grab it. No one plays.';
         drawGame();
         game.shout = '';
-        cello.say('They both grabbed it! With no rule, the dice goes to whoever grabs first.', { mood: 'wow', ms: 4500 });
+        elix.say('They both grabbed it! With no rule, the dice goes to whoever grabs first.', { mood: 'wow', ms: 4500 });
         return;
       }
       roll(where);
@@ -357,13 +357,13 @@ const drag = createDrag({
       if (wasOn) return;
       boardEl.append(piece);
       if (key === 'mine') {
-        if (complete('fair')) cello.say('A fair rule: it’s for everyone, and it has a reason. Pinned!', { mood: 'wow', ms: 4500 });
-        else cello.say('Pinned! A fair rule, with a reason.', { ms: 3000 });
+        if (complete('fair')) elix.say('A fair rule: it’s for everyone, and it has a reason. Pinned!', { mood: 'wow', ms: 4500 });
+        else elix.say('Pinned! A fair rule, with a reason.', { ms: 3000 });
       } else if (RULES[key].good) {
-        if (complete('first')) cello.say(`${RULES[key].on} One problem fixed!`, { ms: 5000 });
-        else cello.say(RULES[key].on, { ms: 4500 });
+        if (complete('first')) elix.say(`${RULES[key].on} One problem fixed!`, { ms: 5000 });
+        else elix.say(RULES[key].on, { ms: 4500 });
       } else {
-        cello.say(RULES[key].on, { mood: 'wow', ms: 4500 });
+        elix.say(RULES[key].on, { mood: 'wow', ms: 4500 });
       }
     } else if (key === 'mine') {
       $('maker-slot').append(piece);
@@ -371,12 +371,12 @@ const drag = createDrag({
       piece.remove(); // silly rules go back where they came from
       if (wasOn) {
         tookSilly = true;
-        cello.say('Gone! The class can breathe again.', { ms: 3000 });
+        elix.say('Gone! The class can breathe again.', { ms: 3000 });
       }
     } else {
       boxEl.append(piece);
       if (wasOn) {
-        cello.say(RULES[key].off, { mood: 'wow', ms: 5000 });
+        elix.say(RULES[key].off, { mood: 'wow', ms: 5000 });
         complete('off');
       }
     }
@@ -387,13 +387,13 @@ const drag = createDrag({
 function afterRules() {
   draw();
   if (chaos() === 0 && complete('calm')) {
-    setTimeout(() => cello.say('No more chaos! Every problem has a rule to fix it.', { mood: 'wow', ms: 5000 }), 600);
+    setTimeout(() => elix.say('No more chaos! Every problem has a rule to fix it.', { mood: 'wow', ms: 5000 }), 600);
   }
   if (sillyCount() === SILLY.length && complete('toomany')) {
-    setTimeout(() => cello.say('Too many rules! The class is quiet, but no one is happy. More rules isn’t always better.', { mood: 'wow', ms: 7000 }), 600);
+    setTimeout(() => elix.say('Too many rules! The class is quiet, but no one is happy. More rules isn’t always better.', { mood: 'wow', ms: 7000 }), 600);
   }
   if (tookSilly && chaos() === 0 && sillyCount() === 0 && complete('justright')) {
-    setTimeout(() => cello.say('Just right! A few fair rules, each with a reason. Order, and fun too.', { mood: 'wow', ms: 6000 }), 600);
+    setTimeout(() => elix.say('Just right! A few fair rules, each with a reason. Order, and fun too.', { mood: 'wow', ms: 6000 }), 600);
   }
 }
 
@@ -410,11 +410,11 @@ function draw() {
 $('pile').addEventListener('click', () => {
   const next = SILLY.find((k) => !on(k));
   if (!next) {
-    cello.say('Every silly rule is up already! Try taking some down.', { ms: 4000 });
+    elix.say('Every silly rule is up already! Try taking some down.', { ms: 4000 });
     return;
   }
   boardEl.append(ruleCard(next));
-  cello.say(RULES[next].on, { mood: 'wow', ms: 4500 });
+  elix.say(RULES[next].on, { mood: 'wow', ms: 4500 });
   afterRules();
 });
 
@@ -423,7 +423,7 @@ $('clear-rules').addEventListener('click', () => {
   if (sillyCount() > 0) tookSilly = true;
   fillBox();
   draw();
-  cello.say(had
+  elix.say(had
     ? 'Every rule is down. Here comes the chaos again!'
     : 'There are no rules up yet. That’s why it’s so wild!', { mood: 'wow', ms: 4500 });
 });
@@ -440,7 +440,7 @@ $('reset').addEventListener('click', () => {
   newGame();
   newMaker();
   draw();
-  cello.say('A new day, and no rules again. Here we go!', { important: false });
+  elix.say('A new day, and no rules again. Here we go!', { important: false });
 });
 
 // The clock ticks every second; the day starts again after home time.

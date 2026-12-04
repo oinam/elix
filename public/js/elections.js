@@ -53,7 +53,7 @@ const lesson = createLesson({
   allPartsLine: 'You know every part of the booth! You could run a real one.',
   doneLine: 'Every star! You’d make a great Election Commissioner! 🗳️',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 const rules = { ink: true, secret: true };
 let paused = false;
@@ -132,7 +132,7 @@ function nextVoter() {
   election.voter = election.line.shift() ?? null;
   if (!election.voter && !election.inBooth) {
     election.closed = true;
-    cello.say('The line is empty, so voting is over. Now press Count the votes!', { ms: 5000 });
+    elix.say('The line is empty, so voting is over. Now press Count the votes!', { ms: 5000 });
   }
   draw();
 }
@@ -144,11 +144,11 @@ inkBtn.addEventListener('click', () => {
   const v = election.voter;
   if (!v) return;
   if (tooYoung(v)) {
-    cello.say(`Check the card: ${v.name} is only ${v.age}. You have to be 18 to vote.`, { mood: 'wow', ms: 4500 });
+    elix.say(`Check the card: ${v.name} is only ${v.age}. You have to be 18 to vote.`, { mood: 'wow', ms: 4500 });
     return;
   }
   if (rules.ink && hasInk(v)) {
-    cello.say('Look at that finger! There’s ink on it already, so they’ve voted.', { mood: 'wow', ms: 4500 });
+    elix.say('Look at that finger! There’s ink on it already, so they’ve voted.', { mood: 'wow', ms: 4500 });
     return;
   }
   if (rules.ink) election.inked.add(v.repeat ?? v.name);
@@ -157,7 +157,7 @@ inkBtn.addEventListener('click', () => {
   setTimeout(() => {
     election.voter = null;
     draw();
-    cello.say('Now press Ballot, so the machine takes one vote.', { important: false });
+    elix.say('Now press Ballot, so the machine takes one vote.', { important: false });
   }, 700);
 });
 
@@ -165,15 +165,15 @@ awayBtn.addEventListener('click', () => {
   const v = election.voter;
   if (!v) return;
   if (tooYoung(v)) {
-    cello.say(v.age === 17
+    elix.say(v.age === 17
       ? `So close! ${v.name} can vote next year, at 18.`
       : `Right! ${v.name} is ${v.age}, too young to vote. Come back at 18!`, { ms: 4000 });
     complete('young');
   } else if (rules.ink && hasInk(v)) {
-    cello.say(`Well spotted! That’s ${v.repeat} in a hat, with someone else’s card. The ink gave it away.`, { mood: 'wow', ms: 5000 });
+    elix.say(`Well spotted! That’s ${v.repeat} in a hat, with someone else’s card. The ink gave it away.`, { mood: 'wow', ms: 5000 });
     complete('inked');
   } else {
-    cello.say(`${v.name} is old enough, and there’s no ink. Everyone 18 or older gets a vote!`, { ms: 4500 });
+    elix.say(`${v.name} is old enough, and there’s no ink. Everyone 18 or older gets a vote!`, { ms: 4500 });
     return;
   }
   nextVoter();
@@ -221,8 +221,8 @@ ballotBtn.addEventListener('click', async () => {
   if (!rules.secret) flash(choice); // behind the screen, the light is the voter’s to see
   // Behind the screen, only the voter sees the slip.
   showSlip(rules.secret ? null : choice);
-  if (complete('ballot')) cello.say('Beep! One vote in, and the machine locks again.', { ms: 3500 });
-  else if (!rules.secret && choice !== v.pick) cello.say(`${v.name} looked at the loud man, and pressed Umbrella.`, { important: false });
+  if (complete('ballot')) elix.say('Beep! One vote in, and the machine locks again.', { ms: 3500 });
+  else if (!rules.secret && choice !== v.pick) elix.say(`${v.name} looked at the loud man, and pressed Umbrella.`, { important: false });
   await wait(900);
   if (ballot !== election) return;
   election.inBooth = null;
@@ -235,11 +235,11 @@ ballotBtn.addEventListener('click', async () => {
 bindToggle('mock', (on) => {
   if (on && (election.ballots > 0 || election.inBooth)) {
     $('mock').setAttribute('aria-pressed', 'false');
-    cello.say('A mock poll happens before anyone votes. Press New election to try one.', { ms: 4500 });
+    elix.say('A mock poll happens before anyone votes. Press New election to try one.', { ms: 4500 });
     return;
   }
   mock = on ? new Set() : null;
-  cello.say(on
+  elix.say(on
     ? 'Test time! Press each button, and check the paper slip matches.'
     : 'Test votes cleared. Real voting can start!', { ms: 4000 });
   draw();
@@ -252,7 +252,7 @@ candButtons.forEach((btn) => btn.addEventListener('click', () => {
   flash(cand);
   showSlip(cand);
   if (mock.size === candButtons.length && complete('mock')) {
-    cello.say('Every button prints the right slip. The machine works!', { mood: 'wow', ms: 4500 });
+    elix.say('Every button prints the right slip. The machine works!', { mood: 'wow', ms: 4500 });
   }
 }));
 
@@ -286,13 +286,13 @@ countBtn.addEventListener('click', () => {
   if (pushed) complete('nosecret');
   if (election.doubles > 0) {
     complete('noink');
-    cello.say(`Uh-oh! ${ballots} votes, but only ${voted.size} voters. ${election.doubler} came back in a hat and voted twice. Ink stops that!`, { mood: 'wow', ms: 8000 });
+    elix.say(`Uh-oh! ${ballots} votes, but only ${voted.size} voters. ${election.doubler} came back in a hat and voted twice. Ink stops that!`, { mood: 'wow', ms: 8000 });
   } else if (pushed) {
-    cello.say('Umbrella won, but most people really wanted someone else. They were scared of the loud man. That’s why votes are secret!', { mood: 'wow', ms: 8000 });
+    elix.say('Umbrella won, but most people really wanted someone else. They were scared of the loud man. That’s why votes are secret!', { mood: 'wow', ms: 8000 });
   } else if (ballots === 0) {
-    cello.say('No votes at all! An election needs voters.', { ms: 4000 });
+    elix.say('No votes at all! An election needs voters.', { ms: 4000 });
   } else {
-    cello.say('A fair count: one vote for each voter, all in secret.', { ms: 4500 });
+    elix.say('A fair count: one vote for each voter, all in secret.', { ms: 4500 });
   }
 });
 
@@ -300,7 +300,7 @@ countBtn.addEventListener('click', () => {
 
 bindToggle('rule-ink', (on) => {
   rules.ink = on;
-  cello.say(on
+  elix.say(on
     ? 'Ink is back. Now everyone can see who has voted.'
     : 'No more ink. Keep an eye on the line… can you tell who has voted?', { ms: 4500 });
   draw();
@@ -308,7 +308,7 @@ bindToggle('rule-ink', (on) => {
 
 bindToggle('rule-secret', (on) => {
   rules.secret = on;
-  cello.say(on
+  elix.say(on
     ? 'The screen is back. No one can see how you vote.'
     : 'The screen is gone, and a loud man is watching the machine. Uh-oh.', { mood: on ? 'happy' : 'wow', ms: 4500 });
   draw();
@@ -323,7 +323,7 @@ bindToggle('pause', (on) => {
 $('reset').addEventListener('click', () => {
   if (mock) $('mock').click();
   newElection();
-  cello.say('A new election! Here comes the line.', { important: false });
+  elix.say('A new election! Here comes the line.', { important: false });
 });
 
 newElection();

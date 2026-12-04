@@ -96,7 +96,7 @@ js/scene.js              createStage(): renderer, camera, lights, orbit controls
 js/materials.js          wet(params): a material with a thin shiny coat, for living things
                          (cells, organs, organisms)
 js/explorer.js           createExplorer(): tap-to-learn parts, labels, glow, info card,
-                         self-ticking "Try this!" stars, Cello, Labels/Pause buttons;
+                         self-ticking "Try this!" stars, Elix, Labels/Pause buttons;
                          re-exports bindSlider() and bindToggle() from js/controls.js
 js/cellparts.js          Shared 3D cell parts: blob shapes, nucleus (pores, nucleolus,
                          threads that coil into chromosomes), mitochondria, vacuoles,
@@ -113,17 +113,17 @@ js/organs.js             Shared body shapes, each a smooth ball pushed into shap
                          createFigure(material) is a whole standing person. Used by the
                          body pages, and by sound, ear, systems, and plant-transport
 js/lesson.js             createLesson(): the 2D twin of createExplorer(), for pages drawn in
-                         HTML (Social Science). Cello, stars, the info card, Ask Cello;
+                         HTML (Social Science). Elix, stars, the info card, Ask Elix;
                          parts are elements with data-part="<key>". The stage has class
                          flat-stage (it grows to fit on a phone)
 js/controls.js           bindSlider(), bindToggle() (no Three.js; explorer.js re-exports them)
 js/drag.js               createDrag(): drag a piece onto a spot (pointer events), or tap a
                          piece then a spot; canDrop() is the rule, onRefuse() says why
-js/mascot.js             Cello the cell: createMascot(dock).say(text, { mood }), celebrate()
-js/voice.js              Cello’s voice: speak(text) plays a line’s clip (or the clips for its parts),
+js/mascot.js             Elix the cell: createMascot(dock).say(text, { mood }), celebrate()
+js/voice.js              Elix’s voice: speak(text) plays a line’s clip (or the clips for its parts),
                          the 🔊 Voice toggle; voiceSentences() and voiceKey() are shared
                          with scripts/voice.mjs
-js/ask.js                Ask Cello: the question box, shown only when /api/ask says it’s ready
+js/ask.js                Ask Elix: the question box, shown only when /api/ask says it’s ready
 audio/                   Voice clips, <key>.mp3, and manifest.json; made by `mise run voice`
 js/progress.js           Stars per topic in localStorage; showStars() fills the menu pills
                          ("⭐ 3 of 5" per topic, or a total for data-topics="a b c")
@@ -160,10 +160,10 @@ js/progress.js           Stars per topic in localStorage; showStars() fills the 
 js/<name>.js             That page's models, animation, and controls
 ```
 
-### Voice and Ask Cello
+### Voice and Ask Elix
 
-- Voice: `mise run voice` (`scripts/voice.mjs`) reads every sentence-like string in `public/js/`, and makes one ElevenLabs clip per line into `public/audio/`: a whole Cello line, or a whole tap-to-learn card (name, then text), so they flow. A line with a number or a name spliced in plays the stretches that have clips and skips the rest. It’s a dry run (counts lines and characters) until `ELEVENLABS_API_KEY` is set in `mise.local.toml`. The clips are committed; the site never calls ElevenLabs. Only topic pages speak (`createMascot(dock, { voice: true })` in `js/explorer.js`); the home, menu, and 404 pages stay quiet, and “Welcome back” is shown, not said. After changing any line, run `mise run voice` again: it only makes the new lines, and deletes clips nothing uses. The voice is Charlotte, from the ElevenLabs voice library (`ELEVENLABS_VOICE_ID` in `mise.toml`; changing it remakes every clip); “Cello” is said “Sello”.
-- Ask Cello: `worker/index.js` answers `POST /api/ask` with Claude Haiku 5.5 (`claude-haiku-5-5`), low effort, three short sentences at most, kept to the page’s topic (science or social science; calm and fair on history and politics). Limits: 5 questions a minute per visitor and 60 a minute for the site (`ratelimits` in `wrangler.jsonc`), and 200 characters a question. Without the key, the box doesn’t appear.
+- Voice: `mise run voice` (`scripts/voice.mjs`) reads every sentence-like string in `public/js/`, and makes one ElevenLabs clip per line into `public/audio/`: a whole Elix line, or a whole tap-to-learn card (name, then text), so they flow. A line with a number or a name spliced in plays the stretches that have clips and skips the rest. It’s a dry run (counts lines and characters) until `ELEVENLABS_API_KEY` is set in `mise.local.toml`. The clips are committed; the site never calls ElevenLabs. Only topic pages speak (`createMascot(dock, { voice: true })` in `js/explorer.js`); the home, menu, and 404 pages stay quiet, and “Welcome back” is shown, not said. After changing any line, run `mise run voice` again: it only makes the new lines, and deletes clips nothing uses. The voice is Charlotte, from the ElevenLabs voice library (`ELEVENLABS_VOICE_ID` in `mise.toml`; changing it remakes every clip).
+- Ask Elix: `worker/index.js` answers `POST /api/ask` with Claude Haiku 5.5 (`claude-haiku-5-5`), low effort, three short sentences at most, kept to the page’s topic (science or social science; calm and fair on history and politics). Limits: 5 questions a minute per visitor and 60 a minute for the site (`ratelimits` in `wrangler.jsonc`), and 200 characters a question. Without the key, the box doesn’t appear.
 
 Menu pages (home, `/10/`, Science, the units, and 404) end with a contact footer (`.site-footer`): a mailto link to hi@oinam.com. The site is shared with her school and the neighbors’ kids. Topic pages are full-screen explorers and skip it.
 
@@ -181,7 +181,7 @@ Books: the scanned chapters live in `tmp/Books/` (gitignored, never published). 
 - Short sentences, everyday words. Name the real term once, in brackets: “Mouth (cytostome)”.
 - Every page needs things to grab: sliders, toggles, buttons, and tap-to-learn parts with a short “what is this?” card.
 - Include a “Try this!” list of experiments that ticks itself off (`data-challenge`) and earns stars, plus a “Fast facts” list.
-- Cello reacts to what she does: first-time successes, mistakes, and discoveries. Keep the lines short, warm, and never scolding.
+- Elix reacts to what she does: first-time successes, mistakes, and discoveries. Keep the lines short, warm, and never scolding.
 - Big type and touch-sized controls (at least 44px). Give every scene Pause and Reset view.
 - Keep the science right, even when it’s simplified. Check facts against the NCERT Grade 5 to 8 books. Easy ones to get wrong: bacteria have no nucleus; yeast is a fungus and buds; the fridge stops bacteria growing but doesn’t kill them; boiling does.
 - Where her school book disagrees, the site keeps the right fact. Unit 4’s timeline says electron microscopes came in the 1940s and that the 1982 tunneling microscope sees blood cells; it was 1981 and it sees atoms. Mature human red blood cells have no nucleus. Cancer is not catching, and that page stays calm and never blames anyone.

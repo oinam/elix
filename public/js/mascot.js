@@ -1,4 +1,4 @@
-// Cello, a friendly cell who reacts to what you do, plus a confetti burst for
+// Elix, a friendly cell who reacts to what you do, plus a confetti burst for
 // big moments. No Three.js needed, so the home page can use it too.
 import { speak, addVoiceToggle } from './voice.js';
 
@@ -24,7 +24,7 @@ const BODY = `
   <circle cx="86" cy="74" r="5" style="fill:var(--pink)" opacity=".8"/>
 `;
 
-// voice: true on topic pages, so Cello speaks there and the 🔊 Voice toggle
+// voice: true on topic pages, so Elix speaks there and the 🔊 Voice toggle
 // shows. The home, menu, and 404 pages stay quiet: no voice for getting around.
 export function createMascot(dock, { voice = false } = {}) {
   const bubble = document.createElement('div');
@@ -44,7 +44,7 @@ export function createMascot(dock, { voice = false } = {}) {
   let timer = null;
   let busyUntil = 0;
 
-  // ms = 0 keeps the bubble up. important = false skips it if Cello is mid-sentence.
+  // ms = 0 keeps the bubble up. important = false skips it if Elix is mid-sentence.
   // aloud = false shows the line without saying it.
   function say(text, { mood = 'happy', ms = 3500, important = true, aloud = true } = {}) {
     const now = performance.now();

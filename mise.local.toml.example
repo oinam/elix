@@ -5,7 +5,7 @@
 #   cp mise.local.toml.example mise.local.toml && mise trust
 
 [env]
-# Cello's voice. Clips are made here with `mise run voice` and committed as MP3s,
+# Elix's voice. Clips are made here with `mise run voice` and committed as MP3s,
 # so this key never goes to Cloudflare. Key: elevenlabs.io → Developers → API keys
 # (it needs Text to Speech and Voices read access).
 # ELEVENLABS_API_KEY = ""
@@ -13,7 +13,7 @@
 # `mise run voices`. Changing it remakes every clip on the next run.
 # ELEVENLABS_VOICE_ID = ""
 
-# Ask Cello. An Anthropic API key (starts sk-ant-) from console.anthropic.com →
+# Ask Elix. An Anthropic API key (starts sk-ant-) from console.anthropic.com →
 # API keys. This one is for `mise run dev`; production keeps its own copy in
 # Cloudflare: `npx wrangler secret put ANTHROPIC_API_KEY`.
 # ANTHROPIC_API_KEY = ""

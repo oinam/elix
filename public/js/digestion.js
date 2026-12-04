@@ -48,7 +48,7 @@ const explorer = createExplorer({
   greeting: 'I’m hungry! Pick a food, and let’s follow it on its journey.',
   allPartsLine: 'All 9 parts! You know the whole food journey.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -292,7 +292,7 @@ document.querySelectorAll('[data-meal]').forEach((b) => b.addEventListener('clic
 function showStage() {
   const s = STAGES[state.trip.stage];
   levelCard.textContent = `${s.word} · ${s.line}`;
-  cello.say(s.line, { ms: 4200 });
+  elix.say(s.line, { ms: 4200 });
 }
 
 bindToggle('speed', (on) => { state.fast = on; });
@@ -304,7 +304,7 @@ bindToggle('stretch', (on) => {
     food.visible = false;
     levelCard.textContent = 'Stretched out, a grown-up’s digestive system is about 9 meters long. Each tick is 1 meter!';
     aim('stretched');
-    if (complete('stretch')) cello.say('About 9 meters! That’s nearly as long as a bus, coiled up in your belly.', { mood: 'wow', ms: 5500 });
+    if (complete('stretch')) elix.say('About 9 meters! That’s nearly as long as a bus, coiled up in your belly.', { mood: 'wow', ms: 5500 });
   } else {
     aim('body');
   }
@@ -324,10 +324,10 @@ function judgePlate() {
   const balanced = count('grain') && (count('veg') || count('fruit')) && count('protein') && junk <= 1;
   if (junk >= 3) {
     verdictEl.textContent = '😣 Too much junk food: lots of fat, salt, and sugar, and hardly any fiber. That can cause tummy aches and constipation.';
-    if (complete('junk')) cello.say('Ouch, my tummy! Too much junk food, and not enough fiber to keep food moving. A little now and then is okay.', { mood: 'wow', ms: 6500 });
+    if (complete('junk')) elix.say('Ouch, my tummy! Too much junk food, and not enough fiber to keep food moving. A little now and then is okay.', { mood: 'wow', ms: 6500 });
   } else if (balanced) {
     verdictEl.textContent = '😋 Balanced! Grains for energy, veggies and fruit for fiber and vitamins, and dal or eggs to grow strong.';
-    if (complete('plate')) cello.say('A balanced plate! Your digestive system loves that. Don’t forget to drink water too.', { mood: 'wow', ms: 5500 });
+    if (complete('plate')) elix.say('A balanced plate! Your digestive system loves that. Don’t forget to drink water too.', { mood: 'wow', ms: 5500 });
   } else if (state.plate.length) {
     const need = [!count('grain') && 'grains', !(count('veg') || count('fruit')) && 'veggies or fruit', !count('protein') && 'dal or eggs'].filter(Boolean);
     verdictEl.textContent = need.length ? `Add some ${need.join(' and ')}.` : 'Maybe less junk food?';
@@ -338,7 +338,7 @@ function judgePlate() {
 
 document.querySelectorAll('[data-food]').forEach((b) => b.addEventListener('click', () => {
   if (state.plate.length >= 10) {
-    cello.say('That plate is full! Clear it to start again.', { ms: 3000, important: false });
+    elix.say('That plate is full! Clear it to start again.', { ms: 3000, important: false });
     return;
   }
   state.plate.push(b.dataset.food);
@@ -411,14 +411,14 @@ stage.onFrame((dt) => {
   });
 
   if (s.key === 'small' && trip.t > 0.5 && complete('absorb')) {
-    cello.say('Look! The nutrients slip into the blood, which carries them to every cell.', { mood: 'wow', ms: 5000 });
+    elix.say('Look! The nutrients slip into the blood, which carries them to every cell.', { mood: 'wow', ms: 5000 });
   }
   if (trip.t >= 1) {
     if (trip.stage === STAGES.length - 1) {
       state.trip = null;
       food.visible = false;
       levelCard.textContent = 'Ingestion, digestion, absorption, elimination. The whole journey!';
-      if (complete('meal')) cello.say('The whole journey! Eat it, break it down, soak it up, and get rid of the rest.', { mood: 'wow', ms: 6000 });
+      if (complete('meal')) elix.say('The whole journey! Eat it, break it down, soak it up, and get rid of the rest.', { mood: 'wow', ms: 6000 });
     } else {
       trip.from = s.to;
       trip.stage += 1;

@@ -43,11 +43,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 9 parts! You know your heart by heart.',
   onPart: (key) => {
     if (key === 'lv' && explorer.complete('thick')) {
-      explorer.cello.say('The left ventricle pumps blood to your whole body, so it needs the thickest, strongest wall!', { mood: 'wow', ms: 6000 });
+      explorer.elix.say('The left ventricle pumps blood to your whole body, so it needs the thickest, strongest wall!', { mood: 'wow', ms: 6000 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -290,10 +290,10 @@ const levelCard = document.getElementById('level-card');
 bindSlider('bpm', (value) => `${value} beats a minute`, (value) => {
   state.bpm = value;
   if (value <= 60 && complete('slow')) {
-    cello.say('Slow and steady, like when you’re fast asleep. Your body needs less oxygen then.', { mood: 'wow', ms: 5000 });
+    elix.say('Slow and steady, like when you’re fast asleep. Your body needs less oxygen then.', { mood: 'wow', ms: 5000 });
   }
   if (value >= 160 && complete('fast')) {
-    cello.say('Racing! After a sprint, your muscles need lots of oxygen, so your heart pumps faster.', { mood: 'wow', ms: 5500 });
+    elix.say('Racing! After a sprint, your muscles need lots of oxygen, so your heart pumps faster.', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -330,7 +330,7 @@ bindToggle('listen', (on) => {
     // Sound isn't available; nothing to play.
   }
   levelCard.textContent = 'Lub: the valves between the rooms shut. Dub: the valves at the exits shut.';
-  if (complete('listen')) cello.say('Lub-dub! That’s the sound of the valves snapping shut, like little doors.', { mood: 'wow', ms: 5000 });
+  if (complete('listen')) elix.say('Lub-dub! That’s the sound of the valves snapping shut, like little doors.', { mood: 'wow', ms: 5000 });
 });
 
 document.getElementById('follow').addEventListener('click', () => {
@@ -344,7 +344,7 @@ document.getElementById('follow').addEventListener('click', () => {
 function tripStep() {
   const { line } = TRIP[state.trip.step];
   levelCard.textContent = `${state.trip.step + 1} of 8 · ${line}`;
-  cello.say(line, { ms: 4200 });
+  elix.say(line, { ms: 4200 });
 }
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -419,7 +419,7 @@ stage.onFrame((dt) => {
       if (trip.step === TRIP.length - 1) {
         state.trip = null;
         tripBall.visible = false;
-        if (complete('trip')) cello.say('All the way around! Body, right side, lungs, left side, body. Your blood does that about once a minute.', { mood: 'wow', ms: 6500 });
+        if (complete('trip')) elix.say('All the way around! Body, right side, lungs, left side, body. Your blood does that about once a minute.', { mood: 'wow', ms: 6500 });
       } else {
         trip.step += 1;
         tripStep();

@@ -39,7 +39,7 @@ const explorer = createExplorer({
   greeting: 'These cells are all following the rules. Try making a scrape, and watch them fix it!',
   allPartsLine: 'All 7 parts! You know how cells keep the rules, and what happens when they don’t.',
 });
-const { addLabel, tagPart, untagPart, showLabels, complete, cello } = explorer;
+const { addLabel, tagPart, untagPart, showLabels, complete, elix } = explorer;
 
 // ---------- Colors ----------
 
@@ -298,7 +298,7 @@ function doctorHelps() {
 
 // ---------- The stop rule: split only into empty spaces ----------
 
-let healing = false; // true after a scrape; 'quiet' after the doctor, so Cello's line stays up
+let healing = false; // true after a scrape; 'quiet' after the doctor, so Elix's line stays up
 let doctoring = 0; // seconds left while the lump shrinks away
 
 function tick() {
@@ -316,7 +316,7 @@ function tick() {
   // The rule-breaker splits whether there is room or not.
   growLump();
   if (lumpCells.length === 8) {
-    cello.say('That cell keeps splitting, even with no room. Too many cells make a lump (a tumor).', { mood: 'wow', ms: 6000 });
+    elix.say('That cell keeps splitting, even with no room. Too many cells make a lump (a tumor).', { mood: 'wow', ms: 6000 });
   }
 }
 
@@ -350,12 +350,12 @@ document.getElementById('scrape').addEventListener('click', () => {
   });
   if (!taken) return;
   healing = true;
-  cello.say('Ouch, a scrape! Watch the cells next to the gap split to fill it.', { ms: 4500 });
+  elix.say('Ouch, a scrape! Watch the cells next to the gap split to fill it.', { ms: 4500 });
 });
 
 bindToggle('shade', (on) => {
   shield.visible = on;
-  cello.say(on ? 'Hat and sunscreen on! Now try the strong sun.' : 'Shade off.', { ms: 3000 });
+  elix.say(on ? 'Hat and sunscreen on! Now try the strong sun.' : 'Shade off.', { ms: 3000 });
 });
 
 document.getElementById('sun').addEventListener('click', () => {
@@ -363,15 +363,15 @@ document.getElementById('sun').addEventListener('click', () => {
   const targets = okCells.sort(() => Math.random() - 0.5).slice(0, 2);
   if (shield.visible) {
     targets.forEach((c) => shootRay(c.slot.pos.clone().setY(SHIELD_Y)));
-    if (complete('shade')) cello.say('Blocked! Hats, shade, and sunscreen keep strong sun off your skin cells.', { mood: 'wow', ms: 5000 });
-    else cello.say('Blocked again. The cells are safe in the shade.', { ms: 3000 });
+    if (complete('shade')) elix.say('Blocked! Hats, shade, and sunscreen keep strong sun off your skin cells.', { mood: 'wow', ms: 5000 });
+    else elix.say('Blocked again. The cells are safe in the shade.', { ms: 3000 });
     return;
   }
   targets.forEach((c) => {
     shootRay(c.slot.pos.clone().setY(0.2));
     hurt(c);
   });
-  if (targets.length) cello.say('Too much strong sun hurt the instruction book in a cell. Let’s see what the body does.', { ms: 4500 });
+  if (targets.length) elix.say('Too much strong sun hurt the instruction book in a cell. Let’s see what the body does.', { ms: 4500 });
 });
 
 document.getElementById('smoke').addEventListener('click', () => {
@@ -379,7 +379,7 @@ document.getElementById('smoke').addEventListener('click', () => {
   const okCells = slots.map((s) => s.cell).filter((c) => c && c.state === 'ok' && c.grow >= 1);
   const cell = okCells[Math.floor(Math.random() * okCells.length)];
   if (cell) setTimeout(() => { if (cell.state === 'ok' && cell.slot) hurt(cell); }, 900);
-  cello.say('Smoke from cigarettes can hurt cells, like the ones in your lungs. That’s why it’s best never to smoke.', { ms: 5500 });
+  elix.say('Smoke from cigarettes can hurt cells, like the ones in your lungs. That’s why it’s best never to smoke.', { ms: 5500 });
 });
 
 const missBtn = document.getElementById('miss');
@@ -388,7 +388,7 @@ missBtn.addEventListener('click', () => {
   if (rogue || !breakRule()) return;
   missBtn.disabled = true;
   doctorBtn.disabled = false;
-  cello.say('Once in a long while, a hurt cell gets missed. Its stop rule is broken, so it keeps splitting.', { ms: 5500 });
+  elix.say('Once in a long while, a hurt cell gets missed. Its stop rule is broken, so it keeps splitting.', { ms: 5500 });
 });
 doctorBtn.addEventListener('click', () => {
   doctorBtn.disabled = true;
@@ -444,8 +444,8 @@ stage.onFrame((dt) => {
       cell.timer -= dt;
       if (cell.timer <= 0) {
         heal(cell);
-        if (complete('fix')) cello.say('Fixed! Tiny helpers mended its instruction book. Your body does this every day.', { mood: 'wow', ms: 5000 });
-        else cello.say('Another one fixed!', { ms: 2000, important: false });
+        if (complete('fix')) elix.say('Fixed! Tiny helpers mended its instruction book. Your body does this every day.', { mood: 'wow', ms: 5000 });
+        else elix.say('Another one fixed!', { ms: 2000, important: false });
       }
     }
   });
@@ -471,7 +471,7 @@ stage.onFrame((dt) => {
         visit.phase = 'out';
         visit.t = 0;
         visit.from = wbc.position.clone();
-        if (complete('clean')) cello.say('A white blood cell cleared the broken cell away. Now a neighbor splits to fill the space.', { mood: 'wow', ms: 5500 });
+        if (complete('clean')) elix.say('A white blood cell cleared the broken cell away. Now a neighbor splits to fill the space.', { mood: 'wow', ms: 5500 });
       }
     } else {
       const k = Math.min(visit.t / 2.2, 1);
@@ -509,8 +509,8 @@ stage.onFrame((dt) => {
       showLabels();
       missBtn.disabled = false;
       healing = 'quiet';
-      if (complete('doctor')) cello.say('The doctor took the lump away, and healthy cells fill the space. Doctors have lots of ways to help, and many people get better.', { mood: 'wow', ms: 7000 });
-      else cello.say('All better. Healthy cells are filling the space.', { ms: 3500 });
+      if (complete('doctor')) elix.say('The doctor took the lump away, and healthy cells fill the space. Doctors have lots of ways to help, and many people get better.', { mood: 'wow', ms: 7000 });
+      else elix.say('All better. Healthy cells are filling the space.', { ms: 3500 });
     }
   }
 
@@ -536,8 +536,8 @@ stage.onFrame((dt) => {
     healing = false;
     if (quiet) {
       // The doctor's line is still up; let it finish.
-    } else if (complete('heal')) cello.say('All full! The cells got the “stop, no more room” signal, so they stopped splitting.', { mood: 'wow', ms: 5500 });
-    else cello.say('Full again, so the cells stopped. That’s the stop rule!', { ms: 3500 });
+    } else if (complete('heal')) elix.say('All full! The cells got the “stop, no more room” signal, so they stopped splitting.', { mood: 'wow', ms: 5500 });
+    else elix.say('Full again, so the cells stopped. That’s the stop rule!', { ms: 3500 });
   }
   updateCard();
 });

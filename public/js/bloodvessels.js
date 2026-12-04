@@ -40,7 +40,7 @@ const explorer = createExplorer({
   greeting: 'Your blood travels on roads called blood vessels. Let’s look at the three kinds!',
   allPartsLine: 'All 7 parts! You know every road your blood takes.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -262,7 +262,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   setView(b.dataset.view);
   if (b.dataset.view === 'body') {
     levelCard.textContent = 'Red: arteries, carrying oxygen-rich blood out. Blue: veins, bringing blood back.';
-    if (complete('body')) cello.say('Blood vessels go everywhere: your head, your arms, your toes! They branch smaller and smaller.', { mood: 'wow', ms: 5500 });
+    if (complete('body')) elix.say('Blood vessels go everywhere: your head, your arms, your toes! They branch smaller and smaller.', { mood: 'wow', ms: 5500 });
   } else {
     levelCard.textContent = 'Artery, capillaries, vein: the roads your blood travels on.';
   }
@@ -276,14 +276,14 @@ document.getElementById('pulse').addEventListener('click', () => {
   needClose();
   state.pulse = 4;
   levelCard.textContent = 'Each heartbeat pushes blood, and the stretchy artery bulges. Feel it on your wrist or neck!';
-  if (complete('pulse')) cello.say('Thump, thump! Each heartbeat makes the artery bulge. Put two fingers on your wrist to feel yours.', { mood: 'wow', ms: 6000 });
+  if (complete('pulse')) elix.say('Thump, thump! Each heartbeat makes the artery bulge. Put two fingers on your wrist to feel yours.', { mood: 'wow', ms: 6000 });
 });
 
 document.getElementById('squeeze').addEventListener('click', () => {
   needClose();
   state.squeeze = 1.4;
   if (state.valves && complete('squeeze')) {
-    cello.say('Squeeze! The muscle pushes blood up the vein, and the valves stop it from sliding back.', { mood: 'wow', ms: 5500 });
+    elix.say('Squeeze! The muscle pushes blood up the vein, and the valves stop it from sliding back.', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -291,8 +291,8 @@ bindToggle('valves', (on) => {
   state.valves = on;
   document.getElementById('valves').textContent = on ? '🚪 Valves on' : '🚪 Valves off';
   needClose();
-  if (on) cello.say('Valves back on. Blood only goes one way again.', { ms: 3500, important: false });
-  else cello.say('Uh oh, no valves! Watch the blood in the vein.', { ms: 3500 });
+  if (on) elix.say('Valves back on. Blood only goes one way again.', { ms: 3500, important: false });
+  else elix.say('Uh oh, no valves! Watch the blood in the vein.', { ms: 3500 });
 });
 
 document.getElementById('reset').addEventListener('click', aim);
@@ -364,14 +364,14 @@ stage.onFrame((dt) => {
     state.deliverTime += dt;
     if (state.deliverTime > 8 && complete('deliver')) {
       levelCard.textContent = 'Blue dots: oxygen. Yellow: food. Gray: carbon dioxide and waste, going back.';
-      cello.say('Special delivery! Oxygen and food go out to the body cells, and waste comes back in.', { mood: 'wow', ms: 5500 });
+      elix.say('Special delivery! Oxygen and food go out to the body cells, and waste comes back in.', { mood: 'wow', ms: 5500 });
     }
   }
   if (backward) {
     state.backTime += dt;
     if (state.backTime > 2.5 && complete('novalve')) {
       levelCard.textContent = 'Without valves, blood in the veins slides back down. Valves keep it moving toward the heart.';
-      cello.say('Oh no, it’s sliding backward! That’s why veins need valves.', { mood: 'wow', ms: 5000 });
+      elix.say('Oh no, it’s sliding backward! That’s why veins need valves.', { mood: 'wow', ms: 5000 });
     }
   }
 });

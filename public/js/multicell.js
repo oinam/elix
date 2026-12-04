@@ -64,7 +64,7 @@ const explorer = createExplorer({
   greeting: 'Start with one cell, then tap Zoom out to see what cells build!',
   allPartsLine: 'You tapped every level for both! From one cell to a whole living thing.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const sun = new THREE.DirectionalLight(0xfff2c0, 0);
 sun.position.set(-4, 6, 3);
@@ -419,17 +419,17 @@ function renderLevelUI() {
 
 const paceText = (v) => (state.chain === 'human' ? `${60 + v * 12} beats a minute` : ['☁️ Cloudy', '⛅ Bright', '☀️ Sunny'][Math.min(2, Math.floor(v / 4))]);
 
-// ---------- Stars and Cello ----------
+// ---------- Stars and Elix ----------
 
 function onLevel(chain, level) {
   seen[chain].add(level);
   if (seen[chain].size === 5 && complete(chain)) {
-    cello.say(chain === 'human'
+    elix.say(chain === 'human'
       ? 'Cell → tissue → organ → organ system → you! Every level, done.'
       : 'Cell → tissue → organ → organ system → plant! Plants are built the same way.', { mood: 'wow', ms: 6000 });
     return;
   }
-  cello.say(CHAINS[chain].lines[level], { ms: 4000, important: false });
+  elix.say(CHAINS[chain].lines[level], { ms: 4000, important: false });
 }
 
 // ---------- Controls ----------
@@ -446,10 +446,10 @@ document.getElementById('zoom-in').addEventListener('click', () => show(state.ch
 bindSlider('pace', paceText, (v) => {
   state.pace = v;
   if (state.chain === 'human' && v >= 8 && complete('race')) {
-    cello.say('Thump-thump-thump! After running, your heart beats faster to send more blood around.', { mood: 'wow', ms: 5500 });
+    elix.say('Thump-thump-thump! After running, your heart beats faster to send more blood around.', { mood: 'wow', ms: 5500 });
   }
   if (state.chain === 'plant' && v >= 9 && complete('sun')) {
-    cello.say('Full sunshine! The green chloroplasts are busy making food for the plant.', { mood: 'wow', ms: 5500 });
+    elix.say('Full sunshine! The green chloroplasts are busy making food for the plant.', { mood: 'wow', ms: 5500 });
   }
 });
 

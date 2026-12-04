@@ -52,11 +52,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 9 parts! You know the Earth inside out.',
   onPart: (key) => {
     if ((key === 'crust' || key === 'landCrust' || key === 'oceanCrust') && complete('crust')) {
-      cello.say('The crust! It’s the thinnest layer, and it’s where we all live.', { mood: 'wow', ms: 5000 });
+      elix.say('The crust! It’s the thinnest layer, and it’s where we all live.', { mood: 'wow', ms: 5000 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
@@ -231,7 +231,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 function setCut(on) {
@@ -248,7 +248,7 @@ document.getElementById('cut').addEventListener('click', () => {
   setCut(!state.cut);
   if (state.cut) {
     levelCard.textContent = 'Four layers: crust, mantle, outer core, and inner core. Slide down to dig!';
-    if (complete('cut')) cello.say('Wow, look inside! The Earth is in layers, like a peach with a stone in the middle.', { mood: 'wow', ms: 5500 });
+    if (complete('cut')) elix.say('Wow, look inside! The Earth is in layers, like a peach with a stone in the middle.', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -266,13 +266,13 @@ bindSlider('depth', (km) => `${km.toLocaleString('en-US')} km`, (km) => {
   Object.entries(layerMats).forEach(([k, m]) => { m.emissiveIntensity = k === layer.key ? 0.7 : k === 'crust' ? 0 : 0.25; });
   if (!reached.has(layer.key)) {
     reached.add(layer.key);
-    if (km > 0) cello.say(`Now we’re in the ${name.toLowerCase()}!`, { ms: 2500, important: false });
+    if (km > 0) elix.say(`Now we’re in the ${name.toLowerCase()}!`, { ms: 2500, important: false });
   }
   if (layer.key === 'outerCore' && complete('liquid')) {
-    cello.say('The outer core is liquid metal! It swirls around and makes Earth a giant magnet.', { mood: 'wow', ms: 5500 });
+    elix.say('The outer core is liquid metal! It swirls around and makes Earth a giant magnet.', { mood: 'wow', ms: 5500 });
   }
   if (km >= 6371 && complete('center')) {
-    cello.say('You made it to the center: 6,371 km down, and about 5,200 °C!', { mood: 'wow', ms: 5500 });
+    elix.say('You made it to the center: 6,371 km down, and about 5,200 °C!', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -317,7 +317,7 @@ function updatePlates(dt) {
   mountain.scale.y = state.grown;
   if (state.grown >= 1 && complete('mountain')) {
     levelCard.textContent = 'Millions of years of pushing built a mountain! The Himalayas grew this way.';
-    cello.say('A mountain! The ocean plate dives under, and the land crumples up.', { mood: 'wow', ms: 5500 });
+    elix.say('A mountain! The ocean plate dives under, and the land crumples up.', { mood: 'wow', ms: 5500 });
   }
   const pos = flow.geometry.attributes.position;
   for (let i = 0; i < 80; i++) {

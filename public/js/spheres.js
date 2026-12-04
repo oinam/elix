@@ -71,11 +71,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 11 parts! You know all four spheres.',
   onPart: (key) => {
     if (key === 'cloud' && complete('cloud')) {
-      cello.say('A cloud is water floating in the air. It’s in the hydrosphere and the atmosphere at once!', { mood: 'wow', ms: 6000 });
+      elix.say('A cloud is water floating in the air. It’s in the hydrosphere and the atmosphere at once!', { mood: 'wow', ms: 6000 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
@@ -342,14 +342,14 @@ document.querySelectorAll('[data-sphere]').forEach((b) => b.addEventListener('cl
   if (!on[key]) {
     toggled.add(key);
     levelCard.textContent = SPHERES[key].off;
-    cello.say(SPHERES[key].off, { mood: key === 'bio' ? 'happy' : 'oops', ms: 5000 });
+    elix.say(SPHERES[key].off, { mood: key === 'bio' ? 'happy' : 'oops', ms: 5000 });
     if ((key === 'hydro' || key === 'atmo') && on.bio && complete('life')) {
-      setTimeout(() => cello.say('Look, the plants wilt and the animals go gray. Life needs water and air!', { mood: 'wow', ms: 5500 }), 2500);
+      setTimeout(() => elix.say('Look, the plants wilt and the animals go gray. Life needs water and air!', { mood: 'wow', ms: 5500 }), 2500);
     }
   } else {
     levelCard.textContent = `The ${SPHERES[key].name} is back!`;
     if (toggled.size === 4 && Object.values(on).every(Boolean) && complete('toggle')) {
-      cello.say('All four switched off and back on. Each sphere needs the others!', { mood: 'wow', ms: 5000 });
+      elix.say('All four switched off and back on. Each sphere needs the others!', { mood: 'wow', ms: 5000 });
     }
   }
 }));
@@ -370,7 +370,7 @@ document.getElementById('planet').addEventListener('click', () => {
   setPlanet(!planetMode);
   if (planetMode) {
     levelCard.textContent = 'Here’s the whole Earth. Rock and water under a thin blanket of air, with life all over it.';
-    if (complete('planet')) cello.say('Our whole planet! The air is just a thin layer, like the skin on an apple.', { mood: 'wow', ms: 5500 });
+    if (complete('planet')) elix.say('Our whole planet! The air is just a thin layer, like the skin on an apple.', { mood: 'wow', ms: 5500 });
   } else {
     levelCard.textContent = 'Back on the island.';
   }
@@ -409,15 +409,15 @@ document.querySelectorAll('[data-answer]').forEach((b) => b.addEventListener('cl
     answerEl.textContent = `Yes! ${item.why}`;
     countEl.textContent = `✅ ${right}`;
     pulse(groupOf[item.sphere]);
-    if (right >= 8 && complete('sort')) cello.say('Eight in a row! You can sort anything into its sphere.', { mood: 'wow', ms: 5000 });
-    else cello.say(`Yes! ${item.why}`, { ms: 3500, important: false });
+    if (right >= 8 && complete('sort')) elix.say('Eight in a row! You can sort anything into its sphere.', { mood: 'wow', ms: 5000 });
+    else elix.say(`Yes! ${item.why}`, { ms: 3500, important: false });
     current++;
     if (current % order.length === 0) order = [...ITEMS].sort(() => Math.random() - 0.5);
     setTimeout(showItem, 2600);
   } else {
     tried = true;
     answerEl.textContent = 'Not quite. Is it alive? Is it water? Is it air? Or is it rock? Try another one.';
-    cello.say('Nearly! Ask yourself: is it alive, water, air, or rock?', { ms: 3500, important: false });
+    elix.say('Nearly! Ask yourself: is it alive, water, air, or rock?', { ms: 3500, important: false });
   }
 }));
 

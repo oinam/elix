@@ -60,7 +60,7 @@ const explorer = createExplorer({
   allPartsLine: 'All 13 parts! You know how each shape does its job.',
   onPart: (key) => { if (key === 'dendrites') sendSignal(); },
 });
-const { addLabel, tagPart, showLabels, complete, cello } = explorer;
+const { addLabel, tagPart, showLabels, complete, elix } = explorer;
 
 const smooth = (s, a, b) => THREE.MathUtils.smoothstep(s, a, b);
 const state = { cell: 'red', time: 0 };
@@ -242,8 +242,8 @@ function updateRed(dt) {
     redState.spin = 0;
     o2.visible = true;
     stepCard.textContent = CELLS.red.hint;
-    if (complete('squeeze')) cello.say('It folded to fit, then popped back! Soft and bendy is just right for tiny tubes.', { mood: 'wow', ms: 5500 });
-    else cello.say('Squish, and pop!', { ms: 2000 });
+    if (complete('squeeze')) elix.say('It folded to fit, then popped back! Soft and bendy is just right for tiny tubes.', { mood: 'wow', ms: 5500 });
+    else elix.say('Squish, and pop!', { ms: 2000 });
   }
 }
 
@@ -251,8 +251,8 @@ bindToggle('oxygen', (on) => {
   redState.wantOxygen = on;
   if (on) {
     stepCard.textContent = 'In your lungs, oxygen sticks to the red stuff inside. The cell turns bright red!';
-    if (complete('oxygen')) cello.say('Bright red! Now it carries that oxygen to every part of your body.', { mood: 'wow', ms: 5000 });
-    else cello.say('Loaded with oxygen!', { ms: 2000 });
+    if (complete('oxygen')) elix.say('Bright red! Now it carries that oxygen to every part of your body.', { mood: 'wow', ms: 5000 });
+    else elix.say('Loaded with oxygen!', { ms: 2000 });
   } else {
     stepCard.textContent = 'It gave its oxygen away to hungry cells. Now it’s dark red, off back to the lungs.';
   }
@@ -274,7 +274,7 @@ document.getElementById('ball').addEventListener('click', () => {
     return;
   }
   stepCard.textContent = `Both hold the same amount inside. The disc has about ${moreSkin}% more skin, so oxygen gets in and out faster.`;
-  if (complete('disc')) cello.say('The dented disc wins! More skin means more room for oxygen to pass through.', { mood: 'wow', ms: 5500 });
+  if (complete('disc')) elix.say('The dented disc wins! More skin means more room for oxygen to pass through.', { mood: 'wow', ms: 5500 });
 });
 
 // ---------- Nerve cell ----------
@@ -387,8 +387,8 @@ function updateNerve(dt) {
       spark.visible = false;
       signal.flash = 1;
       stepCard.textContent = 'Passed on to the next cell! Real messages go even faster: about 100 meters in one second.';
-      if (complete('signal')) cello.say('Zoom! A long tail carries a message a long way, fast.', { mood: 'wow', ms: 5000 });
-      else cello.say('Message delivered!', { ms: 2000 });
+      if (complete('signal')) elix.say('Zoom! A long tail carries a message a long way, fast.', { mood: 'wow', ms: 5000 });
+      else elix.say('Message delivered!', { ms: 2000 });
     }
     return;
   }
@@ -501,7 +501,7 @@ bindSlider('pull', (v) => (v < 5 ? 'Relaxed' : v < 95 ? 'Squeezing…' : 'All th
     ? CELLS.muscle.hint
     : `${shorter}% shorter, and fatter. A real muscle is thousands of these, all pulling at once.`;
   if (v >= 95 && complete('pull')) {
-    cello.say('It got shorter and fatter, and pulled the bone up! That’s how you bend your arm.', { mood: 'wow', ms: 6000 });
+    elix.say('It got shorter and fatter, and pulled the bone up! That’s how you bend your arm.', { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -581,7 +581,7 @@ document.getElementById('germ').addEventListener('click', () => {
   germ.visible = true;
   document.getElementById('germ').textContent = '🦠 Let another germ in';
   stepCard.textContent = 'A germ got in, outside the blood tube! The white blood cell has spotted it.';
-  cello.say('Uh-oh, a germ! Watch the white blood cell go after it.', { ms: 3500 });
+  elix.say('Uh-oh, a germ! Watch the white blood cell go after it.', { ms: 3500 });
 });
 
 // Wobble the skin, and stretch it toward where it's going.
@@ -650,8 +650,8 @@ function updateWhite(dt, time) {
         germ.visible = false;
         hunt = null;
         stepCard.textContent = 'Germ gone! It gets broken down inside the white blood cell.';
-        if (complete('germ')) cello.say('Got it! Bendy cells can squeeze anywhere to catch germs.', { mood: 'wow', ms: 5000 });
-        else cello.say('Another germ caught!', { ms: 2000 });
+        if (complete('germ')) elix.say('Got it! Bendy cells can squeeze anywhere to catch germs.', { mood: 'wow', ms: 5000 });
+        else elix.say('Another germ caught!', { ms: 2000 });
       }
     }
   } else if (wbc.position.distanceTo(WBC_HOME) < 0.01) {
@@ -676,7 +676,7 @@ function setCell(cell, { say = true } = {}) {
   stepCard.textContent = CELLS[cell].hint;
   flyTo(CELLS[cell].camera, CELLS[cell].target);
   showLabels();
-  if (say) cello.say(CELLS[cell].line, { ms: 4000 });
+  if (say) elix.say(CELLS[cell].line, { ms: 4000 });
 }
 
 document.querySelectorAll('[data-cell]').forEach((b) => {
@@ -705,16 +705,16 @@ document.querySelectorAll('[data-answer]').forEach((b) => {
   b.addEventListener('click', () => {
     const [clue, answer] = RIDDLES[order[current]];
     if (b.dataset.answer !== answer) {
-      cello.say(`Not ${NAMES[b.dataset.answer]}. Think about its shape, and try again!`, { mood: 'sad', ms: 2600 });
+      elix.say(`Not ${NAMES[b.dataset.answer]}. Think about its shape, and try again!`, { mood: 'sad', ms: 2600 });
       return;
     }
     solved.add(clue);
     right++;
     setCell(answer, { say: false });
     if (solved.size === RIDDLES.length && complete('match')) {
-      cello.say('All four! Every shape fits its job.', { mood: 'wow', ms: 5000 });
+      elix.say('All four! Every shape fits its job.', { mood: 'wow', ms: 5000 });
     } else {
-      cello.say([`Yes, ${NAMES[answer]}!`, 'Correct!', 'You got it!', 'Spot on!'][right % 4], { ms: 2000 });
+      elix.say([`Yes, ${NAMES[answer]}!`, 'Correct!', 'You got it!', 'Spot on!'][right % 4], { ms: 2000 });
     }
     current = (current + 1) % order.length;
     if (current === 0) order = [...RIDDLES.keys()].sort(() => Math.random() - 0.5);

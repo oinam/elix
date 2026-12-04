@@ -78,7 +78,7 @@ const explorer = createExplorer({
   greeting: 'Each of these is just one cell, but it does every job! Pick a job to watch.',
   allPartsLine: 'You tapped all four! Each one is a whole living thing in a single cell.',
 });
-const { tagPart, complete, cello } = explorer;
+const { tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -379,9 +379,9 @@ document.querySelectorAll('[data-job]').forEach((b) => {
     setJob(b.dataset.job);
     triedJobs.add(b.dataset.job);
     if (triedJobs.size === 4 && complete('jobs')) {
-      cello.say('Move, eat, get rid of waste, make more: one cell does every job!', { mood: 'wow', ms: 6000 });
+      elix.say('Move, eat, get rid of waste, make more: one cell does every job!', { mood: 'wow', ms: 6000 });
     } else {
-      cello.say(JOB_LINES[b.dataset.job], { ms: 5000 });
+      elix.say(JOB_LINES[b.dataset.job], { ms: 5000 });
     }
   });
 });
@@ -407,17 +407,17 @@ document.querySelectorAll('[data-answer]').forEach((b) => {
       solved.add(clue);
       right++;
       if (solved.size === RIDDLES.length && complete('quiz')) {
-        cello.say('You solved every riddle! You really know your single cells.', { mood: 'wow', ms: 6000 });
+        elix.say('You solved every riddle! You really know your single cells.', { mood: 'wow', ms: 6000 });
       } else if (right >= 3 && complete('quiz3')) {
-        cello.say('Three right! You’re getting good at this.', { mood: 'wow' });
+        elix.say('Three right! You’re getting good at this.', { mood: 'wow' });
       } else {
-        cello.say(['Yes!', 'Correct!', 'You got it!', 'Spot on!'][right % 4], { ms: 1800 });
+        elix.say(['Yes!', 'Correct!', 'You got it!', 'Spot on!'][right % 4], { ms: 1800 });
       }
       current = (current + 1) % order.length;
       if (current === 0) order = [...RIDDLES.keys()].sort(() => Math.random() - 0.5);
       showRiddle();
     } else {
-      cello.say(`Not ${NAMES[b.dataset.answer]}. Try again!`, { mood: 'sad', ms: 2200 });
+      elix.say(`Not ${NAMES[b.dataset.answer]}. Try again!`, { mood: 'sad', ms: 2200 });
     }
   });
 });
@@ -434,7 +434,7 @@ function checkExplorers() {
     if (!progress.done.length) all = false;
   });
   if (all && complete('explorer')) {
-    cello.say('You earned stars with all four organisms. Super scientist!', { mood: 'wow', ms: 5000 });
+    elix.say('You earned stars with all four organisms. Super scientist!', { mood: 'wow', ms: 5000 });
   }
 }
 

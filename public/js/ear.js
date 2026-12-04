@@ -55,7 +55,7 @@ const explorer = createExplorer({
   greeting: 'Your ear is a sound machine! Play a sound and follow it inside.',
   allPartsLine: 'All 8 parts! You know how hearing works.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -207,7 +207,7 @@ bindSlider('loud', (value) => (value <= 3 ? 'soft' : value >= 9 ? 'too loud!' : 
 bindToggle('muffs', (on) => {
   state.muffs = on;
   muff.visible = on;
-  cello.say(on ? 'Ear muffs on! They soak up a lot of the sound before it gets in.' : 'Ear muffs off.', { ms: 3500, important: false });
+  elix.say(on ? 'Ear muffs on! They soak up a lot of the sound before it gets in.' : 'Ear muffs off.', { ms: 3500, important: false });
 });
 bindToggle('slow', (on) => { state.slow = on; });
 
@@ -220,7 +220,7 @@ document.querySelectorAll('[data-sound]').forEach((b) => b.addEventListener('cli
   state.t = 0;
   state.done = false;
   play(SOUNDS[key].freq, 0.03 + strength() * 0.25);
-  cello.say(SOUNDS[key].line, { ms: 3000, important: false });
+  elix.say(SOUNDS[key].line, { ms: 3000, important: false });
 }));
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -296,15 +296,15 @@ stage.onFrame((dt) => {
     if (t >= 4.5 && !state.done) {
       state.done = true;
       const loud = power > 0.85;
-      if (complete('listen')) cello.say(`Your brain says: that’s a ${s.name}! Ear canal, eardrum, bones, cochlea, nerve, brain.`, { mood: 'wow', ms: 6000 });
-      if (state.sound === 'low' && complete('low')) cello.say('A low sound wiggles the hair cells near the end of the snail, in the middle of the curl.', { mood: 'wow', ms: 5500 });
-      if (state.sound === 'high' && complete('high')) cello.say('A high sound wiggles different hair cells, near the start of the snail. That’s how you tell high from low!', { mood: 'wow', ms: 6000 });
+      if (complete('listen')) elix.say(`Your brain says: that’s a ${s.name}! Ear canal, eardrum, bones, cochlea, nerve, brain.`, { mood: 'wow', ms: 6000 });
+      if (state.sound === 'low' && complete('low')) elix.say('A low sound wiggles the hair cells near the end of the snail, in the middle of the curl.', { mood: 'wow', ms: 5500 });
+      if (state.sound === 'high' && complete('high')) elix.say('A high sound wiggles different hair cells, near the start of the snail. That’s how you tell high from low!', { mood: 'wow', ms: 6000 });
       if (loud) {
         levelCard.textContent = 'Too loud! Loud sounds can hurt hair cells, and they don’t grow back.';
-        if (complete('loud')) cello.say('Ouch, too loud! Very loud sounds can hurt your hair cells for good. Turn it down, or cover your ears.', { mood: 'wow', ms: 6500 });
+        if (complete('loud')) elix.say('Ouch, too loud! Very loud sounds can hurt your hair cells for good. Turn it down, or cover your ears.', { mood: 'wow', ms: 6500 });
       }
       if (state.muffs && state.loud >= 9 && complete('muffs')) {
-        cello.say('The ear muffs made it much quieter inside. Your hair cells say thank you!', { mood: 'wow', ms: 5000 });
+        elix.say('The ear muffs made it much quieter inside. Your hair cells say thank you!', { mood: 'wow', ms: 5000 });
       }
     }
     if (t >= 6) {

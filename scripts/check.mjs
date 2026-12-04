@@ -12,7 +12,7 @@
 //   topics     each topic page’s challenges, its stars pill, and the data-topics lists
 //   css        no color hard-coded outside the theme blocks; every var() is defined
 //   text       curly quotes and American spelling in what she reads
-//   voice      every line Cello says has a clip (scripts/voice.mjs --check)
+//   voice      every line Elix says has a clip (scripts/voice.mjs --check)
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

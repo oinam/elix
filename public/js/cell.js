@@ -48,7 +48,7 @@ const explorer = createExplorer({
   greeting: 'This is one animal cell, a lot like the ones in you! Tap a part, or play Gatekeeper.',
   allPartsLine: 'All 8 parts! You know a cell inside out.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- The cell ----------
 
@@ -266,14 +266,14 @@ gateButtons.forEach((b) => {
       gateRight++;
       gateSolved.add(item.id);
       if (gateSolved.size === GATE.length && complete('gate')) {
-        cello.say(`${item.why} You’re a perfect gatekeeper!`, { mood: 'wow', ms: 6000 });
+        elix.say(`${item.why} You’re a perfect gatekeeper!`, { mood: 'wow', ms: 6000 });
       } else if (gateRight >= 3 && complete('gate3')) {
-        cello.say(`Three right! ${item.why}`, { mood: 'wow', ms: 5000 });
+        elix.say(`Three right! ${item.why}`, { mood: 'wow', ms: 5000 });
       } else {
-        cello.say(`${item.ok ? 'Yes!' : 'Right!'} ${item.why}`, { ms: 4500 });
+        elix.say(`${item.ok ? 'Yes!' : 'Right!'} ${item.why}`, { ms: 4500 });
       }
     } else {
-      cello.say(`Oops, watch! ${item.why}`, { mood: 'sad', ms: 4500 });
+      elix.say(`Oops, watch! ${item.why}`, { mood: 'sad', ms: 4500 });
     }
     setTimeout(() => {
       if (right) {
@@ -302,8 +302,8 @@ bindToggle('zoom', (on) => {
   hintEl.textContent = on ? 'Inside the nucleus · Tap a part to learn about it' : 'Drag to spin · Tap a part to learn about it';
   if (on) {
     flyTo(NUCLEUS_AT.clone().add(new THREE.Vector3(0.4, 0.5, 2.6)), NUCLEUS_AT.clone());
-    if (complete('zoom')) cello.say('Welcome to the control center! See the pores, the dark nucleolus, and the long threads?', { mood: 'wow', ms: 6000 });
-    else cello.say('Back in the nucleus!', { ms: 2000 });
+    if (complete('zoom')) elix.say('Welcome to the control center! See the pores, the dark nucleolus, and the long threads?', { mood: 'wow', ms: 6000 });
+    else elix.say('Back in the nucleus!', { ms: 2000 });
   } else {
     flyTo(CAMERA_HOME.clone(), new THREE.Vector3());
   }
@@ -312,13 +312,13 @@ bindToggle('zoom', (on) => {
 bindToggle('coil', (on) => {
   view.coilTarget = on ? 1 : 0;
   if (!on) {
-    cello.say('The X shapes uncoil into long, thin threads again.', { ms: 3000 });
+    elix.say('The X shapes uncoil into long, thin threads again.', { ms: 3000 });
     return;
   }
   if (complete('coil')) {
-    cello.say('Before a cell splits, its threads coil up into X shapes. Each X is a chromosome and its copy, so both new cells get one!', { mood: 'wow', ms: 7000 });
+    elix.say('Before a cell splits, its threads coil up into X shapes. Each X is a chromosome and its copy, so both new cells get one!', { mood: 'wow', ms: 7000 });
   } else {
-    cello.say('Coiling up, ready to split!', { ms: 2500 });
+    elix.say('Coiling up, ready to split!', { ms: 2500 });
   }
   if (!view.zoomed) document.getElementById('zoom').click();
 });
@@ -326,9 +326,9 @@ bindToggle('coil', (on) => {
 document.getElementById('orders').addEventListener('click', () => {
   sendOrders();
   if (complete('orders')) {
-    cello.say('The nucleus sends orders out through its pores. They tell the cell what to make and do!', { mood: 'wow', ms: 6000 });
+    elix.say('The nucleus sends orders out through its pores. They tell the cell what to make and do!', { mood: 'wow', ms: 6000 });
   } else {
-    cello.say('More orders, coming through the pores!', { ms: 2500 });
+    elix.say('More orders, coming through the pores!', { ms: 2500 });
   }
 });
 

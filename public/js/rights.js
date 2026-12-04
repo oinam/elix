@@ -109,7 +109,7 @@ const lesson = createLesson({
   allPartsLine: 'You found all 6 parts! You know your rights and your duties.',
   doneLine: 'Every star! You know your rights, and your duties too! 🛡️',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 let state;
@@ -168,14 +168,14 @@ createDrag({
   canDrop: (piece) => !state.off && !state.guarded && !paused && piece.dataset.piece === scene().right,
   onRefuse: (piece) => {
     if (paused) {
-      cello.say('We’re paused. Press Pause again to carry on.', { ms: 3000 });
+      elix.say('We’re paused. Press Pause again to carry on.', { ms: 3000 });
     } else if (state.off) {
-      cello.say('This right is switched off. Switch it back on first, and then the shield can go up.', { ms: 4500 });
+      elix.say('This right is switched off. Switch it back on first, and then the shield can go up.', { ms: 4500 });
     } else if (state.guarded) {
-      cello.say('This scene is safe already. Now do your part!', { ms: 3500 });
+      elix.say('This scene is safe already. Now do your part!', { ms: 3500 });
     } else {
       const sh = SHIELDS[piece.dataset.piece];
-      cello.say(`Not quite: that’s the ${sh.name} shield. ${scene().hint}`, { mood: 'wow', ms: 5500 });
+      elix.say(`Not quite: that’s the ${sh.name} shield. ${scene().hint}`, { mood: 'wow', ms: 5500 });
       complete('wrong');
     }
   },
@@ -183,8 +183,8 @@ createDrag({
     state.guarded = true;
     state.rights += 1;
     draw();
-    if (complete('shield')) cello.say('Shield up! That right keeps the scene fair. Now do your part.', { ms: 4500 });
-    else cello.say('Shield up! Now, what can you do in return?', { important: false });
+    if (complete('shield')) elix.say('Shield up! That right keeps the scene fair. Now do your part.', { ms: 4500 });
+    else elix.say('Shield up! Now, what can you do in return?', { important: false });
   },
 });
 
@@ -193,10 +193,10 @@ dutyBtn.addEventListener('click', () => {
   state.done = true;
   state.duties += 1;
   draw();
-  if (complete('duty')) cello.say('You’ve got rights, and you’ve got duties. See how the scale balances?', { mood: 'wow', ms: 5500 });
+  if (complete('duty')) elix.say('You’ve got rights, and you’ve got duties. See how the scale balances?', { mood: 'wow', ms: 5500 });
   if (state.at === SCENES.length - 1) {
     complete('all');
-    setTimeout(() => cello.say('All six scenes are safe, and the scale is balanced. Rights and duties go together!', { mood: 'wow', ms: 7000 }), 1500);
+    setTimeout(() => elix.say('All six scenes are safe, and the scale is balanced. Rights and duties go together!', { mood: 'wow', ms: 7000 }), 1500);
     return;
   }
   nextSceneSoon();
@@ -212,7 +212,7 @@ function nextSceneSoon() {
     state.guarded = false;
     state.done = false;
     draw();
-    cello.say('Here comes a new scene. Which shield protects it?', { important: false });
+    elix.say('Here comes a new scene. Which shield protects it?', { important: false });
   };
   state.next = setTimeout(tick, 4500);
 }
@@ -224,15 +224,15 @@ bindToggle('rule-off', (on) => {
   draw();
   const s = scene();
   if (!on) {
-    cello.say(state.guarded ? 'The right is back, and so is the shield. Phew!' : 'The right is back on. Now raise its shield!', { ms: 4000 });
+    elix.say(state.guarded ? 'The right is back, and so is the shield. Phew!' : 'The right is back on. Now raise its shield!', { ms: 4000 });
     return;
   }
   complete('off');
   if (s.right === 'remedies') {
     complete('heart');
-    cello.say('Without a court to go to, no one can make sure the other rights are kept. Dr. Ambedkar called this right the heart and soul of the Constitution.', { mood: 'wow', ms: 9000 });
+    elix.say('Without a court to go to, no one can make sure the other rights are kept. Dr. Ambedkar called this right the heart and soul of the Constitution.', { mood: 'wow', ms: 9000 });
   } else {
-    cello.say(`Without the ${SHIELDS[s.right].name} shield, the scene isn’t fair anymore. That’s why the right is there.`, { mood: 'wow', ms: 6000 });
+    elix.say(`Without the ${SHIELDS[s.right].name} shield, the scene isn’t fair anymore. That’s why the right is there.`, { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -244,7 +244,7 @@ bindToggle('pause', (on) => {
 $('reset').addEventListener('click', () => {
   clearTimeout(state.next);
   newGame();
-  cello.say('Back to the first scene. Shields ready!', { important: false });
+  elix.say('Back to the first scene. Shields ready!', { important: false });
 });
 
 newGame();

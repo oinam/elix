@@ -41,7 +41,7 @@ const explorer = createExplorer({
   allPartsLine: 'All 7 parts! You know what a wave really is.',
   onEmptyTap: (raycaster) => dropOnPond(raycaster),
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -210,7 +210,7 @@ function setView(key) {
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
 }));
 
 const amp = () => 0.12 + state.size * 0.09;
@@ -237,7 +237,7 @@ bindToggle('keep', (on) => {
 
 function sent() {
   if (state.size >= 9 && complete('hard')) {
-    cello.say('A hard shake puts in more energy, so the wave is bigger!', { mood: 'wow', ms: 5000 });
+    elix.say('A hard shake puts in more energy, so the wave is bigger!', { mood: 'wow', ms: 5000 });
   }
 }
 
@@ -268,7 +268,7 @@ stage.onFrame((dt) => {
     if (Math.abs(marked.position.y) > 0.3) seenAtMark += dt;
     if (seenAtMark > 0.3 && complete('rope')) {
       levelCard.textContent = 'The wave went all the way along, but the red bead only went up and down!';
-      cello.say('See? The red bead went up and down, but stayed in its spot. The wave carried the energy along!', { mood: 'wow', ms: 6000 });
+      elix.say('See? The red bead went up and down, but stayed in its spot. The wave carried the energy along!', { mood: 'wow', ms: 6000 });
     }
   } else if (state.view === 'slinky') {
     const spacing = (END - START) / (COILS - 1);
@@ -285,7 +285,7 @@ stage.onFrame((dt) => {
     slinkyHand.position.set(START - 0.45 + displacement(START, time) * 0.5, 0, 0);
     if (squeeze > 0.15 && Math.abs(markedCoil.position.x - mx) > 0.12 && complete('slinky')) {
       levelCard.textContent = 'Bunched up: a compression. Spread out: a rarefaction. Sound travels like this!';
-      cello.say('The coils bunch up and spread out, back and forth, the same way the wave goes. That’s how sound travels!', { mood: 'wow', ms: 6500 });
+      elix.say('The coils bunch up and spread out, back and forth, the same way the wave goes. That’s how sound travels!', { mood: 'wow', ms: 6500 });
     }
   } else {
     // The pebble falls, then starts a ripple.
@@ -298,7 +298,7 @@ stage.onFrame((dt) => {
         ripples.push({ at: falling.at, t0: time, size: amp() * 0.9 });
         pebble.visible = false;
         falling = null;
-        if (complete('pebble')) cello.say('Plop! Ripples spread out in circles. Now watch the duck.', { ms: 4000 });
+        if (complete('pebble')) elix.say('Plop! Ripples spread out in circles. Now watch the duck.', { ms: 4000 });
       }
     }
     ripples = ripples.filter((r) => time - r.t0 < 6);
@@ -314,7 +314,7 @@ stage.onFrame((dt) => {
       state.duckHit = true;
       setTimeout(() => {
         levelCard.textContent = 'The duck went up and down, but it didn’t float away. The water stays; the energy moves on.';
-        if (complete('duck')) cello.say('The duck bobbed up and down, but stayed right there! Waves move energy, not water.', { mood: 'wow', ms: 6000 });
+        if (complete('duck')) elix.say('The duck bobbed up and down, but stayed right there! Waves move energy, not water.', { mood: 'wow', ms: 6000 });
         state.duckHit = false;
       }, 1500);
     }

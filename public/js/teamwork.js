@@ -78,7 +78,7 @@ const explorer = createExplorer({
   greeting: 'Your body is a relay team! Eat, breathe, and press Go to start the race.',
   allPartsLine: 'All 8 parts! You know the whole team.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -214,20 +214,20 @@ function showSupplies() {
 document.getElementById('eat').addEventListener('click', () => {
   state.food = Math.min(9, state.food + 3);
   showSupplies();
-  cello.say('Yum! The digestive system breaks the food into glucose.', { ms: 3500, important: false });
+  elix.say('Yum! The digestive system breaks the food into glucose.', { ms: 3500, important: false });
 });
 
 document.getElementById('breathe').addEventListener('click', () => {
   state.air = Math.min(9, state.air + 3);
   state.puff = 1;
   showSupplies();
-  cello.say('Big breath! The lungs bring in oxygen.', { ms: 3000, important: false });
+  elix.say('Big breath! The lungs bring in oxygen.', { ms: 3000, important: false });
 });
 
 bindToggle('run', (on) => {
   state.running = on;
-  if (on && !state.food && !state.air) cello.say('The runner is off! But nothing to carry yet. Try Eat and Breathe.', { ms: 4500 });
-  else if (on) cello.say('Go! The blood runs the loop, carrying batons.', { ms: 3000, important: false });
+  if (on && !state.food && !state.air) elix.say('The runner is off! But nothing to carry yet. Try Eat and Breathe.', { ms: 4500 });
+  else if (on) elix.say('Go! The blood runs the loop, carrying batons.', { ms: 3000, important: false });
 });
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -247,7 +247,7 @@ function arrive(at) {
       state.puff = 1;
       state.laps += 1;
       levelCard.textContent = '4 · The blood hands carbon dioxide to the lungs, and you breathe it out. One lap done!';
-      if (complete('relay')) cello.say('One whole relay! Digestive, respiratory, and circulatory systems, all passing the baton.', { mood: 'wow', ms: 6000 });
+      if (complete('relay')) elix.say('One whole relay! Digestive, respiratory, and circulatory systems, all passing the baton.', { mood: 'wow', ms: 6000 });
     }
     if (state.air > 0 && !state.carry.oxygen) {
       state.air -= 1;
@@ -262,13 +262,13 @@ function arrive(at) {
       state.burst = 1.6;
       state.energy = Math.min(5, state.energy + 1);
       levelCard.textContent = '3 · In the cell, glucose + oxygen → energy! Carbon dioxide and water are left over.';
-      if (state.energy >= 5 && complete('energy')) cello.say('Five stars of energy! This cell can work, grow, and play.', { mood: 'wow', ms: 5000 });
+      if (state.energy >= 5 && complete('energy')) elix.say('Five stars of energy! This cell can work, grow, and play.', { mood: 'wow', ms: 5000 });
     } else if (state.carry.glucose && !state.carry.oxygen) {
       levelCard.textContent = 'Glucose, but no oxygen: the cell can’t get the energy out. Breathe!';
-      if (complete('noair')) cello.say('Glucose but no oxygen? No energy! That’s why you need to breathe AND eat.', { mood: 'wow', ms: 5500 });
+      if (complete('noair')) elix.say('Glucose but no oxygen? No energy! That’s why you need to breathe AND eat.', { mood: 'wow', ms: 5500 });
     } else if (state.carry.oxygen && !state.carry.glucose) {
       levelCard.textContent = 'Oxygen, but no glucose: nothing to get energy from. Eat something!';
-      cello.say('Oxygen but no food! The cell needs both.', { ms: 3500 });
+      elix.say('Oxygen but no food! The cell needs both.', { ms: 3500 });
     }
   }
   showSupplies();
@@ -370,13 +370,13 @@ document.getElementById('check').addEventListener('click', () => {
     answerEl.textContent = `Yes! ${sc.why}`;
     right += 1;
     gameCount.textContent = `✅ ${right}`;
-    if (right >= 3 && complete('game')) cello.say('Three right! You can spot organ systems working together anywhere.', { mood: 'wow', ms: 5000 });
-    else cello.say('That’s it! Teamwork!', { ms: 2500, important: false });
+    if (right >= 3 && complete('game')) elix.say('Three right! You can spot organ systems working together anywhere.', { mood: 'wow', ms: 5000 });
+    else elix.say('That’s it! Teamwork!', { ms: 2500, important: false });
   } else if (!picked.size) {
     answerEl.textContent = 'Tap the systems you think are working, then Check.';
   } else {
     answerEl.textContent = hasAll ? 'Close! One of those isn’t really part of it. Try again.' : 'Close! Think about what’s happening in the story, and try again.';
-    cello.say('Almost! Read the story again for clues.', { ms: 3000, important: false });
+    elix.say('Almost! Read the story again for clues.', { ms: 3000, important: false });
   }
 });
 

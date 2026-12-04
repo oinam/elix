@@ -1,6 +1,6 @@
 // Everything an explorer page shares, around its own 3D model:
 // tap-to-learn parts (labels, glow, info card), the self-ticking "Try this!"
-// stars, Cello, and the Labels and Pause buttons.
+// stars, Elix, and the Labels and Pause buttons.
 //
 // The page lists its challenges in HTML as <li data-challenge="id">. A
 // challenge called "parts" ticks itself when every part has been tapped.
@@ -34,7 +34,7 @@ export function createExplorer({
   const partCount = Object.keys(parts).length;
   const challenges = [...document.querySelectorAll('[data-challenge]')].map((li) => li.dataset.challenge);
   let progress = loadProgress(topic);
-  const cello = createMascot(document.getElementById('mascot'), { voice: true });
+  const elix = createMascot(document.getElementById('mascot'), { voice: true });
 
   // ---------- Parts and labels ----------
 
@@ -101,7 +101,7 @@ export function createExplorer({
     onPartFound(key);
     document.getElementById('info-found').textContent = `⭐ ${progress.parts.length} of ${partCount} parts found`;
     onPart?.(key);
-    // Last, so the card is what Cello reads, not the “You found…” line.
+    // Last, so the card is what Elix reads, not the “You found…” line.
     speak(`${parts[key].name}. ${parts[key].text}`);
   }
 
@@ -164,7 +164,7 @@ export function createExplorer({
     renderProgress();
     if (progress.done.length === challenges.length) {
       celebrate(stageEl, 90);
-      setTimeout(() => cello.say("Every star! You’re a real scientist! 🔬", { ms: 7000 }), 1200);
+      setTimeout(() => elix.say("Every star! You’re a real scientist! 🔬", { ms: 7000 }), 1200);
     } else {
       celebrate(stageEl, 24);
     }
@@ -177,9 +177,9 @@ export function createExplorer({
     saveProgress(topic, progress);
     renderProgress();
     if (progress.parts.length === partCount && complete('parts')) {
-      cello.say(allPartsLine, { mood: 'wow', ms: 5000 });
+      elix.say(allPartsLine, { mood: 'wow', ms: 5000 });
     } else {
-      cello.say(`You found the ${parts[key].name.toLowerCase()}!`, { ms: 2500 });
+      elix.say(`You found the ${parts[key].name.toLowerCase()}!`, { ms: 2500 });
     }
   }
 
@@ -187,7 +187,7 @@ export function createExplorer({
     clearProgress(topic);
     progress = loadProgress(topic);
     renderProgress();
-    cello.say("Fresh start! Let’s explore again.");
+    elix.say("Fresh start! Let’s explore again.");
   });
 
   // ---------- Shared buttons ----------
@@ -196,12 +196,12 @@ export function createExplorer({
   if (document.getElementById('pause')) bindToggle('pause', (on) => stage.setPaused(on));
 
   renderProgress();
-  addAsk({ cello, parts });
+  addAsk({ elix, parts });
   setTimeout(() => {
     // “Welcome back” is just shown, not said.
     const back = progress.done.length > 0;
-    cello.say(back ? 'Welcome back! Can you get every star?' : greeting, { ms: 6000, aloud: !back });
+    elix.say(back ? 'Welcome back! Can you get every star?' : greeting, { ms: 6000, aloud: !back });
   }, 600);
 
-  return { addLabel, tagPart, untagPart, showLabels, complete, cello };
+  return { addLabel, tagPart, untagPart, showLabels, complete, elix };
 }

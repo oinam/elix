@@ -64,9 +64,9 @@ const explorer = createExplorer({
   stage,
   stageEl,
   outer: ['cilia'],
-  greeting: "Hi! I’m Cello. Tap Drop food to feed this Paramecium!",
+  greeting: "Hi! I’m Elix. Tap Drop food to feed this Paramecium!",
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Body shape ----------
 // The body is built around the x axis: +x is the front (anterior), -x the back.
@@ -501,7 +501,7 @@ function updateSwim(dt, power) {
     const flat = new THREE.Vector3(cell.position.x, 0, cell.position.z);
     if (!reversing && swim.turning <= 0 && flat.length() > POOL_RADIUS && flat.dot(forward) > 0) {
       bump();
-      cello.say('Oops, the edge of the pond! Back up and turn.', { mood: 'wow', important: false });
+      elix.say('Oops, the edge of the pond! Back up and turn.', { mood: 'wow', important: false });
     }
   }
 
@@ -536,15 +536,15 @@ function updateCilia(dt, settings) {
   cilia.instanceMatrix.needsUpdate = true;
 }
 
-// ---------- Stars and Cello ----------
+// ---------- Stars and Elix ----------
 
 const YUMS = ['Yum!', 'Om nom nom!', 'Crunchy bacteria!', 'Another food vacuole!'];
 
 function onEat() {
   if (complete('eat')) {
-    cello.say('Yum! The cilia swept that food right into the mouth.');
+    elix.say('Yum! The cilia swept that food right into the mouth.');
   } else if (Math.random() < 0.3) {
-    cello.say(YUMS[Math.floor(Math.random() * YUMS.length)], { ms: 1800, important: false });
+    elix.say(YUMS[Math.floor(Math.random() * YUMS.length)], { ms: 1800, important: false });
   }
 }
 
@@ -559,19 +559,19 @@ bindSlider('speed', (v) => (v === 0 ? 'stopped' : `${v} / 10`), (v) => {
   settings.speed = v;
   if (v === 0) {
     complete('stop');
-    cello.say('Uh oh! No rowing means no swimming, and no food comes to the mouth.', { mood: 'sad', ms: 5000 });
+    elix.say('Uh oh! No rowing means no swimming, and no food comes to the mouth.', { mood: 'sad', ms: 5000 });
   }
 });
 bindSlider('count', (v) => `${v}`, (v) => {
   settings.count = v;
-  if (v === 0) cello.say('No cilia at all? Now it can only drift.', { mood: 'sad', important: false });
+  if (v === 0) elix.say('No cilia at all? Now it can only drift.', { mood: 'sad', important: false });
 });
 bindSlider('water', (v) => `pump every ${pumpPeriod(v).toFixed(0)} s`, (v) => {
   const wasSalty = settings.water >= 70;
   settings.water = v;
   if (v >= 70 && !wasSalty) {
     complete('salty');
-    cello.say('Salty water! Less water sneaks in, so the pumps can slow down.', { mood: 'wow', ms: 5000 });
+    elix.say('Salty water! Less water sneaks in, so the pumps can slow down.', { mood: 'wow', ms: 5000 });
   }
 });
 
@@ -585,7 +585,7 @@ document.getElementById('feed').addEventListener('click', dropFood);
 document.getElementById('bump').addEventListener('click', () => {
   bump();
   complete('bump');
-  cello.say('Ouch! Back up, turn, and try a new way!', { mood: 'wow' });
+  elix.say('Ouch! Back up, turn, and try a new way!', { mood: 'wow' });
 });
 
 const CAMERA_OFFSET = new THREE.Vector3(0, 2.4, 5.8);

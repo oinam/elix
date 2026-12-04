@@ -11,15 +11,15 @@ The model is DragDropMath (see `references.md`): in it, you drag the parts of an
 - **Run it, don’t read it.** She plays a part in the system: the polling officer, the class that writes its own rules, the rajan’s assembly. The page works the way the real thing works.
 - **Switch a rule off.** Every page has at least one rule she can turn off, and the world shows why it’s there (no ink on fingers: someone votes twice; no rules in class: chaos).
 - **Things to place, not words to match.** Drag events onto a timeline that only accepts the right order; place kingdoms on a map; stack family, clan, tribe, village. A drag-to-match quiz of terms is a worksheet; avoid it.
-- **Cello keeps the habit**: reacts to what she does, never scolds; “Try this!” stars; “Fast facts”; tap-to-learn cards; Ask Cello.
+- **Elix keeps the habit**: reacts to what she does, never scolds; “Try this!” stars; “Fast facts”; tap-to-learn cards; Ask Elix.
 
 ## How it’s built
 
 - Pages live in `public/10/social-science/` (`index.html`, `unit-N.html`, `topics/<name>.html`), the same shape as Science.
-- These pages are 2D (HTML and SVG), with no Three.js. `js/lesson.js` (`createLesson()`) is the 2D twin of `createExplorer()`: Cello, stars, tap-to-learn parts (`data-part`), the info card, and Ask Cello.
+- These pages are 2D (HTML and SVG), with no Three.js. `js/lesson.js` (`createLesson()`) is the 2D twin of `createExplorer()`: Elix, stars, tap-to-learn parts (`data-part`), the info card, and Ask Elix.
 - Dragging uses pointer events (HTML5 drag and drop doesn’t work on touch), with tap-to-pick and tap-to-place as the fallback. Controls stay at least 44px, and pages fit 390px wide.
 - Topic ids stay unique across books, since stars are kept by id.
-- Ask Cello answers for the page’s subject, not just science.
+- Ask Elix answers for the page’s subject, not just science.
 
 ## Units and lessons
 

@@ -1,4 +1,4 @@
-// Cello’s voice: recorded clips, made ahead of time by scripts/voice.mjs
+// Elix’s voice: recorded clips, made ahead of time by scripts/voice.mjs
 // (`mise run voice`) and served from /audio/. Most lines, and every
 // tap-to-learn card, are one clip, so they flow. A line built at run time
 // (with a number or a name spliced in) plays the longest stretches of it that
@@ -109,8 +109,8 @@ export async function speak(text) {
 }
 
 // Browsers keep a page quiet until its first tap or key press, so the
-// greeting Cello says on arrival is blocked. Keep that line, and say it
-// right after the first tap, unless the tap made Cello say something newer
+// greeting Elix says on arrival is blocked. Keep that line, and say it
+// right after the first tap, unless the tap made Elix say something newer
 // (or turned Voice off): either one bumps `turn`.
 let waiting = null; // { text, turn } of the line the browser blocked
 
@@ -144,7 +144,7 @@ export async function addVoiceToggle() {
     const on = voiceOn();
     button.innerHTML = on ? '🔊<span class="wide-only">&nbsp;Voice</span>' : '🔇<span class="wide-only">&nbsp;Quiet</span>';
     button.setAttribute('aria-pressed', String(on));
-    button.setAttribute('aria-label', on ? 'Cello’s voice is on. Tap to turn it off' : 'Cello’s voice is off. Tap to turn it on');
+    button.setAttribute('aria-label', on ? 'Elix’s voice is on. Tap to turn it off' : 'Elix’s voice is off. Tap to turn it on');
   };
   button.addEventListener('click', () => {
     setVoiceOn(!voiceOn());

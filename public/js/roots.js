@@ -43,7 +43,7 @@ const explorer = createExplorer({
   greeting: 'Roots are hidden under the ground, but they work hard! Let’s look inside one.',
   allPartsLine: 'All 9 parts! You’re a root expert.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -360,8 +360,8 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   const key = b.dataset.view;
   setView(key);
   levelCard.textContent = VIEWS[key].line;
-  if (key !== 'inside' && complete(key)) cello.say(VIEWS[key].line, { mood: 'wow', ms: 5000 });
-  else cello.say(VIEWS[key].line, { ms: 4000, important: false });
+  if (key !== 'inside' && complete(key)) elix.say(VIEWS[key].line, { mood: 'wow', ms: 5000 });
+  else elix.say(VIEWS[key].line, { ms: 4000, important: false });
 }));
 
 bindSlider('slice', (value) => (value === 0 ? 'whole' : `${value * 10}%`), (value) => {
@@ -372,7 +372,7 @@ bindSlider('slice', (value) => (value === 0 ? 'whole' : `${value * 10}%`), (valu
   hairs.forEach(({ hair, x: hx }) => { hair.visible = hx < x; });
   if (value >= 6 && complete('slice')) {
     levelCard.textContent = 'Xylem (blue) is in the middle. Phloem (orange) is around it.';
-    cello.say('Look! The xylem makes a star in the middle, and the phloem sits between its arms.', { mood: 'wow', ms: 6000 });
+    elix.say('Look! The xylem makes a star in the middle, and the phloem sits between its arms.', { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -384,14 +384,14 @@ bindToggle('water', (on) => {
   state.water = on;
   if (!on) return;
   needInside();
-  cello.say('Slurp! The root hairs drink water from the soil. Watch it go to the middle.', { ms: 4500 });
+  elix.say('Slurp! The root hairs drink water from the soil. Watch it go to the middle.', { ms: 4500 });
 });
 
 bindToggle('food', (on) => {
   state.food = on;
   if (!on) return;
   needInside();
-  cello.say('Food from the leaves comes down the phloem, to feed the root.', { ms: 4500 });
+  elix.say('Food from the leaves comes down the phloem, to feed the root.', { ms: 4500 });
 });
 
 document.getElementById('reset').addEventListener('click', aim);
@@ -419,13 +419,13 @@ stage.onFrame((dt) => {
   if (state.view === 'inside' && state.water) {
     state.waterTime += dt;
     if (state.waterTime > 5 && complete('water')) {
-      cello.say('From root hair, to cortex, to xylem! Now the water heads up to the stem.', { mood: 'wow', ms: 5500 });
+      elix.say('From root hair, to cortex, to xylem! Now the water heads up to the stem.', { mood: 'wow', ms: 5500 });
     }
   }
   if (state.view === 'inside' && state.food) {
     state.foodTime += dt;
     if (state.foodTime > 4 && complete('food')) {
-      cello.say('Food delivered! Roots can’t make their own food, so the leaves send it down.', { mood: 'wow', ms: 5500 });
+      elix.say('Food delivered! Roots can’t make their own food, so the leaves send it down.', { mood: 'wow', ms: 5500 });
     }
   }
 });

@@ -52,7 +52,7 @@ const explorer = createExplorer({
   greeting: 'These two tiny tubes are centrioles! Tap In a cell to see how they help a cell split.',
   allPartsLine: 'All 7 parts! You could teach this to your class.',
 });
-const { addLabel, tagPart, showLabels, complete, cello } = explorer;
+const { addLabel, tagPart, showLabels, complete, elix } = explorer;
 
 const smooth = (s, a, b) => THREE.MathUtils.smoothstep(s, a, b);
 
@@ -306,13 +306,13 @@ function showStep() {
 function checkProgress() {
   if (state.view !== 'cell') return;
   if (state.s >= 1 && !state.plant && complete('copy')) {
-    cello.say('Two pairs now! One for each new cell.', { mood: 'wow', ms: 4000 });
+    elix.say('Two pairs now! One for each new cell.', { mood: 'wow', ms: 4000 });
   }
   if (state.s >= 5) {
     if (state.plant && complete('plant')) {
-      cello.say('No centrioles, no pinching! A plant cell builds a new wall across the middle instead.', { mood: 'wow', ms: 6500 });
+      elix.say('No centrioles, no pinching! A plant cell builds a new wall across the middle instead.', { mood: 'wow', ms: 6500 });
     } else if (!state.plant && complete('split')) {
-      cello.say('One cell became two! Each one got a nucleus and a pair of centrioles.', { mood: 'wow', ms: 6000 });
+      elix.say('One cell became two! Each one got a nucleus and a pair of centrioles.', { mood: 'wow', ms: 6000 });
     }
   }
 }
@@ -334,7 +334,7 @@ bindToggle('play', (on) => {
     state.s = 0;
     timeInput.value = 0;
   }
-  cello.say('Watch closely! Here it goes…', { ms: 2500 });
+  elix.say('Watch closely! Here it goes…', { ms: 2500 });
 });
 
 function stopPlaying() {
@@ -369,7 +369,7 @@ document.querySelectorAll('[data-view]').forEach((b) => {
   b.addEventListener('click', () => {
     if (state.view === b.dataset.view) return;
     setView(b.dataset.view);
-    if (b.dataset.view === 'cell') cello.say('Here are the centrioles, next to the nucleus. Slide the Step, or press Play!', { ms: 4500 });
+    if (b.dataset.view === 'cell') elix.say('Here are the centrioles, next to the nucleus. Slide the Step, or press Play!', { ms: 4500 });
     else stopPlaying();
   });
 });
@@ -379,8 +379,8 @@ bindToggle('endon', (on) => {
   bigPair.children[1].visible = !on;
   if (on) {
     flyTo(new THREE.Vector3(-0.65, 6.4, 0.01), new THREE.Vector3(-0.65, 0, 0));
-    if (complete('endon')) cello.say('A pinwheel! Nine bundles in a ring. Can you count the tubes in one bundle?', { mood: 'wow', ms: 6000 });
-    else cello.say('The pinwheel again!', { ms: 2000 });
+    if (complete('endon')) elix.say('A pinwheel! Nine bundles in a ring. Can you count the tubes in one bundle?', { mood: 'wow', ms: 6000 });
+    else elix.say('The pinwheel again!', { ms: 2000 });
   } else {
     flyTo(HOME.close.camera, HOME.close.target);
   }
@@ -393,7 +393,7 @@ bindToggle('plant', (on) => {
   document.getElementById('time-out').textContent = STEPS[0].name;
   pose();
   showStep();
-  cello.say(on
+  elix.say(on
     ? 'A plant cell has a hard wall and no centrioles. Can it still split? Press Play!'
     : 'Back to an animal cell, with its centrioles.', { ms: 4500 });
 });
@@ -418,19 +418,19 @@ countButtons.forEach((b, i) => {
   b.addEventListener('click', () => {
     const q = COUNT_QUESTIONS[question];
     if (q.options[i] !== q.answer) {
-      cello.say(question === 0 ? 'Not quite. Look end-on and count the bundles in the ring!' : 'Not quite. Zoom in on one bundle and count!', { mood: 'sad', ms: 3500 });
+      elix.say(question === 0 ? 'Not quite. Look end-on and count the bundles in the ring!' : 'Not quite. Zoom in on one bundle and count!', { mood: 'sad', ms: 3500 });
       return;
     }
     if (question === 0) {
       question = 1;
       showQuestion();
-      cello.say('Yes, 9 bundles! Now, how many tubes in each one?', { ms: 3500 });
+      elix.say('Yes, 9 bundles! Now, how many tubes in each one?', { ms: 3500 });
     } else if (complete('count')) {
-      cello.say('9 bundles of 3 tubes: that’s 27 tiny tubes in one centriole!', { mood: 'wow', ms: 5500 });
+      elix.say('9 bundles of 3 tubes: that’s 27 tiny tubes in one centriole!', { mood: 'wow', ms: 5500 });
       question = 0;
       showQuestion();
     } else {
-      cello.say('Right again! 9 × 3 = 27 tubes.', { ms: 3000 });
+      elix.say('Right again! 9 × 3 = 27 tubes.', { ms: 3000 });
       question = 0;
       showQuestion();
     }

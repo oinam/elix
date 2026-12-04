@@ -51,7 +51,7 @@ const explorer = createExplorer({
   greeting: 'This yeast is hungry and asleep. Tap Add sugar to wake it up!',
   allPartsLine: 'You found all 6 parts, even the bud!',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -298,16 +298,16 @@ function update(dt) {
   updateMeters();
 }
 
-// ---------- Stars and Cello ----------
+// ---------- Stars and Elix ----------
 
 let hadSugar = false;
 let doughSaid = false;
 
 function onBudded() {
   if (complete('bud')) {
-    cello.say('The bud broke off! Now it is a brand-new yeast cell. That is called budding.', { mood: 'wow', ms: 5500 });
+    elix.say('The bud broke off! Now it is a brand-new yeast cell. That is called budding.', { mood: 'wow', ms: 5500 });
   } else if (Math.random() < 0.4) {
-    cello.say('Another baby yeast!', { ms: 1600, important: false });
+    elix.say('Another baby yeast!', { ms: 1600, important: false });
   }
 }
 
@@ -315,24 +315,24 @@ function onDoughDoubled() {
   if (doughSaid) return;
   doughSaid = true;
   complete('dough');
-  cello.say('The dough doubled! All those gas bubbles make bread soft and full of holes.', { mood: 'wow', ms: 6000 });
+  elix.say('The dough doubled! All those gas bubbles make bread soft and full of holes.', { mood: 'wow', ms: 6000 });
 }
 
 function onSugarGone() {
   hadSugar = false;
-  cello.say('All the sugar is gone, so the yeast stops. Add more sugar!', { mood: 'sad', ms: 4000 });
+  elix.say('All the sugar is gone, so the yeast stops. Add more sugar!', { mood: 'sad', ms: 4000 });
 }
 
 function onDied() {
   complete('hot');
-  cello.say('Too hot! The heat killed the yeast, so no more bubbles. That is why bakers use warm water, not boiling.', { mood: 'sad', ms: 7000 });
+  elix.say('Too hot! The heat killed the yeast, so no more bubbles. That is why bakers use warm water, not boiling.', { mood: 'sad', ms: 7000 });
 }
 
 // ---------- Controls ----------
 
 document.getElementById('sugar').addEventListener('click', () => {
   if (state.dead) {
-    cello.say('This yeast is dead. Tap Start again for fresh yeast.', { mood: 'sad' });
+    elix.say('This yeast is dead. Tap Start again for fresh yeast.', { mood: 'sad' });
     return;
   }
   state.sugar = Math.min(100, state.sugar + 40);
@@ -340,11 +340,11 @@ document.getElementById('sugar').addEventListener('click', () => {
   hadSugar = true;
   const busy = warmth(state.temp);
   if (complete('sugar')) {
-    cello.say(busy > 0
+    elix.say(busy > 0
       ? 'Yum! The yeast eats sugar and gives off gas. See the bubbles?'
       : 'Sugar added! But the water is too cold. Warm it up to wake the yeast.', { ms: 5500 });
   } else if (busy === 0) {
-    cello.say('It is too cold for the yeast. Warm it up!', { important: false });
+    elix.say('It is too cold for the yeast. Warm it up!', { important: false });
   }
 });
 
@@ -368,7 +368,7 @@ function startAgain() {
 
 document.getElementById('restart').addEventListener('click', () => {
   startAgain();
-  cello.say('Fresh yeast, fresh dough. Add sugar and keep it warm!', { ms: 3500 });
+  elix.say('Fresh yeast, fresh dough. Add sugar and keep it warm!', { ms: 3500 });
 });
 document.getElementById('xray').addEventListener('click', (e) => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';

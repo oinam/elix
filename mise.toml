@@ -5,7 +5,7 @@
 #
 #   mise install        # fetch the tools, once
 #   mise run dev        # local server on http://localhost:8787 (or the next free port)
-#   mise run voice      # make Cello's voice clips (ElevenLabs)
+#   mise run voice      # make Elix's voice clips (ElevenLabs)
 #   mise run check      # the file checks (fast); mise run smoke opens every page in Chrome
 #   mise trust          # after creating mise.local.toml
 #
@@ -16,7 +16,7 @@
 node = "22" # Wrangler 4 needs Node 22 or newer
 
 [env]
-# Cello's voice for `mise run voice`: Charlotte (warm, clear, modern), from the
+# Elix's voice for `mise run voice`: Charlotte (warm, clear, modern), from the
 # ElevenLabs voice library. Not a secret. Changing it remakes every clip on the next run.
 ELEVENLABS_VOICE_ID = "6fZce9LFNG3iEITDfqZZ"
 
@@ -31,11 +31,11 @@ description = "Local server on http://localhost:8787 (or the next free port), sa
 depends = ["install"]
 run = "npm run dev"
 # Hands mise's [env] (the keys in mise.local.toml) to the local Worker, so
-# Ask Cello works locally without a separate .dev.vars file.
+# Ask Elix works locally without a separate .dev.vars file.
 env = { CLOUDFLARE_INCLUDE_PROCESS_ENV = "true" }
 
 [tasks.voice]
-description = "Make Cello's missing voice clips with ElevenLabs (a dry run until ELEVENLABS_API_KEY is set)"
+description = "Make Elix's missing voice clips with ElevenLabs (a dry run until ELEVENLABS_API_KEY is set)"
 run = "node scripts/voice.mjs"
 
 [tasks.voices]

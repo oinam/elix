@@ -64,7 +64,7 @@ const explorer = createExplorer({
   greeting: 'Uh oh, this town is getting dirty! Find where the pollution comes from, and switch on the fixes.',
   allPartsLine: 'All 9 parts! You can spot pollution anywhere.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
@@ -344,7 +344,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 function score() {
@@ -392,12 +392,12 @@ document.querySelectorAll('[data-fix]').forEach((b) => b.addEventListener('click
   applyFixes();
   levelCard.textContent = on ? FIXES[key].line : 'Fix switched off. The pollution comes back.';
   const s = score();
-  if (on) cello.say(FIXES[key].line, { ms: 3500, important: false });
-  if (s.air >= 1 && complete('air')) cello.say('Clear blue sky! Less burning means cleaner air.', { mood: 'wow', ms: 5000 });
-  if (s.water >= 0.99 && complete('water')) cello.say('The river is clean, and the fish are back!', { mood: 'wow', ms: 5000 });
-  if (key === 'recycle' && on && complete('land')) cello.say('Recycling and composting shrink the landfill. Less trash to bury!', { mood: 'wow', ms: 5000 });
+  if (on) elix.say(FIXES[key].line, { ms: 3500, important: false });
+  if (s.air >= 1 && complete('air')) elix.say('Clear blue sky! Less burning means cleaner air.', { mood: 'wow', ms: 5000 });
+  if (s.water >= 0.99 && complete('water')) elix.say('The river is clean, and the fish are back!', { mood: 'wow', ms: 5000 });
+  if (key === 'recycle' && on && complete('land')) elix.say('Recycling and composting shrink the landfill. Less trash to bury!', { mood: 'wow', ms: 5000 });
   if (fixes.size === Object.keys(FIXES).length && complete('all')) {
-    setTimeout(() => cello.say('The whole town is clean! Every fix helped a different part of the Earth.', { mood: 'wow', ms: 6000 }), 3000);
+    setTimeout(() => elix.say('The whole town is clean! Every fix helped a different part of the Earth.', { mood: 'wow', ms: 6000 }), 3000);
   }
 }));
 
@@ -422,7 +422,7 @@ bindSlider('years', (s) => {
   document.getElementById('trash-left').textContent = left.length ? `Still there: ${left.join(', ')}` : 'All gone at last!';
   if (state.years >= 450 && complete('trash')) {
     levelCard.textContent = 'The plastic bottle took about 450 years to break down. That’s longer than 5 people’s whole lives, one after another!';
-    cello.say('About 450 years for one plastic bottle! That’s why we reuse and recycle plastic.', { mood: 'wow', ms: 6000 });
+    elix.say('About 450 years for one plastic bottle! That’s why we reuse and recycle plastic.', { mood: 'wow', ms: 6000 });
   }
 });
 

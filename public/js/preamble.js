@@ -67,7 +67,7 @@ const lesson = createLesson({
   allPartsLine: 'You found every part of the Preamble! The people, the promises, and the date.',
   doneLine: 'Every star! You built the Preamble, and you know what it means. 📜',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 let votes = 0;
@@ -103,7 +103,7 @@ const drag = createDrag({
   pieces: '[data-piece]',
   spots: '[data-spot]',
   canDrop: (piece, spot) => spot.dataset.spot !== 'country',
-  onRefuse: (piece) => cello.say(placed(piece.dataset.word)
+  onRefuse: (piece) => elix.say(placed(piece.dataset.word)
     ? 'That word is in the Preamble already, so the country is following it.'
     : 'The country follows its rulebook. Put the word into the Preamble first, and watch!', { mood: 'wow', ms: 4500 }),
   onDrop: (piece, spot) => {
@@ -116,9 +116,9 @@ const drag = createDrag({
       show(w);
       const star = STARS[w];
       const first = star ? complete(star) : false;
-      cello.say(WORDS[w].on, { mood: first ? 'wow' : 'happy', ms: 5500 });
+      elix.say(WORDS[w].on, { mood: first ? 'wow' : 'happy', ms: 5500 });
       if (ORDER.every(placed) && complete('whole')) {
-        setTimeout(() => cello.say('All five words! A sovereign, socialist, secular, democratic republic. That’s India!', { mood: 'wow', ms: 6000 }), 2500);
+        setTimeout(() => elix.say('All five words! A sovereign, socialist, secular, democratic republic. That’s India!', { mood: 'wow', ms: 6000 }), 2500);
       }
     } else {
       if (!was) return;
@@ -126,7 +126,7 @@ const drag = createDrag({
       sortTray();
       draw();
       show(w);
-      cello.say(WORDS[w].off, { mood: 'wow', ms: 5500 });
+      elix.say(WORDS[w].off, { mood: 'wow', ms: 5500 });
       complete('off');
     }
   },
@@ -157,7 +157,7 @@ $('reset').addEventListener('click', () => {
   ORDER.forEach((w) => trayEl.append(tile(w)));
   votes = 0;
   draw();
-  cello.say('Back to five loose words. Build it again!', { important: false });
+  elix.say('Back to five loose words. Build it again!', { important: false });
 });
 
 // The voting line shuffles along, one voter at a time.

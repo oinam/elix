@@ -66,7 +66,7 @@ const explorer = createExplorer({
   greeting: 'This body is a team of organ systems! Pick a system, or tap an organ.',
   allPartsLine: 'All 19 parts! You know how a body and a plant are put together.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const sunLight = new THREE.DirectionalLight(0xfff2c0, 0);
 sunLight.position.set(-4, 6, 3);
@@ -448,7 +448,7 @@ function onSystem(key) {
   const line = SYSTEMS[state.chain].find((s) => s.key === key).line;
   const first = !seenSystems.has(`${state.chain}-${key}`);
   seenSystems.add(`${state.chain}-${key}`);
-  cello.say(line, { mood: first ? 'wow' : 'happy', ms: 4500, important: false });
+  elix.say(line, { mood: first ? 'wow' : 'happy', ms: 4500, important: false });
 }
 
 // Show the system an action needs, unless everything is already showing.
@@ -472,7 +472,7 @@ document.querySelectorAll('[data-chain]').forEach((b) => {
   b.addEventListener('click', () => {
     if (b.dataset.chain === state.chain) return;
     setChain(b.dataset.chain);
-    cello.say(state.chain === 'plant'
+    elix.say(state.chain === 'plant'
       ? 'Plants have organ systems too! Try watering the soil.'
       : 'Back to the body. Try eating an apple!', { ms: 4000 });
   });
@@ -502,7 +502,7 @@ document.getElementById('eat').addEventListener('click', () => {
 function tripStage() {
   const { line } = TRIP[state.trip.stage];
   levelCard.textContent = `${state.trip.stage + 1} of 4 · ${line}`;
-  cello.say(line, { ms: 4500 });
+  elix.say(line, { ms: 4500 });
 }
 
 function endTrip() {
@@ -535,7 +535,7 @@ function moveFood(dt) {
   }
   endTrip();
   levelCard.textContent = 'Done! Your body used the goodness from the apple for energy and growing.';
-  if (complete('eat')) cello.say('All the way through! Mouth, food pipe, stomach, small intestine, and large intestine. That’s the digestive system.', { mood: 'wow', ms: 6500 });
+  if (complete('eat')) elix.say('All the way through! Mouth, food pipe, stomach, small intestine, and large intestine. That’s the digestive system.', { mood: 'wow', ms: 6500 });
 }
 
 // ---------- Breathe and run ----------
@@ -545,15 +545,15 @@ document.getElementById('breathe').addEventListener('click', () => {
   focus('respiratory');
   state.deep = 4;
   levelCard.textContent = 'Breathe in… the lungs fill with air. Breathe out… the air goes back out.';
-  if (complete('breathe')) cello.say('Whoosh! Your lungs puff up as they fill with air, and the oxygen goes into your blood.', { mood: 'wow', ms: 5000 });
-  else cello.say('Breathe in… and out.', { ms: 3000, important: false });
+  if (complete('breathe')) elix.say('Whoosh! Your lungs puff up as they fill with air, and the oxygen goes into your blood.', { mood: 'wow', ms: 5000 });
+  else elix.say('Breathe in… and out.', { ms: 3000, important: false });
 });
 
 const paceText = (pace) => `❤️ ${bpm(pace)} · 🌬️ ${breaths(pace)} a minute`;
 bindSlider('pace', paceText, (value) => {
   state.pace = value;
   if (value >= 9 && complete('run')) {
-    cello.say('Running! Your muscles need more oxygen. So you breathe faster, and your heart pumps faster. Two systems, one team!', { mood: 'wow', ms: 6500 });
+    elix.say('Running! Your muscles need more oxygen. So you breathe faster, and your heart pumps faster. Two systems, one team!', { mood: 'wow', ms: 6500 });
   }
 });
 
@@ -568,7 +568,7 @@ drinkButton.addEventListener('click', () => {
     state.bladderTarget = 0;
     drinkButton.textContent = '🚰 Drink water';
     levelCard.textContent = 'Empty again. Your kidneys keep cleaning your blood all day long.';
-    cello.say('Ahh, all better! The bladder is empty again.', { ms: 3500 });
+    elix.say('Ahh, all better! The bladder is empty again.', { ms: 3500 });
     return;
   }
   drinks += 1;
@@ -577,10 +577,10 @@ drinkButton.addEventListener('click', () => {
   levelCard.textContent = 'The kidneys clean your blood. Waste and extra water trickle down to the bladder.';
   if (state.bladderTarget >= 1) {
     drinkButton.textContent = '🚽 Bathroom break';
-    if (complete('kidneys')) cello.say('The bladder is full! Time for a bathroom break. That’s the excretory system at work.', { mood: 'wow', ms: 5500 });
-    else cello.say('Full! Time for a bathroom break.', { ms: 3000 });
+    if (complete('kidneys')) elix.say('The bladder is full! Time for a bathroom break. That’s the excretory system at work.', { mood: 'wow', ms: 5500 });
+    else elix.say('Full! Time for a bathroom break.', { ms: 3000 });
   } else if (drinks === 1) {
-    cello.say('Glug, glug! Watch the kidneys send urine down to the bladder.', { ms: 4000 });
+    elix.say('Glug, glug! Watch the kidneys send urine down to the bladder.', { ms: 4000 });
   }
 });
 
@@ -589,13 +589,13 @@ drinkButton.addEventListener('click', () => {
 bindToggle('water', (on) => {
   state.water = on;
   if (state.system !== 'all') setSystem('all');
-  cello.say(on ? 'Splash! The roots soak up the water. Watch it climb.' : 'No more water. The leaves will start to droop.', { ms: 3500 });
+  elix.say(on ? 'Splash! The roots soak up the water. Watch it climb.' : 'No more water. The leaves will start to droop.', { ms: 3500 });
 });
 bindToggle('sun', (on) => {
   state.sun = on;
   if (state.system !== 'all') setSystem('all');
-  if (on && !state.water) cello.say('Sunny! But leaves need water to make food too. Try watering the soil!', { ms: 4500 });
-  else if (on) cello.say('Sunshine! The leaves start making food.', { ms: 3000 });
+  if (on && !state.water) elix.say('Sunny! But leaves need water to make food too. Try watering the soil!', { ms: 4500 });
+  else if (on) elix.say('Sunshine! The leaves start making food.', { ms: 3000 });
 });
 
 // ---------- Look ----------
@@ -681,14 +681,14 @@ stage.onFrame((dt) => {
     if (state.water) {
       state.waterTime += dt;
       if (state.waterTime > 2.5 && complete('water')) {
-        cello.say('Up, up, up! The xylem carries water from the roots all the way to the leaves.', { mood: 'wow', ms: 5500 });
+        elix.say('Up, up, up! The xylem carries water from the roots all the way to the leaves.', { mood: 'wow', ms: 5500 });
       }
     }
     if (making) {
       state.foodTime += dt;
       if (state.foodTime > 3 && complete('food')) {
         levelCard.textContent = 'Photosynthesis! Leaves make food from sunlight, water, and air. The phloem carries it everywhere.';
-        cello.say('The leaves are making food! The phloem carries it up to the fruit and flower, and down to the roots.', { mood: 'wow', ms: 6500 });
+        elix.say('The leaves are making food! The phloem carries it up to the fruit and flower, and down to the roots.', { mood: 'wow', ms: 6500 });
       }
     }
   }

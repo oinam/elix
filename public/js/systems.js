@@ -71,7 +71,7 @@ const explorer = createExplorer({
   allPartsLine: 'All 10 parts! Every one has a shape that fits its job.',
   onPart: (key) => { if (key === 'bell') bellRing = 1; },
 });
-const { addLabel, tagPart, showLabels, complete, cello } = explorer;
+const { addLabel, tagPart, showLabels, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -453,30 +453,30 @@ stage.onFrame((dt) => {
   checkRide(dt);
 });
 
-// ---------- Cello reacts to the ride ----------
+// ---------- Elix reacts to the ride ----------
 
 let saidFlat = false;
 function checkRide(dt) {
   if (state.pedaling && state.chain && state.spin > 1 && complete('ride')) {
-    cello.say('Your feet push the pedals, the chain turns the wheel. That’s a system working!', { mood: 'wow', ms: 5000 });
+    elix.say('Your feet push the pedals, the chain turns the wheel. That’s a system working!', { mood: 'wow', ms: 5000 });
   }
   if (state.pedaling && !state.chain) {
     state.chainOffFor += dt;
     if (state.chainOffFor > 1.2 && complete('chain')) {
-      cello.say('The pedals spin, but the wheels don’t! Without the chain, your push can’t reach the wheel.', { mood: 'wow', ms: 6000 });
+      elix.say('The pedals spin, but the wheels don’t! Without the chain, your push can’t reach the wheel.', { mood: 'wow', ms: 6000 });
     }
   } else {
     state.chainOffFor = 0;
   }
   if (state.gear === 'fast' && state.pedaling && state.chain && state.spin > 4.5 && complete('gears')) {
-    cello.say('Same pedaling, faster wheels! The small back gear turns more times for each push.', { mood: 'wow', ms: 5500 });
+    elix.say('Same pedaling, faster wheels! The small back gear turns more times for each push.', { mood: 'wow', ms: 5500 });
   }
   if (state.square && state.spin > 1 && complete('square')) {
-    cello.say('Bumpety bump! Round wheels roll smoothly. Their shape fits their job.', { mood: 'wow', ms: 5000 });
+    elix.say('Bumpety bump! Round wheels roll smoothly. Their shape fits their job.', { mood: 'wow', ms: 5000 });
   }
   if (!state.air && state.pedaling && state.spin > 0.5 && !saidFlat) {
     saidFlat = true;
-    cello.say('A flat tire makes the ride slow and squishy. Pump in some air!', { ms: 4000 });
+    elix.say('A flat tire makes the ride slow and squishy. Pump in some air!', { ms: 4000 });
   }
 }
 
@@ -496,21 +496,21 @@ document.getElementById('brake').addEventListener('click', () => {
   setPedaling(false);
   if (!state.brakes) {
     if (moving && complete('brakes')) {
-      cello.say('Oh no, no brakes! The bike keeps rolling. Every part has a job.', { mood: 'wow', ms: 5500 });
+      elix.say('Oh no, no brakes! The bike keeps rolling. Every part has a job.', { mood: 'wow', ms: 5500 });
     } else {
-      cello.say('You squeeze, but nothing happens. There are no brakes!', { mood: 'sad', ms: 3500 });
+      elix.say('You squeeze, but nothing happens. There are no brakes!', { mood: 'sad', ms: 3500 });
     }
     return;
   }
   state.braking = true;
-  if (moving) cello.say('The pads squeeze the rims, and the wheels slow down.', { ms: 3000 });
+  if (moving) elix.say('The pads squeeze the rims, and the wheels slow down.', { ms: 3000 });
 });
 
 document.querySelectorAll('[data-gear]').forEach((b) => {
   b.addEventListener('click', () => {
     state.gear = b.dataset.gear;
     document.querySelectorAll('[data-gear]').forEach((g) => g.setAttribute('aria-pressed', String(g === b)));
-    cello.say(state.gear === 'fast'
+    elix.say(state.gear === 'fast'
       ? 'Fast gear: the chain moves to the small back gear.'
       : 'Easy gear: the chain moves to the big back gear. Good for hills!', { ms: 3000 });
   });
@@ -534,7 +534,7 @@ document.querySelectorAll('[data-part-toggle]').forEach((b) => {
       wheels[0].tire.geometry = on ? tireRound : tireFlat;
       if (on) saidFlat = false;
     }
-    cello.say(TAKE_OFF[key][on ? 1 : 0], { ms: 3000 });
+    elix.say(TAKE_OFF[key][on ? 1 : 0], { ms: 3000 });
   });
 });
 
@@ -546,7 +546,7 @@ document.querySelectorAll('[data-shape]').forEach((b) => {
       w.round.visible = !state.square;
       w.square.visible = state.square;
     });
-    cello.say(state.square ? 'Square wheels! Do you think they’ll roll well? Try pedaling.' : 'Round again. Ahh, smooth!', { ms: 3500 });
+    elix.say(state.square ? 'Square wheels! Do you think they’ll roll well? Try pedaling.' : 'Round again. Ahh, smooth!', { ms: 3500 });
   });
 });
 
@@ -572,14 +572,14 @@ document.querySelectorAll('[data-answer]').forEach((b) => {
   b.addEventListener('click', () => {
     const [clue, answer] = RIDDLES[order[current]];
     if (b.dataset.answer !== answer) {
-      cello.say(`Not ${NAMES[b.dataset.answer]}. Try again!`, { mood: 'sad', ms: 2200 });
+      elix.say(`Not ${NAMES[b.dataset.answer]}. Try again!`, { mood: 'sad', ms: 2200 });
       return;
     }
     solved.add(clue);
     if (solved.size === RIDDLES.length && complete('riddles')) {
-      cello.say('You solved every riddle! You know what each part does.', { mood: 'wow', ms: 5500 });
+      elix.say('You solved every riddle! You know what each part does.', { mood: 'wow', ms: 5500 });
     } else {
-      cello.say(['Yes!', 'Correct!', 'You got it!', 'Spot on!'][solved.size % 4], { ms: 1800 });
+      elix.say(['Yes!', 'Correct!', 'You got it!', 'Spot on!'][solved.size % 4], { ms: 1800 });
     }
     current = (current + 1) % order.length;
     if (current === 0) order = [...RIDDLES.keys()].sort(() => Math.random() - 0.5);

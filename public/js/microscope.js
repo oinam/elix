@@ -67,7 +67,7 @@ const explorer = createExplorer({
   greeting: 'This is a microscope! Tap a part to learn its name, or press Look through.',
   allPartsLine: 'All 11 parts! You could set up a microscope in a real lab.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -571,7 +571,7 @@ function swimmerInView() {
   return swimmers.find((s) => Math.hypot(s.x - state.pan.x, s.y - state.pan.y) < r * 0.85);
 }
 
-// ---------- Cello reacts to what's in view ----------
+// ---------- Elix reacts to what's in view ----------
 
 const SHARP_LINES = {
   cork: 'Those empty little boxes are what Robert Hooke saw in 1665. He called them cells!',
@@ -583,7 +583,7 @@ let lastSaid = '';
 function sayOnce(key, text, options) {
   if (lastSaid === key) return;
   lastSaid = key;
-  cello.say(text, options);
+  elix.say(text, options);
 }
 
 function checkView() {
@@ -649,7 +649,7 @@ document.getElementById('look').addEventListener('click', () => setLooking(!stat
 bindToggle('light', (on) => {
   state.light = on;
   dirty = true;
-  if (!on && !state.looking) cello.say('The mirror swung away. No light can reach the slide now.', { ms: 3500 });
+  if (!on && !state.looking) elix.say('The mirror swung away. No light can reach the slide now.', { ms: 3500 });
   if (on) lastSaid = '';
   checkView();
 });
@@ -669,7 +669,7 @@ document.querySelectorAll('[data-slide]').forEach((b) => {
   b.addEventListener('click', () => {
     setSlide(b.dataset.slide);
     if (state.looking) checkView();
-    else cello.say(`A slide of ${SLIDES[b.dataset.slide].name}! Press Look through to see it.`, { ms: 3000 });
+    else elix.say(`A slide of ${SLIDES[b.dataset.slide].name}! Press Look through to see it.`, { ms: 3000 });
   });
 });
 
@@ -689,7 +689,7 @@ document.querySelectorAll('[data-obj]').forEach((b) => {
   b.addEventListener('click', () => {
     setPower(Number(b.dataset.obj));
     if (state.looking) checkView();
-    else cello.say(`10 × ${state.power} = ${10 * state.power} times bigger!`, { ms: 2500 });
+    else elix.say(`10 × ${state.power} = ${10 * state.power} times bigger!`, { ms: 2500 });
   });
 });
 
@@ -754,9 +754,9 @@ function showStop(i) {
   seen.add(i);
   document.getElementById('timeline-count').textContent = `(${seen.size} of ${TIMELINE.length})`;
   if (seen.size === TIMELINE.length && complete('timeline')) {
-    cello.say('You walked the whole timeline, from eyeglasses to today’s frozen snapshots!', { mood: 'wow', ms: 5500 });
+    elix.say('You walked the whole timeline, from eyeglasses to today’s frozen snapshots!', { mood: 'wow', ms: 5500 });
   } else if (passedLight) {
-    cello.say('Whoa, past light’s limit! Now we can see even smaller things.', { mood: 'wow', ms: 4500 });
+    elix.say('Whoa, past light’s limit! Now we can see even smaller things.', { mood: 'wow', ms: 4500 });
   }
 }
 

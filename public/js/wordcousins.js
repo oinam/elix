@@ -62,7 +62,7 @@ const lesson = createLesson({
   allPartsLine: 'You know the whole family tree!',
   doneLine: 'Every star! You’re a real word detective. 🔤',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let meaning = 'mother';
 let soundTest = true;
@@ -171,8 +171,8 @@ createDrag({
   spots: '[data-spot]',
   canDrop: (piece, spot) => !paused && canDrop(piece, spot),
   onRefuse: () => {
-    if (paused) cello.say('We’re paused. Press Pause again to play.', { ms: 2500 });
-    else if (refusal) cello.say(refusal, { mood: 'wow', ms: 7000 });
+    if (paused) elix.say('We’re paused. Press Pause again to play.', { ms: 2500 });
+    else if (refusal) elix.say(refusal, { mood: 'wow', ms: 7000 });
   },
   onDrop: (piece, spot) => {
     const lang = piece.dataset.piece;
@@ -184,19 +184,19 @@ createDrag({
     piece.remove();
     if (spot.dataset.spot === 'other') {
       $('other-words').append(word);
-      cello.say(`Home! Tamil’s cousins say three as mūḍu (Telugu), mūru (Kannada), and mūnnu (Malayalam). Its own family!`, { ms: 6000 });
+      elix.say(`Home! Tamil’s cousins say three as mūḍu (Telugu), mūru (Kannada), and mūnnu (Malayalam). Its own family!`, { ms: 6000 });
       return;
     }
     spot.append(word);
     drawLine();
     const family = lined().filter((l) => l !== 'ta');
     if (lang === 'ta') {
-      cello.say(`By looks, ${TAMIL_SAYS[meaning]} fits in. Now switch to Three, and try the Tamil word again.`, { mood: 'wow', ms: 6000 });
+      elix.say(`By looks, ${TAMIL_SAYS[meaning]} fits in. Now switch to Three, and try the Tamil word again.`, { mood: 'wow', ms: 6000 });
       if (triedLooks.has('three') || triedLooks.has('new')) complete('looks');
       return;
     }
-    if (complete('line')) cello.say('One word in! Add another, and see what lights up.', { ms: 4000 });
-    else if (family.length === 2) cello.say(`Look! The same sounds in the same places: ${WORDS[meaning].shared}.`, { mood: 'wow', ms: 5000 });
+    if (complete('line')) elix.say('One word in! Add another, and see what lights up.', { ms: 4000 });
+    else if (family.length === 2) elix.say(`Look! The same sounds in the same places: ${WORDS[meaning].shared}.`, { mood: 'wow', ms: 5000 });
     if (family.length === LANGS.length) finishMeaning();
   },
 });
@@ -210,7 +210,7 @@ const DONE_LINES = {
 
 function finishMeaning() {
   complete(meaning === 'three' || meaning === 'new' ? 'more' : meaning);
-  cello.say(DONE_LINES[meaning], { mood: 'wow', ms: 7000 });
+  elix.say(DONE_LINES[meaning], { mood: 'wow', ms: 7000 });
 }
 
 // ---------- The panel ----------
@@ -218,19 +218,19 @@ function finishMeaning() {
 document.querySelectorAll('[data-meaning]').forEach((b) => b.addEventListener('click', () => {
   meaning = b.dataset.meaning;
   newRound();
-  cello.say(`Words for ${meaning}. Line them up!`, { important: false });
+  elix.say(`Words for ${meaning}. Line them up!`, { important: false });
 }));
 
 bindSlider('walk', (v) => ['very long ago', 'old', 'over 1,000 years ago', 'today'][v], (v) => {
   drawWalk(v);
   if (v === WALK.length - 1 && complete('drift')) {
-    cello.say('p became f, a little at a time, over many lifetimes. Sanskrit, Greek, and Latin kept the p!', { mood: 'wow', ms: 6000 });
+    elix.say('p became f, a little at a time, over many lifetimes. Sanskrit, Greek, and Latin kept the p!', { mood: 'wow', ms: 6000 });
   }
 });
 
 bindToggle('rule-sound', (on) => {
   soundTest = on;
-  cello.say(on
+  elix.say(on
     ? 'Sound test is back. Cousins must match word after word.'
     : 'No sound test now: just looks. Try the Tamil word for mother.', { ms: 4500 });
 });
@@ -242,7 +242,7 @@ bindToggle('pause', (on) => {
 
 $('reset').addEventListener('click', () => {
   newRound();
-  cello.say('Shuffled! Line them up again.', { important: false });
+  elix.say('Shuffled! Line them up again.', { important: false });
 });
 
 newRound();

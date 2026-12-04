@@ -386,7 +386,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 .level-card { font-size: 1.05rem; font-weight: 800; background: var(--surface); }
 
 /* Single-cell: riddles and links to each organism. */
-/* Ask Cello (js/ask.js) */
+/* Ask Elix (js/ask.js) */
 .ask-form { display: flex; gap: 10px; }
 .ask-form input {
   flex: 1; min-width: 0; min-height: 52px; padding: 8px 14px;
@@ -508,7 +508,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 
 /* Every 2D lesson draws inside .lesson-scene: it scrolls inside the stage on a
    wide screen, and grows with the page on a phone, with room under it for
-   Cello. A lesson adds its own class for its layout, prefixed with its topic id. */
+   Elix. A lesson adds its own class for its layout, prefixed with its topic id. */
 .flat-stage { background: var(--stage-bg); }
 .lesson-scene {
   position: absolute; inset: 0; overflow-y: auto;
@@ -1513,8 +1513,8 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
 }
 
 .wordcousins-bottom { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 12px; align-items: start; }
-.wordcousins-other { order: -1; } /* left, clear of Cello */
-.wordcousins-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; max-width: 300px; } /* wraps before Cello */
+.wordcousins-other { order: -1; } /* left, clear of Elix */
+.wordcousins-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; max-width: 300px; } /* wraps before Elix */
 .wordcousins-card {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: 84px; min-height: 56px; padding: 4px 10px;
@@ -1694,7 +1694,7 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .explorer:has(.flat-stage) { grid-template-rows: auto auto auto; }
   .flat-stage { min-height: 60vh; }
   .lesson-scene { position: static; padding-bottom: 130px; }
-  /* Cello rides along the bottom of the screen while the lesson is in view,
+  /* Elix rides along the bottom of the screen while the lesson is in view,
      and a tapped part's card stays on screen too. (clip, not hidden, so the
      stage isn't a scroll box and sticky still works.) */
   .flat-stage { overflow: clip; }

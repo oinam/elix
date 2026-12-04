@@ -82,7 +82,7 @@ const explorer = createExplorer({
   greeting: 'This jar is a tiny Earth. Watch the water go round, and see how the plant and the snail help each other!',
   allPartsLine: 'All 10 parts! You see how everything is connected.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
@@ -359,7 +359,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 bindSlider('sun', (value) => (value === 0 ? 'Off' : `${value} of 10`), (value) => {
@@ -368,7 +368,7 @@ bindSlider('sun', (value) => (value === 0 ? 'Off' : `${value} of 10`), (value) =
   lamp.material.color.setHex(value ? 0xffd75e : 0x6b6450);
   if (value === 0) {
     levelCard.textContent = 'In the dark, the water stops evaporating, and the plant can’t make food or oxygen.';
-    if (complete('dark')) cello.say('No light, no oxygen from the plant. Life in the jar needs the lamp, like Earth needs the Sun!', { mood: 'wow', ms: 5500 });
+    if (complete('dark')) elix.say('No light, no oxygen from the plant. Life in the jar needs the lamp, like Earth needs the Sun!', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -434,12 +434,12 @@ document.querySelectorAll('[data-event]').forEach((b) => b.addEventListener('cli
   levelCard.textContent = `${EVENTS[key].title} Watch all four spheres change.`;
   tried.add(key);
   if (tried.size === 4 && complete('events')) {
-    setTimeout(() => cello.say('Four events, and every one changed all four spheres. That’s how connected Earth is!', { mood: 'wow', ms: 6000 }), 4500);
+    setTimeout(() => elix.say('Four events, and every one changed all four spheres. That’s how connected Earth is!', { mood: 'wow', ms: 6000 }), 4500);
   } else {
-    cello.say(EVENTS[key].title, { ms: 2500, important: false });
+    elix.say(EVENTS[key].title, { ms: 2500, important: false });
   }
   if (key === 'plant' && wasBurnt && complete('trees')) {
-    setTimeout(() => cello.say('The land is healing! New roots hold the soil, and the air gets more oxygen.', { mood: 'wow', ms: 6000 }), 4500);
+    setTimeout(() => elix.say('The land is healing! New roots hold the soil, and the air gets more oxygen.', { mood: 'wow', ms: 6000 }), 4500);
   }
 }));
 
@@ -494,11 +494,11 @@ function updateJar(dt) {
   if (state.lidOn && rate > 0 && wet) {
     state.cycleTime += dt * rate;
     if (state.cycleTime > 6 && complete('cycle')) {
-      cello.say('The water went round: up as vapor, onto the lid, and back down as rain. It never leaves the jar!', { mood: 'wow', ms: 6000 });
+      elix.say('The water went round: up as vapor, onto the lid, and back down as rain. It never leaves the jar!', { mood: 'wow', ms: 6000 });
     }
   }
   if (!state.lidOn && state.water < 0.5 && complete('lid')) {
-    cello.say('The vapor floated away, so the jar is drying out. A lid keeps the water in, like Earth’s gravity keeps its water.', { mood: 'oops', ms: 6500 });
+    elix.say('The vapor floated away, so the jar is drying out. A lid keeps the water in, like Earth’s gravity keeps its water.', { mood: 'oops', ms: 6500 });
   }
 
   // Pond shrinks, soil dries, plant droops.

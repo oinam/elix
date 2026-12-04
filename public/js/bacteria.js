@@ -57,7 +57,7 @@ const explorer = createExplorer({
   greeting: 'Bacteria are the tiniest living things. Slide to Body warm and watch them multiply!',
   allPartsLine: 'You found all 7 parts! Remember: no nucleus in bacteria.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -323,7 +323,7 @@ function updateColony(dt) {
   counterEl.textContent = `🦠 × ${colony.length}`;
 }
 
-// ---------- Stars and Cello ----------
+// ---------- Stars and Elix ----------
 
 const counterEl = document.getElementById('counter');
 const triedShapes = new Set();
@@ -332,18 +332,18 @@ let dishFullSaid = false;
 function onDoubled() {
   const n = colony.length;
   if (n >= 64 && complete('grow')) {
-    cello.say(`${n} bacteria from just one! Every one split in two, again and again.`, { mood: 'wow', ms: 5000 });
+    elix.say(`${n} bacteria from just one! Every one split in two, again and again.`, { mood: 'wow', ms: 5000 });
   } else if (n >= MAX_COLONY) {
-    if (!dishFullSaid) cello.say('The dish is full!', { important: false });
+    if (!dishFullSaid) elix.say('The dish is full!', { important: false });
     dishFullSaid = true;
   } else {
-    cello.say(`${n / 2} became ${n}!`, { ms: 1500, important: false });
+    elix.say(`${n / 2} became ${n}!`, { ms: 1500, important: false });
   }
 }
 
 function onBoiled() {
   complete('boil');
-  cello.say('Boiling killed the bacteria. That’s why we boil milk and water! Tap Start with one to grow more.', { mood: 'sad', ms: 7000 });
+  elix.say('Boiling killed the bacteria. That’s why we boil milk and water! Tap Start with one to grow more.', { mood: 'sad', ms: 7000 });
 }
 
 // ---------- Controls ----------
@@ -358,9 +358,9 @@ bindSlider('temp', (v) => `${tempName(v)} · ${v} °C`, (v) => {
   settings.temp = v;
   if (v <= 8 && !wasCold && colony.length >= 2 && deadFade === 0) {
     complete('fridge');
-    cello.say('Brrr! In the fridge they stop growing. They are not dead, just very slow. That’s why we keep food cold.', { mood: 'wow', ms: 7000 });
+    elix.say('Brrr! In the fridge they stop growing. They are not dead, just very slow. That’s why we keep food cold.', { mood: 'wow', ms: 7000 });
   } else if (v >= 30 && v <= 45 && wasCold) {
-    cello.say('Warm again, so they start multiplying!', { important: false });
+    elix.say('Warm again, so they start multiplying!', { important: false });
   }
 });
 
@@ -371,7 +371,7 @@ function setShape(shape) {
   explorer.showLabels();
   triedShapes.add(shape);
   if (triedShapes.size === 3 && complete('shapes')) {
-    cello.say('Round, rod, and spiral: the three main shapes of bacteria!', { mood: 'wow', ms: 5000 });
+    elix.say('Round, rod, and spiral: the three main shapes of bacteria!', { mood: 'wow', ms: 5000 });
   }
 }
 
@@ -384,13 +384,13 @@ const SHAPE_LINES = {
 document.querySelectorAll('[data-shape]').forEach((button) => {
   button.addEventListener('click', () => {
     setShape(button.dataset.shape);
-    cello.say(SHAPE_LINES[button.dataset.shape], { ms: 5000 });
+    elix.say(SHAPE_LINES[button.dataset.shape], { ms: 5000 });
   });
 });
 
 document.getElementById('restart').addEventListener('click', () => {
   restartColony();
-  cello.say('Back to just one bacterium. Make it warm to watch it multiply!', { ms: 3500 });
+  elix.say('Back to just one bacterium. Make it warm to watch it multiply!', { ms: 3500 });
 });
 document.getElementById('xray').addEventListener('click', (e) => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';

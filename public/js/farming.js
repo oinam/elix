@@ -36,7 +36,7 @@ const explorer = createExplorer({
   greeting: 'Farms give us food, but they change the land. Let’s make a farm, and look after its soil!',
   allPartsLine: 'All 8 parts! You know how to look after a farm’s soil.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
@@ -283,7 +283,7 @@ function showStatus() {
 function needsField() {
   if (state.land === 'field') return true;
   levelCard.textContent = 'First, clear some forest to make a field.';
-  cello.say('We need a field first! Tap “Clear for farming”.', { ms: 3500, important: false });
+  elix.say('We need a field first! Tap “Clear for farming”.', { ms: 3500, important: false });
   return false;
 }
 
@@ -293,7 +293,7 @@ document.getElementById('clear').addEventListener('click', () => {
   trees.forEach((t, i) => { t.userData.fall = -i * 0.08; });
   field.visible = true;
   levelCard.textContent = 'The trees are cut and the soil is ploughed. A field, ready for crops, but bare for now.';
-  if (complete('clear')) cello.say('A new farm! But look: the soil is bare, and the roots are gone.', { mood: 'wow', ms: 5000 });
+  if (complete('clear')) elix.say('A new farm! But look: the soil is bare, and the roots are gone.', { mood: 'wow', ms: 5000 });
   explorer.showLabels();
   showStatus();
 });
@@ -354,8 +354,8 @@ document.getElementById('harvest').addEventListener('click', () => {
   crops.visible = false;
   state.harvests++;
   levelCard.textContent = `Harvest: ${'🧺'.repeat(baskets)} ${baskets} baskets. ${soil < 0.6 ? 'Thin soil, small harvest.' : 'Rich soil, big harvest!'} The field is bare again.`;
-  if (complete('harvest')) cello.say(`${baskets} baskets of food! Healthy topsoil means a bigger harvest.`, { mood: 'wow', ms: 5000 });
-  else cello.say(`${baskets} baskets.`, { ms: 2500, important: false });
+  if (complete('harvest')) elix.say(`${baskets} baskets of food! Healthy topsoil means a bigger harvest.`, { mood: 'wow', ms: 5000 });
+  else elix.say(`${baskets} baskets.`, { ms: 2500, important: false });
   explorer.showLabels();
   showStatus();
 });
@@ -379,16 +379,16 @@ function weatherOver() {
   }
   if (lost < 0.03) {
     levelCard.textContent = `Almost no soil lost. The ${key === 'rain' ? 'plants held it' : 'trees blocked the wind'}!`;
-    if (complete('protect')) cello.say('Your field kept its soil! Plants and trees protect the land.', { mood: 'wow', ms: 5000 });
+    if (complete('protect')) elix.say('Your field kept its soil! Plants and trees protect the land.', { mood: 'wow', ms: 5000 });
   } else if (key === 'rain') {
     levelCard.textContent = 'The rain washed topsoil down the hill and into the river. Now the river is muddy.';
-    if (complete('erode')) cello.say('The soil washed into the river! Bare soil has no roots to hold it.', { mood: 'oops', ms: 5500 });
+    if (complete('erode')) elix.say('The soil washed into the river! Bare soil has no roots to hold it.', { mood: 'oops', ms: 5500 });
   } else {
     levelCard.textContent = 'The wind blew the dry topsoil away in a cloud of dust.';
-    if (complete('dust')) cello.say('A dust storm! The wind carried the bare soil away.', { mood: 'oops', ms: 5000 });
+    if (complete('dust')) elix.say('A dust storm! The wind carried the bare soil away.', { mood: 'oops', ms: 5000 });
   }
   if (soil < 0.3) {
-    setTimeout(() => cello.say('Most of the topsoil is gone. Not much will grow here now. It takes hundreds of years to come back.', { mood: 'oops', ms: 6500 }), 3000);
+    setTimeout(() => elix.say('Most of the topsoil is gone. Not much will grow here now. It takes hundreds of years to come back.', { mood: 'oops', ms: 6500 }), 3000);
   }
 }
 

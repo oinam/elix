@@ -47,7 +47,7 @@ const lesson = createLesson({
   allPartsLine: 'You found all 6 parts! You know how the rulebook changes.',
   doneLine: 'Every star! You know why changing the rulebook is careful work! 📖',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 let rule = true;
@@ -117,21 +117,21 @@ createDrag({
   canDrop: (piece) => !book.table && !book.busy && !(piece.dataset.piece === '2002' && !inBook('1976')),
   onRefuse: (piece) => {
     if (book.table || book.busy) {
-      cello.say('Parliament is busy with one idea already. Vote on it first!', { ms: 4000 });
+      elix.say('Parliament is busy with one idea already. Vote on it first!', { ms: 4000 });
     } else {
-      cello.say('The eleventh duty joins a list of duties, and that list isn’t in the book yet. Try 1976 first!', { mood: 'wow', ms: 5500 });
+      elix.say('The eleventh duty joins a list of duties, and that list isn’t in the book yet. Try 1976 first!', { mood: 'wow', ms: 5500 });
     }
   },
   onDrop: (piece) => {
     book.table = piece.dataset.piece;
     if (book.table === 'silly') {
       setSeats(1, 1);
-      cello.say(rule
+      elix.say(rule
         ? 'Someone in a hat wants this. Only he agrees, and no one else wants to clap all day. Press Vote and see.'
         : 'No rule now. The loud man says it, so it goes in. Press Vote!', { mood: 'wow', ms: 6000 });
     } else {
       setSeats(15, 15);
-      cello.say(rule
+      elix.say(rule
         ? 'Now slide how many members agree in each house. Two out of three is 20 of 30.'
         : 'With no rule, there’s no real vote. Press Vote and see.', { ms: 5000 });
     }
@@ -159,10 +159,10 @@ voteBtn.addEventListener('click', async () => {
     addPage(id, false);
     if (id === 'silly') {
       complete('whim');
-      cello.say('In it goes, just because one man said so! Uh-oh, he has more ideas…', { mood: 'wow', ms: 5500 });
+      elix.say('In it goes, just because one man said so! Uh-oh, he has more ideas…', { mood: 'wow', ms: 5500 });
       whimSoon();
     } else {
-      cello.say('It went in, but only because one person said so. Next time, it could be anything.', { mood: 'wow', ms: 5500 });
+      elix.say('It went in, but only because one person said so. Next time, it could be anything.', { mood: 'wow', ms: 5500 });
     }
     return;
   }
@@ -173,12 +173,12 @@ voteBtn.addEventListener('click', async () => {
     draw();
     if (id === 'silly') {
       complete('stopped');
-      cello.say('Only 1 of 30 agreed. The silly idea stays out. That’s the rule doing its job!', { ms: 5500 });
+      elix.say('Only 1 of 30 agreed. The silly idea stays out. That’s the rule doing its job!', { ms: 5500 });
     } else if (lok !== rajya) {
       complete('split');
-      cello.say(`The ${lok ? 'Lok Sabha' : 'Rajya Sabha'} said yes, but the ${lok ? 'Rajya Sabha' : 'Lok Sabha'} didn’t. Both houses must agree, so the book stays the same.`, { mood: 'wow', ms: 7000 });
+      elix.say(`The ${lok ? 'Lok Sabha' : 'Rajya Sabha'} said yes, but the ${lok ? 'Rajya Sabha' : 'Lok Sabha'} didn’t. Both houses must agree, so the book stays the same.`, { mood: 'wow', ms: 7000 });
     } else {
-      cello.say('Not enough members agreed, so the book stays the same. Try again!', { ms: 4500 });
+      elix.say('Not enough members agreed, so the book stays the same. Try again!', { ms: 4500 });
     }
     return;
   }
@@ -186,21 +186,21 @@ voteBtn.addEventListener('click', async () => {
   book.busy = true;
   draw();
   $('president').classList.add('signing');
-  cello.say('Both houses agree! Now the President signs…', { important: false });
+  elix.say('Both houses agree! Now the President signs…', { important: false });
   await wait(1400);
   $('president').classList.remove('signing');
   if (thisBook !== book) return;
   addPage(id, true);
   const first = complete('pass');
   if (id === '1988' && complete('vote18')) {
-    cello.say('Now 18-year-olds can vote, too. That’s why the polling officer checks for 18!', { mood: 'wow', ms: 6000 });
+    elix.say('Now 18-year-olds can vote, too. That’s why the polling officer checks for 18!', { mood: 'wow', ms: 6000 });
   } else if (first) {
-    cello.say('A new page in the Constitution! That’s an amendment.', { mood: 'wow', ms: 4500 });
+    elix.say('A new page in the Constitution! That’s an amendment.', { mood: 'wow', ms: 4500 });
   } else {
-    cello.say('Signed, and in it goes!', { important: false });
+    elix.say('Signed, and in it goes!', { important: false });
   }
   if (REAL.every((r) => book.pages.some((p) => p.id === r && p.fair)) && complete('all')) {
-    setTimeout(() => cello.say('All four real pages are in! The real book has more than 100 changes by now.', { mood: 'wow', ms: 6000 }), 2000);
+    setTimeout(() => elix.say('All four real pages are in! The real book has more than 100 changes by now.', { mood: 'wow', ms: 6000 }), 2000);
   }
 });
 
@@ -222,7 +222,7 @@ function whimSoon() {
     book.pages.push({ id: `whim${book.whims}`, html: WHIMS[book.whims], fair: false, silly: true });
     book.whims += 1;
     draw();
-    if (book.whims === 1) cello.say('He’s adding more pages, all by himself! Can you stop him?', { mood: 'wow', ms: 5000 });
+    if (book.whims === 1) elix.say('He’s adding more pages, all by himself! Can you stop him?', { mood: 'wow', ms: 5000 });
     book.timer = setTimeout(tick, 3500);
   };
   book.timer = setTimeout(tick, 3500);
@@ -238,12 +238,12 @@ bindToggle('rule-two', (on) => {
     book.pages = book.pages.filter((p) => p.fair);
     if (book.table === 'silly') book.table = null;
     draw();
-    cello.say(unfair
+    elix.say(unfair
       ? 'The rule is back. Parliament votes the pages that went in without a fair vote back out. Phew!'
       : 'The rule is back: two out of three must agree.', { ms: 6000 });
   } else {
     draw();
-    cello.say('No more two out of three. Now one loud voice can change the book. Try the clapping idea!', { mood: 'wow', ms: 6000 });
+    elix.say('No more two out of three. Now one loud voice can change the book. Try the clapping idea!', { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -254,7 +254,7 @@ bindToggle('pause', (on) => {
 
 $('reset').addEventListener('click', () => {
   newBook();
-  cello.say('A fresh copy of the book, just as it was in 1950.', { important: false });
+  elix.say('A fresh copy of the book, just as it was in 1950.', { important: false });
 });
 
 newBook();

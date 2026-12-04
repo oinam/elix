@@ -41,7 +41,7 @@ const explorer = createExplorer({
   greeting: 'Telescopes bring faraway things close! Let’s see how they bend and bounce light.',
   allPartsLine: 'All 7 parts! You know how telescopes work.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.4, ...extra });
@@ -235,7 +235,7 @@ function setView(key) {
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
 }));
 
 function showPower() {
@@ -250,8 +250,8 @@ document.querySelectorAll('[data-eye]').forEach((b) => b.addEventListener('click
   const power = showPower();
   if (state.view !== 'moon') setView('moon');
   levelCard.textContent = `${power} times bigger! A shorter eyepiece zooms in more.`;
-  if (power >= 100 && complete('zoom')) cello.say('100 times bigger! Look at all those craters. Galileo would be jealous!', { mood: 'wow', ms: 5000 });
-  else cello.say(`${power} times bigger!`, { ms: 2500, important: false });
+  if (power >= 100 && complete('zoom')) elix.say('100 times bigger! Look at all those craters. Galileo would be jealous!', { mood: 'wow', ms: 5000 });
+  else elix.say(`${power} times bigger!`, { ms: 2500, important: false });
 }));
 
 document.getElementById('reset').addEventListener('click', aim);
@@ -282,7 +282,7 @@ stage.onFrame((dt) => {
     state.viewTime = (state.viewTime ?? 0) + dt;
     if (state.viewTime > 4 && !state.seen.has(state.view)) {
       state.seen.add(state.view);
-      if (complete(state.view)) cello.say(LINES[state.view], { mood: 'wow', ms: 6000 });
+      if (complete(state.view)) elix.say(LINES[state.view], { mood: 'wow', ms: 6000 });
     }
   }
 

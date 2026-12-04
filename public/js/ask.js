@@ -1,11 +1,11 @@
-// Ask Cello: a question box in the panel, answered by the Worker at /api/ask
+// Ask Elix: a question box in the panel, answered by the Worker at /api/ask
 // (worker/index.js). It only appears when the Worker says it's ready, so the
 // no-install server (no /api) and a site without a key look the same as before.
 //
 // The page sends its own title, part names, and Fast facts along with the
-// question, so Cello answers about this page.
+// question, so Elix answers about this page.
 
-export async function addAsk({ cello, parts }) {
+export async function addAsk({ elix, parts }) {
   const panel = document.querySelector('.panel');
   if (!panel) return;
   try {
@@ -18,11 +18,11 @@ export async function addAsk({ cello, parts }) {
   const section = document.createElement('section');
   section.className = 'chunky ask';
   section.innerHTML = `
-    <h2><span class="wavy" style="--wave: var(--blue)">Ask Cello</span></h2>
+    <h2><span class="wavy" style="--wave: var(--blue)">Ask Elix</span></h2>
     <p class="sub">Wondering about something here? Ask me!</p>
     <form class="ask-form">
       <input type="text" name="question" maxlength="200" autocomplete="off" required
-             placeholder="Type your question" aria-label="Your question for Cello">
+             placeholder="Type your question" aria-label="Your question for Elix">
       <button class="btn press" type="submit">💬 Ask</button>
     </form>
     <p class="answer" aria-live="polite" hidden></p>`;
@@ -48,7 +48,7 @@ export async function addAsk({ cello, parts }) {
     button.disabled = true;
     answerEl.hidden = false;
     answerEl.textContent = 'Thinking…';
-    cello.say('Hmm, good question! Let me think…', { mood: 'wow', ms: 0 });
+    elix.say('Hmm, good question! Let me think…', { mood: 'wow', ms: 0 });
     let answer;
     let ok = false;
     try {
@@ -65,8 +65,8 @@ export async function addAsk({ cello, parts }) {
     // A failed ask still comes back with a kind line from the Worker.
     answer ||= 'Hmm, I can’t answer right now. Try again in a little while!';
     answerEl.textContent = answer;
-    if (ok) cello.say('Here’s what I think! It’s in the Ask Cello box.', { ms: 4000 });
-    else cello.say(answer, { ms: 4000 });
+    if (ok) elix.say('Here’s what I think! It’s in the Ask Elix box.', { ms: 4000 });
+    else elix.say(answer, { ms: 4000 });
     button.disabled = false;
   });
 }

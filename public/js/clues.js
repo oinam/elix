@@ -2,7 +2,7 @@
 // soil away, one spot at a time, and finds things in the layers: a coin,
 // painted gray ware and charcoal, black-and-red ware, a bone, and a tool. The
 // rule is stratigraphy: dig from the top down, and deeper layers are older.
-// The age labels only go where that rule allows, and Cello says why. Switch
+// The age labels only go where that rule allows, and Elix says why. Switch
 // off "Layers stay put" and an old pit has carried a painted gray pot down
 // into the older layer, so a find looks out of place.
 import { createLesson } from './lesson.js';
@@ -53,7 +53,7 @@ const lesson = createLesson({
   allPartsLine: 'You found all six clues! That’s how historians know about the past.',
   doneLine: 'Every star! You read the ground like a real archaeologist. 🏺',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let layersStay = true;
 let paused = false;
@@ -101,7 +101,7 @@ const rowDone = (row) => Array.from({ length: COLS }, (_, c) => `${row},${c}`).e
 let lastRefusal = 0;
 function tryDig(key, { brushing = false } = {}) {
   if (paused) {
-    if (!brushing) cello.say('We’re paused. Press Pause again to dig.', { ms: 2500 });
+    if (!brushing) elix.say('We’re paused. Press Pause again to dig.', { ms: 2500 });
     return;
   }
   if (dig.dug.has(key)) return;
@@ -109,7 +109,7 @@ function tryDig(key, { brushing = false } = {}) {
   if (row > 0 && !dig.dug.has(`${row - 1},${col}`)) {
     // While brushing, say it once, not for every spot the finger crosses.
     if (Date.now() - lastRefusal > 2500) {
-      cello.say(`Dig from the top down! The ${LAYERS[row - 1].name.toLowerCase()} still covers this spot.`, { mood: 'wow', ms: 4500 });
+      elix.say(`Dig from the top down! The ${LAYERS[row - 1].name.toLowerCase()} still covers this spot.`, { mood: 'wow', ms: 4500 });
       lastRefusal = Date.now();
     }
     const cell = trenchEl.querySelector(`[data-cell="${key}"]`);
@@ -127,18 +127,18 @@ function onFound(key, row) {
   const find = findAt(key);
   if (find === 'pgw-pit') {
     complete('pit');
-    cello.say('A painted gray pot, down in the older layer? Look at the soil: dark and loose. Someone dug a pit long ago, and it fell in. Archaeologists watch for pits!', { mood: 'wow', ms: 9000 });
+    elix.say('A painted gray pot, down in the older layer? Look at the soil: dark and loose. Someone dug a pit long ago, and it fell in. Archaeologists watch for pits!', { mood: 'wow', ms: 9000 });
   } else if (find === 'pgw') {
-    if (complete('pgw')) cello.say('A gray pot with black lines: painted gray ware! Tap it to learn more.', { mood: 'wow', ms: 5000 });
+    if (complete('pgw')) elix.say('A gray pot with black lines: painted gray ware! Tap it to learn more.', { mood: 'wow', ms: 5000 });
   } else if (find === 'brw') {
-    if (complete('brw')) cello.say('Black and red: black-and-red ware! It’s deeper, so it’s older.', { mood: 'wow', ms: 5000 });
+    if (complete('brw')) elix.say('Black and red: black-and-red ware! It’s deeper, so it’s older.', { mood: 'wow', ms: 5000 });
   } else if (find === 'coin') {
-    cello.say('A coin from our time, in the top layer. The top is the youngest!', { ms: 4000 });
+    elix.say('A coin from our time, in the top layer. The top is the youngest!', { ms: 4000 });
   } else if (find) {
-    cello.say('You found something! Tap it to see what it is.', { important: false });
+    elix.say('You found something! Tap it to see what it is.', { important: false });
   }
-  if (rowDone(0) && row === 0 && complete('dig')) cello.say('The top layer is gone! Now the gray layer shows.', { ms: 4000 });
-  if (row === 3 && complete('bottom')) cello.say('The bottom: no pots, no bones, no charcoal. People hadn’t lived here yet!', { ms: 5000 });
+  if (rowDone(0) && row === 0 && complete('dig')) elix.say('The top layer is gone! Now the gray layer shows.', { ms: 4000 });
+  if (row === 3 && complete('bottom')) elix.say('The bottom: no pots, no bones, no charcoal. People hadn’t lived here yet!', { ms: 5000 });
 }
 
 // A tap digs one spot; a finger or mouse held down brushes many.
@@ -201,18 +201,18 @@ createDrag({
   pieces: '[data-piece]',
   spots: '[data-spot]',
   canDrop: canLabel,
-  onRefuse: () => { if (refusal) cello.say(refusal, { mood: 'wow', ms: 5500 }); },
+  onRefuse: () => { if (refusal) elix.say(refusal, { mood: 'wow', ms: 5500 }); },
   onDrop: (piece, spot) => {
     const row = Number(spot.dataset.spot);
     dig.labels[row] = Number(piece.dataset.piece);
     draw();
     if (dig.labels.every((a) => a !== null)) {
       complete('label');
-      cello.say('Every layer has its age: the deeper you dig, the further back in time you go!', { mood: 'wow', ms: 6000 });
+      elix.say('Every layer has its age: the deeper you dig, the further back in time you go!', { mood: 'wow', ms: 6000 });
     } else if (row === 1) {
-      cello.say('The painted gray ware tells us this layer’s age: about 1200 to 600 BCE.', { ms: 5000 });
+      elix.say('The painted gray ware tells us this layer’s age: about 1200 to 600 BCE.', { ms: 5000 });
     } else {
-      cello.say('Yes! Deeper is older.', { ms: 3000 });
+      elix.say('Yes! Deeper is older.', { ms: 3000 });
     }
   },
 });
@@ -222,7 +222,7 @@ createDrag({
 bindToggle('rule-layers', (on) => {
   layersStay = on;
   newDig();
-  cello.say(on
+  elix.say(on
     ? 'A fresh dig, where no one has moved the soil.'
     : 'A new dig. Long ago, someone dug a pit here. Dig down, and look for something out of place!', { mood: on ? 'happy' : 'wow', ms: 5500 });
 });
@@ -234,7 +234,7 @@ bindToggle('pause', (on) => {
 
 $('reset').addEventListener('click', () => {
   newDig();
-  cello.say('A fresh dig! Start at the top.', { important: false });
+  elix.say('A fresh dig! Start at the top.', { important: false });
 });
 
 newDig();

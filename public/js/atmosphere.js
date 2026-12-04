@@ -58,7 +58,7 @@ const explorer = createExplorer({
   greeting: 'We live at the bottom of an ocean of air! Let’s ride up through it.',
   allPartsLine: 'All 12 parts! You know the air from top to bottom.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...extra });
@@ -288,7 +288,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 // The sky gets darker the higher you go.
@@ -320,24 +320,24 @@ bindSlider('height', (s) => {
   layerFacts.textContent = layer.temp;
   if (!visited.has(layer.key)) {
     visited.add(layer.key);
-    if (s > 0) cello.say(`Welcome to the ${PARTS[layer.key].name.toLowerCase()}!`, { ms: 2500, important: false });
+    if (s > 0) elix.say(`Welcome to the ${PARTS[layer.key].name.toLowerCase()}!`, { ms: 2500, important: false });
   }
   if (km >= POP_KM && !popped) {
     popped = true;
     balloon.visible = false;
     levelCard.textContent = 'Pop! Up here the air is so thin that the balloon swelled up until it burst.';
-    if (complete('pop')) cello.say('Pop! The air is so thin up here that the balloon got too big and burst.', { mood: 'wow', ms: 5000 });
+    if (complete('pop')) elix.say('Pop! The air is so thin up here that the balloon got too big and burst.', { mood: 'wow', ms: 5000 });
   }
   if (km < POP_KM && popped) {
     popped = false;
     balloon.visible = true;
   }
   if (layer.key === 'mesosphere' && complete('meteor')) {
-    cello.say('Shooting stars! Tiny space rocks burn up here in the mesosphere.', { mood: 'wow', ms: 5000 });
+    elix.say('Shooting stars! Tiny space rocks burn up here in the mesosphere.', { mood: 'wow', ms: 5000 });
   }
   if (s >= 1000 && complete('space')) {
     levelCard.textContent = 'The air has faded away. You’re in space! Look back at the thin blue layer we live in.';
-    cello.say('We made it to space! All the air we breathe is in that thin layer below.', { mood: 'wow', ms: 5500 });
+    elix.say('We made it to space! All the air we breathe is in that thin layer below.', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -349,7 +349,7 @@ document.getElementById('ozone').addEventListener('click', (e) => {
   explorer.showLabels();
   if (!state.ozone) {
     levelCard.textContent = 'No ozone layer: the purple UV rays come all the way down. Ouch, sunburn!';
-    if (complete('ozone')) cello.say('Without the ozone layer, UV light reaches the ground. It burns skin and hurts plants and animals.', { mood: 'oops', ms: 6000 });
+    if (complete('ozone')) elix.say('Without the ozone layer, UV light reaches the ground. It burns skin and hurts plants and animals.', { mood: 'oops', ms: 6000 });
   } else {
     levelCard.textContent = 'The ozone layer is back, soaking up the UV rays high above us.';
   }
@@ -362,7 +362,7 @@ document.getElementById('sort').addEventListener('click', (e) => {
   if (state.sorted) {
     document.getElementById('mix').textContent = '🔵 Nitrogen 78 · 🔴 Oxygen 21 · 🟡 Other 1';
     levelCard.textContent = 'Out of 100 bits of air: 78 nitrogen, 21 oxygen, and just 1 of everything else.';
-    if (complete('mix')) cello.say('78 nitrogen, 21 oxygen, and 1 other. Most of the air isn’t oxygen at all!', { mood: 'wow', ms: 5500 });
+    if (complete('mix')) elix.say('78 nitrogen, 21 oxygen, and 1 other. Most of the air isn’t oxygen at all!', { mood: 'wow', ms: 5500 });
   } else {
     document.getElementById('mix').textContent = '';
     levelCard.textContent = VIEWS.gases.line;

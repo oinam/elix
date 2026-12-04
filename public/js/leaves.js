@@ -41,7 +41,7 @@ const explorer = createExplorer({
   greeting: 'A leaf is a food factory! It needs three things. Can you give it all three?',
   allPartsLine: 'All 9 parts! You know how a leaf makes food.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const sunLight = new THREE.DirectionalLight(0xfff2c0, 0);
 sunLight.position.set(-2, 8, 2);
@@ -292,7 +292,7 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
   setView(b.dataset.view);
   if (b.dataset.view === 'kitchen') {
     levelCard.textContent = 'Water comes in from the left, carbon dioxide from the right. Sunlight shines in from above.';
-    if (complete('kitchen')) cello.say('We’re inside a chloroplast! The green discs trap sunlight to cook up sugar.', { mood: 'wow', ms: 5500 });
+    if (complete('kitchen')) elix.say('We’re inside a chloroplast! The green discs trap sunlight to cook up sugar.', { mood: 'wow', ms: 5500 });
   } else {
     levelCard.textContent = 'A slice of leaf. Sunlight comes from the top. Air comes in from the bottom.';
   }
@@ -301,25 +301,25 @@ document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('clic
 bindToggle('sun', (on) => {
   state.sun = on;
   showRecipe();
-  if (on && state.night) cello.say('It’s night! Turn off Night to let the sun shine.', { ms: 4000 });
-  else if (on && !making()) cello.say('Sunshine! Now what else does the leaf need?', { ms: 3500, important: false });
+  if (on && state.night) elix.say('It’s night! Turn off Night to let the sun shine.', { ms: 4000 });
+  else if (on && !making()) elix.say('Sunshine! Now what else does the leaf need?', { ms: 3500, important: false });
 });
 
 bindToggle('water', (on) => {
   state.water = on;
   showRecipe();
-  cello.say(on ? 'Water comes up the xylem, all the way from the roots.' : 'No water! The leaf can’t make food without it.', { ms: 3500, important: false });
+  elix.say(on ? 'Water comes up the xylem, all the way from the roots.' : 'No water! The leaf can’t make food without it.', { ms: 3500, important: false });
 });
 
 bindToggle('dry', (on) => {
   state.dry = on;
   showRecipe();
   if (!on) {
-    cello.say('Cooler now. The guard cells open the stomata again.', { ms: 3500, important: false });
+    elix.say('Cooler now. The guard cells open the stomata again.', { ms: 3500, important: false });
     return;
   }
   levelCard.textContent = 'Hot and dry: the guard cells close the stomata to save water. But now no carbon dioxide can get in.';
-  if (complete('dry')) cello.say('The guard cells shut the doors! That saves water, but the leaf can’t get carbon dioxide.', { mood: 'wow', ms: 6000 });
+  if (complete('dry')) elix.say('The guard cells shut the doors! That saves water, but the leaf can’t get carbon dioxide.', { mood: 'wow', ms: 6000 });
 });
 
 bindToggle('night', (on) => {
@@ -327,7 +327,7 @@ bindToggle('night', (on) => {
   showRecipe();
   if (!on) return;
   levelCard.textContent = 'At night there’s no sunlight, so no food is made. Most stomata close too.';
-  if (complete('night')) cello.say('Night time! No sunlight, no cooking. The leaf rests until morning.', { mood: 'wow', ms: 5000 });
+  if (complete('night')) elix.say('Night time! No sunlight, no cooking. The leaf rests until morning.', { mood: 'wow', ms: 5000 });
 });
 
 document.getElementById('reset').addEventListener('click', aim);
@@ -374,14 +374,14 @@ stage.onFrame((dt) => {
   if (showing.co2) {
     state.airTime += dt;
     if (state.airTime > 4 && complete('air')) {
-      cello.say('Sneaky! Carbon dioxide from the air comes in through the stomata, on the bottom of the leaf.', { mood: 'wow', ms: 5500 });
+      elix.say('Sneaky! Carbon dioxide from the air comes in through the stomata, on the bottom of the leaf.', { mood: 'wow', ms: 5500 });
     }
   }
   if (cooking) {
     state.cooking += dt;
     if (state.cooking > 2.5 && complete('food')) {
       levelCard.textContent = 'Photosynthesis! Sunlight + water + carbon dioxide → sugar + oxygen.';
-      cello.say('You made food! Sugar goes into the phloem, and oxygen floats out through the stomata.', { mood: 'wow', ms: 6000 });
+      elix.say('You made food! Sugar goes into the phloem, and oxygen floats out through the stomata.', { mood: 'wow', ms: 6000 });
     }
   }
 });

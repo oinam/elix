@@ -41,11 +41,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 11 parts! You know what floats in the jelly.',
   onPart: (key) => {
     if (key === 'cytoskeleton' && explorer.complete('scaffold')) {
-      setTimeout(() => cello.say('Without its scaffold, a cell would flop like a water balloon!', { mood: 'wow', ms: 5000 }), 2600);
+      setTimeout(() => elix.say('Without its scaffold, a cell would flop like a water balloon!', { mood: 'wow', ms: 5000 }), 2600);
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- The cell ----------
 
@@ -315,18 +315,18 @@ const shook = new Set();
 document.getElementById('shake').addEventListener('click', () => {
   shake();
   if (state.drained) {
-    cello.say('With no jelly, the parts just rattle around in a heap!', { mood: 'sad', ms: 3500 });
+    elix.say('With no jelly, the parts just rattle around in a heap!', { mood: 'sad', ms: 3500 });
     return;
   }
   shook.add(state.thick <= 3 ? 'runny' : state.thick >= 7 ? 'thick' : 'middle');
   if (shook.has('runny') && shook.has('thick') && complete('shake')) {
-    cello.say('Runny jelly lets the parts slosh around. Thick jelly holds them still. Real cytoplasm can be runny in some places and thick in others!', { mood: 'wow', ms: 8000 });
+    elix.say('Runny jelly lets the parts slosh around. Thick jelly holds them still. Real cytoplasm can be runny in some places and thick in others!', { mood: 'wow', ms: 8000 });
   } else if (state.thick <= 3) {
-    cello.say('Whee! In runny jelly, everything sloshes about.', { ms: 3500 });
+    elix.say('Whee! In runny jelly, everything sloshes about.', { ms: 3500 });
   } else if (state.thick >= 7) {
-    cello.say('In thick jelly, the parts barely move. It holds them in place.', { ms: 3500 });
+    elix.say('In thick jelly, the parts barely move. It holds them in place.', { ms: 3500 });
   } else {
-    cello.say('Wobble wobble! Now try runny jelly, and thick jelly.', { ms: 3500 });
+    elix.say('Wobble wobble! Now try runny jelly, and thick jelly.', { ms: 3500 });
   }
 });
 
@@ -339,55 +339,55 @@ bindToggle('stream', (on) => {
   state.streaming = on;
   if (!on) return;
   if (state.drained) {
-    cello.say('There’s no jelly to flow! Bring the jelly back first.', { mood: 'sad', ms: 3500 });
+    elix.say('There’s no jelly to flow! Bring the jelly back first.', { mood: 'sad', ms: 3500 });
     return;
   }
   if (complete('stream')) {
-    cello.say('Round and round! The jelly flows and carries the parts with it. Plant cells do this all the time.', { mood: 'wow', ms: 6000 });
+    elix.say('Round and round! The jelly flows and carries the parts with it. Plant cells do this all the time.', { mood: 'wow', ms: 6000 });
   } else {
-    cello.say('Flowing again!', { ms: 2000 });
+    elix.say('Flowing again!', { ms: 2000 });
   }
 });
 
 bindToggle('drain', (on) => {
   state.drained = on;
   if (!on) {
-    cello.say('Phew! The jelly is back, and every part floats where it should.', { ms: 4000 });
+    elix.say('Phew! The jelly is back, and every part floats where it should.', { ms: 4000 });
     return;
   }
   if (complete('drain')) {
-    cello.say('Without jelly, the parts fall in a heap and the cell sags like an empty bag. The cytoplasm fills the cell and holds everything in place!', { mood: 'wow', ms: 8000 });
+    elix.say('Without jelly, the parts fall in a heap and the cell sags like an empty bag. The cytoplasm fills the cell and holds everything in place!', { mood: 'wow', ms: 8000 });
   } else {
-    cello.say('Uh-oh, everything falls in a heap again!', { mood: 'sad', ms: 3000 });
+    elix.say('Uh-oh, everything falls in a heap again!', { mood: 'sad', ms: 3000 });
   }
 });
 
 document.getElementById('sugar').addEventListener('click', () => {
   if (state.drained) {
-    cello.say('A cell needs its jelly to work. Bring it back first!', { mood: 'sad', ms: 3500 });
+    elix.say('A cell needs its jelly to work. Bring it back first!', { mood: 'sad', ms: 3500 });
     return;
   }
   feedSugar();
   setTimeout(() => {
     if (complete('sugar')) {
-      cello.say('The jelly splits each sugar in two. Then the power stations, the mitochondria, finish the job and make energy! ✨', { mood: 'wow', ms: 7000 });
+      elix.say('The jelly splits each sugar in two. Then the power stations, the mitochondria, finish the job and make energy! ✨', { mood: 'wow', ms: 7000 });
     } else {
-      cello.say('Yum! More energy coming up! ✨', { ms: 2500 });
+      elix.say('Yum! More energy coming up! ✨', { ms: 2500 });
     }
   }, 2200);
 });
 
 document.getElementById('package').addEventListener('click', () => {
   if (state.drained) {
-    cello.say('A cell needs its jelly to work. Bring it back first!', { mood: 'sad', ms: 3500 });
+    elix.say('A cell needs its jelly to work. Bring it back first!', { mood: 'sad', ms: 3500 });
     return;
   }
   sendPackage();
   setTimeout(() => {
     if (complete('package')) {
-      cello.say('Builders on the tunnels made it, the packing room wrapped it in a bubble, and out it went!', { mood: 'wow', ms: 7000 });
+      elix.say('Builders on the tunnels made it, the packing room wrapped it in a bubble, and out it went!', { mood: 'wow', ms: 7000 });
     } else {
-      cello.say('Another package, wrapped and sent!', { ms: 2500 });
+      elix.say('Another package, wrapped and sent!', { ms: 2500 });
     }
   }, 3600);
 });
@@ -395,7 +395,7 @@ document.getElementById('package').addEventListener('click', () => {
 bindToggle('scaffold', (on) => {
   scaffold.visible = on;
   explorer.showLabels();
-  if (on) cello.say('See the threads? That’s the scaffold. Tap it to learn more!', { ms: 3500 });
+  if (on) elix.say('See the threads? That’s the scaffold. Tap it to learn more!', { ms: 3500 });
 });
 
 document.getElementById('reset').addEventListener('click', () => {

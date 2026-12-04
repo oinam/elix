@@ -65,7 +65,7 @@ const explorer = createExplorer({
   greeting: 'Trash doesn’t have to be trash! Sort it into the right bins and give it a second life.',
   allPartsLine: 'All 7 parts! You’re a recycling expert.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extra });
@@ -199,7 +199,7 @@ function sort(bin) {
       ? 'Hmm, not that one. Is it really made of just one thing?'
       : `Not quite. What is it made of? Try again!`;
     answerEl.textContent = hint;
-    cello.say(hint, { ms: 3000, important: false });
+    elix.say(hint, { ms: 3000, important: false });
     return;
   }
   if (tries === 0) right++;
@@ -211,15 +211,15 @@ function sort(bin) {
   current = null;
 
   if (bin === 'compost' && complete('compost')) {
-    cello.say('Food scraps become compost, and compost feeds new plants. Nothing wasted!', { mood: 'wow', ms: 5500 });
+    elix.say('Food scraps become compost, and compost feeds new plants. Nothing wasted!', { mood: 'wow', ms: 5500 });
   } else if (bin === 'glass' && complete('glass')) {
-    cello.say('Glass can be melted and made new again and again, forever!', { mood: 'wow', ms: 5000 });
+    elix.say('Glass can be melted and made new again and again, forever!', { mood: 'wow', ms: 5000 });
   } else if (bin === 'landfill' && complete('trash')) {
-    cello.say('Some things can’t be recycled. That’s why it’s best to buy less of them.', { mood: 'oops', ms: 5500 });
+    elix.say('Some things can’t be recycled. That’s why it’s best to buy less of them.', { mood: 'oops', ms: 5500 });
   } else if (right >= 10 && complete('sort')) {
-    cello.say('Ten things sorted! You’d be a star at a recycling center.', { mood: 'wow', ms: 5000 });
+    elix.say('Ten things sorted! You’d be a star at a recycling center.', { mood: 'wow', ms: 5000 });
   } else {
-    cello.say(b.line, { ms: 2500, important: false });
+    elix.say(b.line, { ms: 2500, important: false });
   }
   setTimeout(nextItem, 1600);
 }
@@ -264,9 +264,9 @@ document.querySelectorAll('[data-less]').forEach((btn) => btn.addEventListener('
   showWeek();
   levelCard.textContent = less.has(key) ? LESS[key] : 'Switched off. A bit more trash again.';
   if (less.size === 3 && complete('less')) {
-    cello.say('Reduce and reuse first, then recycle what’s left. The trash pile is tiny now!', { mood: 'wow', ms: 5500 });
+    elix.say('Reduce and reuse first, then recycle what’s left. The trash pile is tiny now!', { mood: 'wow', ms: 5500 });
   } else if (less.has(key)) {
-    cello.say(LESS[key], { ms: 3500, important: false });
+    elix.say(LESS[key], { ms: 3500, important: false });
   }
 }));
 

@@ -17,7 +17,7 @@ const PARTS = {
 
 const ALL = Object.keys(PARTS); // the circles, inside out
 
-// fits: the circles a piece belongs in. hint: what Cello says when it's put
+// fits: the circles a piece belongs in. hint: what Elix says when it's put
 // somewhere else, so she knows why.
 const PIECES = [
   { id: 'table', icon: '🍽️', text: 'Help set the table', fits: ['home'],
@@ -70,7 +70,7 @@ const lesson = createLesson({
   allPartsLine: 'You know a right and a duty in every circle!',
   doneLine: 'Every star! You’re a citizen of six circles at once! 🎯',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 let paused = false;
 let waiting = []; // pieces still to arrive, in order
@@ -133,7 +133,7 @@ const drag = createDrag({
   canDrop: (piece, spot) => on[spot.dataset.spot] !== false && byId[piece.dataset.piece].fits.includes(spot.dataset.spot),
   onRefuse: (piece, spot) => {
     const ring = spot.dataset.spot;
-    cello.say(on[ring] === false
+    elix.say(on[ring] === false
       ? `The ${ring} circle is switched off right now. Switch it back on to use it.`
       : byId[piece.dataset.piece].hint, { ms: 4500 });
   },
@@ -148,10 +148,10 @@ const drag = createDrag({
     if (id === 'mla') complete('state');
     if (id === 'kind') complete('kind');
     if (placed.size === PIECES.length && complete('all')) {
-      cello.say('Every piece has a circle! You’re a citizen in all of them.', { mood: 'wow', ms: 5000 });
+      elix.say('Every piece has a circle! You’re a citizen in all of them.', { mood: 'wow', ms: 5000 });
       return;
     }
-    cello.say(p.yes, { ms: 4000 });
+    elix.say(p.yes, { ms: 4000 });
     setTimeout(arrive, 400);
   },
 });
@@ -181,19 +181,19 @@ function switchRing(ring, isOn) {
 
 bindToggle('ring-school', (isOn) => {
   switchRing('school', isOn);
-  if (isOn) cello.say('School is back! Lessons, friends, and fair turns.', { ms: 4000 });
+  if (isOn) elix.say('School is back! Lessons, friends, and fair turns.', { ms: 4000 });
   else {
     complete('noschool');
-    cello.say('No school circle: no lessons, no teachers, and no classmates. You’d miss it!', { mood: 'wow', ms: 5500 });
+    elix.say('No school circle: no lessons, no teachers, and no classmates. You’d miss it!', { mood: 'wow', ms: 5500 });
   }
 });
 
 bindToggle('ring-city', (isOn) => {
   switchRing('city', isOn);
-  if (isOn) cello.say('The city is back: water, lights, and trash pickup for everyone.', { ms: 4500 });
+  if (isOn) elix.say('The city is back: water, lights, and trash pickup for everyone.', { ms: 4500 });
   else {
     complete('nocity');
-    cello.say('No city circle: dry taps, dark streets, and trash everywhere. Even your home needs the city!', { mood: 'wow', ms: 6000 });
+    elix.say('No city circle: dry taps, dark streets, and trash everywhere. Even your home needs the city!', { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -218,7 +218,7 @@ function start() {
 
 $('reset').addEventListener('click', () => {
   start();
-  cello.say('Fresh circles! Here come the pieces.', { important: false });
+  elix.say('Fresh circles! Here come the pieces.', { important: false });
 });
 
 start();

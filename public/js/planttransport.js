@@ -40,7 +40,7 @@ const explorer = createExplorer({
   greeting: 'Hi! This tree looks still, but it’s busy inside. Try making it rain!',
   allPartsLine: 'All 7 parts! You know how a tree moves water and food.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const sunLight = new THREE.DirectionalLight(0xfff2c0, 0);
 sunLight.position.set(-4, 7, 3);
@@ -294,19 +294,19 @@ bindToggle('rain', (on) => {
   state.rained ||= on;
   rain.visible = on;
   if (on) {
-    cello.say(document.getElementById('cut').getAttribute('aria-pressed') === 'true'
+    elix.say(document.getElementById('cut').getAttribute('aria-pressed') === 'true'
       ? 'Splash! The roots drink up the water. Watch it climb the blue tubes!'
       : 'Splash! Water is climbing inside the tree. Cut the trunk open to see it!', { ms: 4500 });
   } else {
-    cello.say('The rain stopped. The soil will slowly dry out.', { ms: 3500, important: false });
+    elix.say('The rain stopped. The soil will slowly dry out.', { ms: 3500, important: false });
   }
 });
 
 bindToggle('sun', (on) => {
   state.sun = on;
-  if (on && state.water < 0.4) cello.say('Sunny! But the leaves need water to make food. Make it rain!', { ms: 4500 });
-  else if (on) cello.say('Sunshine! The leaves can start making food.', { ms: 3000, important: false });
-  else cello.say('No sun, no food making. The leaves rest.', { ms: 3000, important: false });
+  if (on && state.water < 0.4) elix.say('Sunny! But the leaves need water to make food. Make it rain!', { ms: 4500 });
+  else if (on) elix.say('Sunshine! The leaves can start making food.', { ms: 3000, important: false });
+  else elix.say('No sun, no food making. The leaves rest.', { ms: 3000, important: false });
 });
 
 bindToggle('cut', (on) => {
@@ -318,7 +318,7 @@ bindToggle('cut', (on) => {
   explorer.showLabels();
   if (!on) return;
   levelCard.textContent = 'Blue tubes carry water up (xylem). Orange tubes carry food (phloem). Real ones aren’t colored!';
-  if (complete('cut')) cello.say('Look inside! Two kinds of tubes: xylem for water and phloem for food.', { mood: 'wow', ms: 5500 });
+  if (complete('cut')) elix.say('Look inside! Two kinds of tubes: xylem for water and phloem for food.', { mood: 'wow', ms: 5500 });
 });
 
 bindSlider('speed', (value) => (value <= 3 ? 'slow' : value >= 8 ? 'zoom!' : 'medium'), (value) => {
@@ -379,21 +379,21 @@ stage.onFrame((dt) => {
   if (drinking && state.rain) {
     state.climbing += dt;
     if (state.climbing > 4 && complete('water')) {
-      cello.say('Up, up, up! The xylem carries water from the roots all the way to the leaves.', { mood: 'wow', ms: 5500 });
+      elix.say('Up, up, up! The xylem carries water from the roots all the way to the leaves.', { mood: 'wow', ms: 5500 });
     }
   }
   if (making) {
     state.making += dt;
     if (state.making > 3 && complete('food')) {
       levelCard.textContent = 'The leaves make sugar. The phloem carries it down to the roots and out to the fruit.';
-      cello.say('Yum! The leaves made sugar. The phloem takes it down to the roots and into the fruit.', { mood: 'wow', ms: 6000 });
+      elix.say('Yum! The leaves made sugar. The phloem takes it down to the roots and into the fruit.', { mood: 'wow', ms: 6000 });
     }
     if (state.making > 9 && complete('vapor')) {
       levelCard.textContent = 'Leaves let water out as vapor. That pulls more water up the xylem, like a straw!';
-      cello.say('See the puffs? Leaves let out water vapor. That pulls more water up, like sipping a straw!', { mood: 'wow', ms: 6500 });
+      elix.say('See the puffs? Leaves let out water vapor. That pulls more water up, like sipping a straw!', { mood: 'wow', ms: 6500 });
     }
   }
   if (droop > 0.7 && state.rained && complete('droop')) {
-    cello.say('Oh no, the leaves are drooping! No water in the soil means no water in the tubes. Make it rain!', { mood: 'wow', ms: 6000 });
+    elix.say('Oh no, the leaves are drooping! No water in the soil means no water in the tubes. Make it rain!', { mood: 'wow', ms: 6000 });
   }
 });

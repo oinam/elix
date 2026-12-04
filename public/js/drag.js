@@ -13,7 +13,7 @@
 //     spots: '[data-spot]',
 //     canDrop: (piece, spot) => …, // optional, default true
 //     onDrop: (piece, spot) => {},
-//     onRefuse: (piece, spot) => {}, // optional: Cello says why
+//     onRefuse: (piece, spot) => {}, // optional: Elix says why
 //   });
 //   drag.cancel(); // drop whatever is picked up
 

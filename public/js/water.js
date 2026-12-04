@@ -60,7 +60,7 @@ const explorer = createExplorer({
   greeting: 'Earth is a watery planet! But how much of it can we drink? Let’s find out.',
   allPartsLine: 'All 9 parts! You know where Earth’s water is, and how it goes round.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...extra });
@@ -264,7 +264,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 function setCups(key) {
@@ -280,9 +280,9 @@ document.querySelectorAll('[data-cups]').forEach((b) => b.addEventListener('clic
   setCups(key);
   popIn = 0;
   if (key === 'fresh' && complete('fresh')) {
-    cello.say('Most fresh water is frozen ice! And lots is underground. Lakes and rivers are just 1 drop out of 100.', { mood: 'wow', ms: 6500 });
+    elix.say('Most fresh water is frozen ice! And lots is underground. Lakes and rivers are just 1 drop out of 100.', { mood: 'wow', ms: 6500 });
   } else {
-    cello.say(CUPS[key].line, { ms: 4000, important: false });
+    elix.say(CUPS[key].line, { ms: 4000, important: false });
   }
 }));
 
@@ -295,9 +295,9 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
   if (key === 'condensation') state.cloud = Math.min(0.9, state.cloud + 0.3);
   seen.add(key);
   if (seen.size === 4 && complete('cycle')) {
-    cello.say('Evaporation, condensation, precipitation, runoff, and round again. That’s the water cycle!', { mood: 'wow', ms: 6500 });
+    elix.say('Evaporation, condensation, precipitation, runoff, and round again. That’s the water cycle!', { mood: 'wow', ms: 6500 });
   } else {
-    cello.say(STEPS[key], { ms: 5000, important: false });
+    elix.say(STEPS[key], { ms: 5000, important: false });
   }
 }));
 
@@ -320,11 +320,11 @@ document.getElementById('pump').addEventListener('click', () => {
     state.table = Math.max(0, state.table - 0.12);
     bucketWater.position.y = Math.min(0.18, bucketWater.position.y + 0.05);
     levelCard.textContent = 'Splash! Water from deep underground. The water underground drops a little each time.';
-    if (complete('well')) cello.say('Water from the ground! That’s groundwater, pumped up from the aquifer.', { mood: 'wow', ms: 5000 });
+    if (complete('well')) elix.say('Water from the ground! That’s groundwater, pumped up from the aquifer.', { mood: 'wow', ms: 5000 });
   } else {
     state.wasDry = true;
     levelCard.textContent = 'The well is dry! The water underground dropped below the pipe. Wait for rain to refill it.';
-    cello.say('Nothing comes out! We used it faster than the rain could put it back.', { mood: 'oops', ms: 5500 });
+    elix.say('Nothing comes out! We used it faster than the rain could put it back.', { mood: 'oops', ms: 5500 });
   }
   showWell();
 });
@@ -381,7 +381,7 @@ function updateCycle(dt) {
   if (state.cloud >= 0.95 && !state.raining) {
     state.raining = true;
     levelCard.textContent = 'The cloud is full and heavy. Here comes the rain, and snow on the mountain!';
-    if (complete('rain')) cello.say('The cloud got so full that it rains! And on the cold mountain top, it snows.', { mood: 'wow', ms: 5500 });
+    if (complete('rain')) elix.say('The cloud got so full that it rains! And on the cold mountain top, it snows.', { mood: 'wow', ms: 5500 });
   }
   if (state.cloud <= 0.2) state.raining = false;
   cloud.position.x = -2.0 + Math.sin(time * 0.2) * 0.6;
@@ -405,7 +405,7 @@ function updateCycle(dt) {
       state.table = Math.min(1, state.table + 0.001);
       if (state.wasDry && ROCK_TOP + state.table > PIPE_BOTTOM + 0.3 && complete('dry')) {
         state.wasDry = false;
-        cello.say('The rain soaked into the ground and filled the aquifer again. Now the well works!', { mood: 'wow', ms: 5500 });
+        elix.say('The rain soaked into the ground and filled the aquifer again. Now the well works!', { mood: 'wow', ms: 5500 });
       }
       showWell();
     }

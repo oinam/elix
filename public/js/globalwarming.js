@@ -45,7 +45,7 @@ const explorer = createExplorer({
   greeting: 'Earth wears a blanket of air. Let’s see what happens when the blanket gets thicker.',
   allPartsLine: 'All 8 parts! You understand global warming.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, ...extra });
@@ -271,7 +271,7 @@ function setView(key) {
 }
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 const co2Input = document.getElementById('co2');
@@ -293,10 +293,10 @@ function setCo2(co2) {
   airMat.color.setHex(0x9fd4ff).lerp(new THREE.Color(0xd8a070), (co2 - 280) / 520);
   if (co2 >= 650 && complete('trap')) {
     levelCard.textContent = 'A thick blanket: much more heat bounces back down, and the Earth heats up.';
-    cello.say('Look how much heat gets trapped now! The thermometer is climbing.', { mood: 'wow', ms: 5000 });
+    elix.say('Look how much heat gets trapped now! The thermometer is climbing.', { mood: 'wow', ms: 5000 });
   }
   if (co2 <= 290 && complete('low')) {
-    cello.say('Back to how the air was in 1850. In real life, that would take a very long time, so it’s better not to add the gases at all.', { mood: 'wow', ms: 7000 });
+    elix.say('Back to how the air was in 1850. In real life, that would take a very long time, so it’s better not to add the gases at all.', { mood: 'wow', ms: 7000 });
   }
 }
 bindSlider('co2', describe, (co2) => setCo2(co2));
@@ -310,7 +310,7 @@ document.getElementById('power').addEventListener('click', (e) => {
   explorer.showLabels();
   if (state.clean) {
     levelCard.textContent = 'Wind and solar power! No more gases added, and forests and oceans slowly soak some up.';
-    if (complete('clean')) cello.say('Clean power! The gases stop piling up and slowly come down.', { mood: 'wow', ms: 5000 });
+    if (complete('clean')) elix.say('Clean power! The gases stop piling up and slowly come down.', { mood: 'wow', ms: 5000 });
   } else {
     levelCard.textContent = 'Back to burning fuel. The gases start piling up again.';
   }
@@ -401,13 +401,13 @@ function updateCoast(dt, w) {
   glacier.scale.setScalar(THREE.MathUtils.clamp(1 - w / 3.6, 0.15, 1));
   if (melt <= 0.3 && complete('ice')) {
     levelCard.textContent = 'The sea ice has nearly melted. The polar bear has hardly anywhere left to hunt.';
-    cello.say('Oh no, the poor polar bear! Its ice is almost gone.', { mood: 'oops', ms: 5000 });
+    elix.say('Oh no, the poor polar bear! Its ice is almost gone.', { mood: 'oops', ms: 5000 });
   }
   const wet = houses.some((h) => seaY > h.position.y - 0.02);
   if (wet && !seaWarned) {
     seaWarned = true;
     levelCard.textContent = 'The sea has reached the beach houses! In real life it rises slowly, over many years.';
-    if (complete('sea')) cello.say('The sea reached the houses! That’s why towns by the sea worry about warming.', { mood: 'oops', ms: 5500 });
+    if (complete('sea')) elix.say('The sea reached the houses! That’s why towns by the sea worry about warming.', { mood: 'oops', ms: 5500 });
   }
   if (!wet) seaWarned = false;
   turbines.forEach((t, i) => { t.rotation.z += dt * (2 + i); });

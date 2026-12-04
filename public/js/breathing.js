@@ -43,11 +43,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 8 parts! You know the whole path of air.',
   onPart: (key) => {
     if (key === 'diaphragm' && explorer.complete('diaphragm')) {
-      explorer.cello.say('The diaphragm pulls down, and air rushes in. It relaxes up, and air goes out.', { mood: 'wow', ms: 5500 });
+      explorer.elix.say('The diaphragm pulls down, and air rushes in. It relaxes up, and air goes out.', { mood: 'wow', ms: 5500 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -248,7 +248,7 @@ const perMinute = () => 12 + state.pace * 3;
 bindSlider('pace', (value) => `${perMinute()} breaths a minute`, (value) => {
   state.pace = value;
   if (value >= 10 && complete('run')) {
-    cello.say('Running! Your muscles need lots more oxygen, so you breathe faster and deeper.', { mood: 'wow', ms: 5500 });
+    elix.say('Running! Your muscles need lots more oxygen, so you breathe faster and deeper.', { mood: 'wow', ms: 5500 });
   }
 });
 
@@ -261,7 +261,7 @@ document.getElementById('follow').addEventListener('click', () => {
 function tripStep() {
   const { line } = TRIP[state.trip.step];
   levelCard.textContent = `${state.trip.step + 1} of 6 · ${line}`;
-  cello.say(line, { ms: 3800 });
+  elix.say(line, { ms: 3800 });
 }
 
 // A buzzy “aaah”: air rushing out past the vocal cords.
@@ -297,7 +297,7 @@ document.getElementById('aah').addEventListener('click', () => {
   state.phase = 0.5; // a voice rides on air going out
   buzz();
   levelCard.textContent = 'Air rushing out makes the vocal cords in your voice box buzz.';
-  if (complete('voice')) cello.say('Aaah! Air going out makes your vocal cords buzz. That’s your voice!', { mood: 'wow', ms: 5000 });
+  if (complete('voice')) elix.say('Aaah! Air going out makes your vocal cords buzz. That’s your voice!', { mood: 'wow', ms: 5000 });
 });
 
 document.getElementById('dust').addEventListener('click', () => {
@@ -308,7 +308,7 @@ document.getElementById('dust').addEventListener('click', () => {
     d.userData.to = NOSTRIL.clone().add(v(rand(-0.08, 0.08), rand(0, 0.15), rand(-0.25, 0)));
     d.userData.delay = i * 0.08;
   });
-  cello.say('Dusty! Watch your nose.', { ms: 2500, important: false });
+  elix.say('Dusty! Watch your nose.', { ms: 2500, important: false });
 });
 
 bindToggle('smoke', (on) => {
@@ -316,16 +316,16 @@ bindToggle('smoke', (on) => {
   smoke.visible = on;
   if (on && !state.mask) {
     levelCard.textContent = 'Smoky air has tiny bits that can hurt your lungs and make breathing hard.';
-    cello.say('Cough! Smoky air isn’t good for lungs. What could help?', { ms: 4500 });
+    elix.say('Cough! Smoky air isn’t good for lungs. What could help?', { ms: 4500 });
   } else if (!on) {
-    cello.say('Fresh air again. Lungs clean themselves, slowly.', { ms: 3500, important: false });
+    elix.say('Fresh air again. Lungs clean themselves, slowly.', { ms: 3500, important: false });
   }
 });
 
 bindToggle('mask', (on) => {
   state.mask = on;
   mask.visible = on;
-  cello.say(on ? 'A good mask catches lots of the tiny smoke bits.' : 'Mask off.', { ms: 3500, important: false });
+  elix.say(on ? 'A good mask catches lots of the tiny smoke bits.' : 'Mask off.', { ms: 3500, important: false });
 });
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -379,7 +379,7 @@ stage.onFrame((dt) => {
       if (trip.step === TRIP.length - 1) {
         state.trip = null;
         tripBall.visible = false;
-        if (complete('breath')) cello.say('All the way in! Nose, voice box, windpipe, bronchi, smaller tubes, and air sacs.', { mood: 'wow', ms: 6000 });
+        if (complete('breath')) elix.say('All the way in! Nose, voice box, windpipe, bronchi, smaller tubes, and air sacs.', { mood: 'wow', ms: 6000 });
       } else {
         trip.step += 1;
         trip.t = 0;
@@ -399,7 +399,7 @@ stage.onFrame((dt) => {
     });
     if (age > 2 && complete('dust')) {
       levelCard.textContent = 'Nose hairs and sticky mucus trap dust, so it doesn’t reach your lungs.';
-      cello.say('Caught! Nose hairs and sticky mucus trap the dust. Achoo!', { mood: 'wow', ms: 5000 });
+      elix.say('Caught! Nose hairs and sticky mucus trap the dust. Achoo!', { mood: 'wow', ms: 5000 });
     }
   }
 
@@ -420,7 +420,7 @@ stage.onFrame((dt) => {
     state.maskTime += dt;
     if (state.maskTime > 2.5 && complete('mask')) {
       levelCard.textContent = 'Masks, fewer fires and fumes, and more trees all help keep air clean.';
-      cello.say('Much better! The mask catches the smoke before it gets in.', { mood: 'wow', ms: 5000 });
+      elix.say('Much better! The mask catches the smoke before it gets in.', { mood: 'wow', ms: 5000 });
     }
   }
 });

@@ -40,11 +40,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 7 parts! You can measure any wave now.',
   onPart: (key) => {
     if (key === 'wavelength' && stage.isPaused() && explorer.complete('pause')) {
-      explorer.cello.say('Frozen! From this crest to the next one: that’s one wavelength.', { mood: 'wow', ms: 5000 });
+      explorer.elix.say('Frozen! From this crest to the next one: that’s one wavelength.', { mood: 'wow', ms: 5000 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -162,15 +162,15 @@ function showReadout() {
 bindSlider('amp', (value) => `${(value * 0.1).toFixed(1)} m`, (value) => {
   state.amp = value * 0.1;
   showReadout();
-  if (value >= 10 && complete('tall')) cello.say('Huge waves! A big amplitude means lots of energy. Look at the boat rock!', { mood: 'wow', ms: 5000 });
-  if (value <= 1 && complete('calm')) cello.say('Calm sea. A tiny amplitude carries only a little energy.', { mood: 'wow', ms: 4500 });
+  if (value >= 10 && complete('tall')) elix.say('Huge waves! A big amplitude means lots of energy. Look at the boat rock!', { mood: 'wow', ms: 5000 });
+  if (value <= 1 && complete('calm')) elix.say('Calm sea. A tiny amplitude carries only a little energy.', { mood: 'wow', ms: 4500 });
 });
 
 bindSlider('freq', (value) => `${value * 0.25} Hz`, (value) => {
   state.freq = value * 0.25;
   showReadout();
   if (value >= 6 && complete('fast')) {
-    cello.say('More waves each second, so each wave is shorter! High frequency means a short wavelength.', { mood: 'wow', ms: 6000 });
+    elix.say('More waves each second, so each wave is shorter! High frequency means a short wavelength.', { mood: 'wow', ms: 6000 });
   }
 });
 
@@ -184,7 +184,7 @@ document.getElementById('castle').addEventListener('click', () => {
   state.castle = 0;
   castle.rotation.set(0, 0, 0);
   castle.scale.setScalar(1);
-  cello.say(state.amp >= 0.8 ? 'A sandcastle! Uh oh, the waves are big today…' : 'A sandcastle! Can the waves reach it? Try a big amplitude.', { ms: 4000 });
+  elix.say(state.amp >= 0.8 ? 'A sandcastle! Uh oh, the waves are big today…' : 'A sandcastle! Can the waves reach it? Try a big amplitude.', { ms: 4000 });
 });
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -248,7 +248,7 @@ stage.onFrame((dt) => {
     castle.rotation.z = -state.castle * 0.5;
     if (state.castle >= 1) {
       castle.visible = false;
-      if (complete('castle')) cello.say('Splash! Big waves carry lots of energy, enough to wash a sandcastle away!', { mood: 'wow', ms: 5500 });
+      if (complete('castle')) elix.say('Splash! Big waves carry lots of energy, enough to wash a sandcastle away!', { mood: 'wow', ms: 5500 });
     }
   }
 });

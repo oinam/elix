@@ -41,7 +41,7 @@ const explorer = createExplorer({
   greeting: 'Sound can bounce, like a ball off a wall! Let’s help a bat find dinner.',
   allPartsLine: 'All 8 parts! You know how echoes help us find things.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -250,7 +250,7 @@ function setView(key) {
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 4000, important: false });
 }));
 
 bindSlider('move', (value) => `${value} km`, (value) => {
@@ -312,7 +312,7 @@ stage.onFrame((dt) => {
         batOut.visible = false;
         batBack.visible = false;
         levelCard.textContent = 'The echo came back! The bat heard how long it took, so it knows where the moth is.';
-        if (complete('squeak')) cello.say('The squeak bounced off the moth and came back. Now the bat knows where it is!', { mood: 'wow', ms: 5000 });
+        if (complete('squeak')) elix.say('The squeak bounced off the moth and came back. Now the bat knows where it is!', { mood: 'wow', ms: 5000 });
         state.chase = { t: 0, to: moth.position.clone() };
       }
     }
@@ -323,7 +323,7 @@ stage.onFrame((dt) => {
     bat.position.lerpVectors(BAT_HOME, state.chase.to, k);
     if (k >= 1) {
       moth.visible = false;
-      if (complete('catch')) cello.say('Gotcha! The bat found its dinner in the dark, just by listening.', { mood: 'wow', ms: 5000 });
+      if (complete('catch')) elix.say('Gotcha! The bat found its dinner in the dark, just by listening.', { mood: 'wow', ms: 5000 });
       setTimeout(() => {
         moth.visible = true;
         state.moth = v(1 + Math.random() * 3, Math.random() * 1.6 - 0.4, 0);
@@ -354,8 +354,8 @@ stage.onFrame((dt) => {
       dot.position.set(so.x, -so.depth + 0.12, 0.9);
       mapDots.add(dot);
       state.mapped.add(Math.round(so.x * 10));
-      if (complete('ping')) cello.say(`The echo took ${seconds.toFixed(1)} seconds. Half for the way down, times the speed of sound in water: about ${meters.toLocaleString()} meters deep!`, { mood: 'wow', ms: 7000 });
-      if (state.mapped.size >= 5 && complete('map')) cello.say('Five spots mapped! That’s how people drew maps of the sea floor, ping by ping.', { mood: 'wow', ms: 5500 });
+      if (complete('ping')) elix.say(`The echo took ${seconds.toFixed(1)} seconds. Half for the way down, times the speed of sound in water: about ${meters.toLocaleString()} meters deep!`, { mood: 'wow', ms: 7000 });
+      if (state.mapped.size >= 5 && complete('map')) elix.say('Five spots mapped! That’s how people drew maps of the sea floor, ping by ping.', { mood: 'wow', ms: 5500 });
     }
   }
 
@@ -374,7 +374,7 @@ stage.onFrame((dt) => {
     if (sc.t > 2.5) {
       state.scan = null;
       levelCard.textContent = 'The echoes made a picture of the baby. Ultrasound is too high for us to hear!';
-      if (complete('scan')) cello.say('Hello, baby! The echoes bounced off the baby and made a picture. No cuts, no ouch.', { mood: 'wow', ms: 5500 });
+      if (complete('scan')) elix.say('Hello, baby! The echoes bounced off the baby and made a picture. No cuts, no ouch.', { mood: 'wow', ms: 5500 });
     }
   }
   babyMat.opacity = state.babyShown * 0.9;

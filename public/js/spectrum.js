@@ -51,7 +51,7 @@ const explorer = createExplorer({
   greeting: 'Light is part of a big family of waves! Slide to meet them all.',
   allPartsLine: 'All 8 parts! You know the whole light family.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -257,7 +257,7 @@ bindSlider('band', (value) => BANDS[value].name, (value) => {
       xray: 'X-rays go right through skin, but bones stop them. That’s how doctors see your bones.',
       gamma: 'Gamma rays: the shortest waves, with the most energy of all. Careful!',
     };
-    cello.say(lines[b.key], { mood: 'wow', ms: 5000 });
+    elix.say(lines[b.key], { mood: 'wow', ms: 5000 });
   }
 });
 
@@ -283,7 +283,7 @@ alikeEl.replaceChildren(...ANSWERS.map((a) => {
   b.addEventListener('click', () => {
     if (a.right) {
       alikeAnswer.textContent = 'Yes! They’re both electromagnetic waves. They carry energy, need nothing to travel through, and go at the same speed. Only their wavelengths are different.';
-      if (complete('alike')) cello.say('Right! Microwaves and sunlight are cousins in the same wave family.', { mood: 'wow', ms: 5000 });
+      if (complete('alike')) elix.say('Right! Microwaves and sunlight are cousins in the same wave family.', { mood: 'wow', ms: 5000 });
     } else {
       alikeAnswer.textContent = a.why;
     }
@@ -329,7 +329,7 @@ stage.onFrame((dt) => {
     if (k2 >= 1) {
       state.trip = null;
       levelCard.textContent = 'Sunlight takes about 8 minutes and 20 seconds to reach Earth, across empty space!';
-      if (complete('sun')) cello.say('About 8 minutes! The light hitting you right now left the Sun 8 minutes ago.', { mood: 'wow', ms: 5500 });
+      if (complete('sun')) elix.say('About 8 minutes! The light hitting you right now left the Sun 8 minutes ago.', { mood: 'wow', ms: 5500 });
       setTimeout(() => { trip.visible = false; }, 2500);
     }
   }

@@ -1,4 +1,4 @@
-// Makes Cello’s voice clips with ElevenLabs, ahead of time, so the site never
+// Makes Elix’s voice clips with ElevenLabs, ahead of time, so the site never
 // calls ElevenLabs and the key never leaves this machine.
 //
 //   mise run voice           # no key yet: a dry run (how many lines, how many characters)
@@ -8,7 +8,7 @@
 //
 // It reads every sentence-like string in public/js/*.js (the home, menu, and
 // 404 pages keep their lines inline and stay quiet) and keeps one clip per
-// line in public/audio/<key>.mp3: a whole Cello line, or a whole tap-to-learn
+// line in public/audio/<key>.mp3: a whole Elix line, or a whole tap-to-learn
 // card (its name, then its text). A template line gets a clip for each run of
 // whole sentences between its ${…} parts. Clips that no line uses any more
 // are removed. public/audio/manifest.json lists the
@@ -33,9 +33,9 @@ const KEY = process.env.ELEVENLABS_API_KEY;
 const MODEL = process.env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
 const args = new Set(process.argv.slice(2));
 
-// How a word should sound, where the spelling misleads: Cello is a cell, so
-// “sell-o”, not the instrument.
-const SAY_AS = [[/\bCello\b/g, 'Sello'], [/\bCello’s\b/g, 'Sello’s']];
+// How a word should sound, where the spelling misleads: [[/word/g, 'spoken']].
+// Empty for now: “Elix” reads as written.
+const SAY_AS = [];
 
 // ---------- Collect the lines ----------
 
@@ -135,7 +135,7 @@ async function collect() {
     for (let i = 0; i < found.length; i++) {
       const { text, isName } = found[i];
       const next = found[i + 1];
-      if (/\bgl_\w+|#(include|if|endif)\b/.test(text)) continue; // shader code, not something Cello says
+      if (/\bgl_\w+|#(include|if|endif)\b/.test(text)) continue; // shader code, not something Elix says
       // A part, { name, text }: its card is read as one clip, the way
       // js/explorer.js says it.
       if (isName && next?.isText && !text.includes('\0') && !next.text.includes('\0')) {

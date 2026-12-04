@@ -42,11 +42,11 @@ const explorer = createExplorer({
   allPartsLine: 'All 8 parts! You know where colors come from.',
   onPart: (key) => {
     if (key === 'rainbow' && explorer.complete('rainbow')) {
-      explorer.cello.say('Red, orange, yellow, green, blue, indigo, violet! All hiding inside white light.', { mood: 'wow', ms: 5500 });
+      explorer.elix.say('Red, orange, yellow, green, blue, indigo, violet! All hiding inside white light.', { mood: 'wow', ms: 5500 });
     }
   },
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 const RAINBOW = [0xff2a2a, 0xff8a1a, 0xffe03a, 0x3ad040, 0x3a7aff, 0x4b2ab8, 0x9b3ae8];
@@ -220,7 +220,7 @@ function setView(key) {
 
 document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => {
   setView(b.dataset.view);
-  cello.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
+  elix.say(VIEWS[b.dataset.view].line, { ms: 3500, important: false });
 }));
 
 document.getElementById('second').addEventListener('click', (e) => {
@@ -231,7 +231,7 @@ document.getElementById('second').addEventListener('click', (e) => {
   spots.visible = !on;
   if (!on) return;
   levelCard.textContent = 'The second prism bends the colors back together, and they make white again!';
-  if (complete('rejoin')) cello.say('White again! Put all the colors back together, and you get white light.', { mood: 'wow', ms: 5000 });
+  if (complete('rejoin')) elix.say('White again! Put all the colors back together, and you get white light.', { mood: 'wow', ms: 5000 });
 });
 
 const FRUIT_LINES = {
@@ -245,9 +245,9 @@ document.querySelectorAll('[data-light]').forEach((b) => b.addEventListener('cli
   setLight(key);
   levelCard.textContent = FRUIT_LINES[key];
   if ((key === 'green' || key === 'blue') && complete('dark')) {
-    cello.say('The apple looks black! It can only reflect red, and there’s no red light to reflect.', { mood: 'wow', ms: 6000 });
+    elix.say('The apple looks black! It can only reflect red, and there’s no red light to reflect.', { mood: 'wow', ms: 6000 });
   } else {
-    cello.say(FRUIT_LINES[key], { ms: 4500, important: false });
+    elix.say(FRUIT_LINES[key], { ms: 4500, important: false });
   }
 }));
 
@@ -259,10 +259,10 @@ function showLamps() {
   document.querySelectorAll('[data-lamp]').forEach((b) => b.setAttribute('aria-pressed', String(lampOn[b.dataset.lamp])));
   if (lampOn.red && lampOn.green && lampOn.blue) {
     levelCard.textContent = 'All three overlap in the middle: white!';
-    if (complete('white')) cello.say('Red, green, and blue light together make white! Your TV screen uses this trick.', { mood: 'wow', ms: 5500 });
+    if (complete('white')) elix.say('Red, green, and blue light together make white! Your TV screen uses this trick.', { mood: 'wow', ms: 5500 });
   } else if (lampOn.red && lampOn.green) {
     levelCard.textContent = 'Red + green light = yellow. Surprise!';
-    if (complete('yellow')) cello.say('Red and green light make yellow! Light mixes differently from paint.', { mood: 'wow', ms: 5000 });
+    if (complete('yellow')) elix.say('Red and green light make yellow! Light mixes differently from paint.', { mood: 'wow', ms: 5000 });
   } else if (lampOn.green && lampOn.blue) {
     levelCard.textContent = 'Green + blue light = cyan, a bright sky blue.';
   } else if (lampOn.red && lampOn.blue) {

@@ -47,7 +47,7 @@ const explorer = createExplorer({
   greeting: 'Every sound starts with a wiggle. Pluck the string and listen!',
   allPartsLine: 'All 6 parts! You know how sound gets to your ears.',
 });
-const { addLabel, tagPart, complete, cello } = explorer;
+const { addLabel, tagPart, complete, elix } = explorer;
 
 // ---------- Materials ----------
 
@@ -230,12 +230,12 @@ const freq = () => PITCHES[state.pitch - 1];
 
 bindSlider('pitch', (value) => `${PITCHES[value - 1]} Hz`, (value) => {
   state.pitch = value;
-  if (value >= 8 && complete('high')) cello.say('Eek, so high! The string vibrates super fast, so the air waves are close together.', { mood: 'wow', ms: 5500 });
+  if (value >= 8 && complete('high')) elix.say('Eek, so high! The string vibrates super fast, so the air waves are close together.', { mood: 'wow', ms: 5500 });
 });
 
 bindSlider('loud', (value) => (value <= 3 ? 'quiet' : value >= 9 ? 'LOUD!' : 'medium'), (value) => {
   state.loud = value;
-  if (value >= 10 && complete('loud')) cello.say('Loud! A bigger vibration makes a bigger squeeze in the air. That’s a bigger amplitude.', { mood: 'wow', ms: 5500 });
+  if (value >= 10 && complete('loud')) elix.say('Loud! A bigger vibration makes a bigger squeeze in the air. That’s a bigger amplitude.', { mood: 'wow', ms: 5500 });
 });
 
 function showSpeed() {
@@ -252,15 +252,15 @@ document.querySelectorAll('[data-medium]').forEach((b) => b.addEventListener('cl
   state.wave = null;
   showSpeed();
   levelCard.textContent = m.line;
-  cello.say(m.line, { ms: 4500, important: false });
+  elix.say(m.line, { ms: 4500, important: false });
 }));
 
 document.getElementById('pluck').addEventListener('click', () => {
   state.wave = { t0: state.time, strength: state.loud / 10 };
   state.heard = false;
   if (state.medium === 'space') {
-    if (complete('space')) cello.say('The string wiggles, but there’s no air to carry the sound. In space, nobody can hear it!', { mood: 'wow', ms: 6000 });
-    else cello.say('Silence! No air, no sound.', { ms: 2500, important: false });
+    if (complete('space')) elix.say('The string wiggles, but there’s no air to carry the sound. In space, nobody can hear it!', { mood: 'wow', ms: 6000 });
+    else elix.say('Silence! No air, no sound.', { ms: 2500, important: false });
     levelCard.textContent = 'The string vibrates, but there’s nothing around it to pass the wiggle along.';
     return;
   }
@@ -274,7 +274,7 @@ document.getElementById('storm').addEventListener('click', () => {
   const seconds = 3 + Math.floor(Math.random() * 4) * 3; // 3, 6, 9, or 12 seconds: 1 to 4 km
   state.storm = { flash: 0.35, wait: seconds, t: 0, sky: scene.background.clone() };
   levelCard.textContent = 'Flash! Count the seconds until you hear the thunder…';
-  cello.say('Flash! Count with me…', { ms: 2500 });
+  elix.say('Flash! Count with me…', { ms: 2500 });
 });
 
 document.getElementById('reset').addEventListener('click', () => {
@@ -343,10 +343,10 @@ stage.onFrame((dt) => {
     state.heard = true;
     if (complete('pluck')) {
       levelCard.textContent = 'The air bunched up and spread out, passing the wiggle all the way to the ear.';
-      cello.say('You heard it! The air passed the wiggle along, bit by bit, all the way to the ear.', { mood: 'wow', ms: 5500 });
+      elix.say('You heard it! The air passed the wiggle along, bit by bit, all the way to the ear.', { mood: 'wow', ms: 5500 });
     }
     if (state.medium === 'steel' && complete('steel')) {
-      cello.say('Zoom! Sound goes much faster through steel than through air.', { mood: 'wow', ms: 4500 });
+      elix.say('Zoom! Sound goes much faster through steel than through air.', { mood: 'wow', ms: 4500 });
     }
   }
 
@@ -365,8 +365,8 @@ stage.onFrame((dt) => {
       playThunder();
       const km = storm.wait / 3;
       levelCard.textContent = `Boom! ${storm.wait} seconds. Sound goes about 1 km in 3 seconds, so the storm is about ${km} km away.`;
-      if (complete('storm')) cello.say(`Rumble! ${storm.wait} seconds, divided by 3, makes about ${km} kilometers away. Light got here first!`, { mood: 'wow', ms: 7000 });
-      else cello.say(`About ${km} kilometers away!`, { ms: 3500, important: false });
+      if (complete('storm')) elix.say(`Rumble! ${storm.wait} seconds, divided by 3, makes about ${km} kilometers away. Light got here first!`, { mood: 'wow', ms: 7000 });
+      else elix.say(`About ${km} kilometers away!`, { ms: 3500, important: false });
       state.storm = null;
     }
   }

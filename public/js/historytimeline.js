@@ -42,7 +42,7 @@ const lesson = createLesson({
   allPartsLine: 'You know all the time words!',
   doneLine: 'Every star! You’re a real time traveler! ⏳',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 const rules = { order: true };
 let paused = false;
@@ -82,9 +82,9 @@ bindSlider('year', yearText, (v) => {
   else note = `${v} CE: now the numbers grow as time moves on, like today.`;
   $('year-note').textContent = note;
   if (slid === true && v >= -500 && v < 0 && complete('slide')) {
-    cello.say('2000, 1500, 1000, 500… In BCE, the numbers shrink as time goes on. It’s a countdown to 1 CE!', { mood: 'wow', ms: 6000 });
+    elix.say('2000, 1500, 1000, 500… In BCE, the numbers shrink as time goes on. It’s a countdown to 1 CE!', { mood: 'wow', ms: 6000 });
   }
-  if (v >= 0 && complete('zero')) cello.say('You crossed into CE! From here on, the years count up.', { ms: 4500 });
+  if (v >= 0 && complete('zero')) elix.say('You crossed into CE! From here on, the years count up.', { ms: 4500 });
   lastYear = v;
 });
 slid = false;
@@ -144,7 +144,7 @@ createDrag({
     const clash = up && before(e, up) ? up : down;
     const when = (x) => x.when.split(';')[0];
     const name = e.short[0].toUpperCase() + e.short.slice(1);
-    cello.say(clash === up
+    elix.say(clash === up
       ? `${name} (${when(e)}) came before ${clash.short} (${when(clash)}). It goes higher up!`
       : `${name} (${when(e)}) came after ${clash.short} (${when(clash)}). It goes lower down!`, { mood: 'wow', ms: 6500 });
     complete('wrong');
@@ -156,14 +156,14 @@ createDrag({
     const sorted = draw();
     if (!sorted) {
       complete('norule');
-      cello.say('Uh-oh! Now the story is mixed up. A timeline only makes sense in order.', { mood: 'wow', ms: 5000 });
+      elix.say('Uh-oh! Now the story is mixed up. A timeline only makes sense in order.', { mood: 'wow', ms: 5000 });
       return;
     }
-    if (complete('first')) cello.say('On the timeline! Older things go above, newer things below.', { ms: 4500 });
+    if (complete('first')) elix.say('On the timeline! Older things go above, newer things below.', { ms: 4500 });
     else if (placed.length === EVENTS.length) {
       complete('all');
-      cello.say('All 8, in order! About 1,600 years of history, from the Indus cities to Ashoka.', { mood: 'wow', ms: 6000 });
-    } else cello.say(`${placed.length} of 8!`, { important: false });
+      elix.say('All 8, in order! About 1,600 years of history, from the Indus cities to Ashoka.', { mood: 'wow', ms: 6000 });
+    } else elix.say(`${placed.length} of 8!`, { important: false });
   },
 });
 
@@ -183,7 +183,7 @@ $('list').addEventListener('click', (e) => {
   $('gap').textContent = years === 0
     ? `${a.short[0].toUpperCase()}${a.short.slice(1)} and ${b.short} were at about the same time.`
     : `From about ${a.key} BCE to about ${b.key} BCE: ${a.key} − ${b.key} = about ${years.toLocaleString('en-IN')} years.`;
-  if (years > 0 && complete('between')) cello.say('In BCE, take the smaller number from the bigger one. That’s how many years apart they are!', { ms: 6000 });
+  if (years > 0 && complete('between')) elix.say('In BCE, take the smaller number from the bigger one. That’s how many years apart they are!', { ms: 6000 });
 });
 
 // ---------- The rest of the panel ----------
@@ -193,7 +193,7 @@ bindToggle('rule-order', (on) => {
   $('rule-text').textContent = on
     ? 'A spot takes an event only if it fits: older things above it, newer things below it.'
     : 'No rule now: any spot takes any event.';
-  cello.say(on
+  elix.say(on
     ? 'The order rule is back. Events must fit between older and newer ones.'
     : 'No order rule now. Drop an event anywhere, and see what happens to the story.', { mood: on ? 'happy' : 'wow', ms: 4500 });
 });
@@ -212,7 +212,7 @@ function newTimeline() {
 
 $('reset').addEventListener('click', () => {
   newTimeline();
-  cello.say('An empty timeline. Let’s put history back in order!', { important: false });
+  elix.say('An empty timeline. Let’s put history back in order!', { important: false });
 });
 
 drawTicks();

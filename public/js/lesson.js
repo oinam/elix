@@ -1,6 +1,6 @@
 // The 2D twin of js/explorer.js, for pages drawn in HTML and SVG instead of
-// Three.js (Social Science): Cello, the self-ticking "Try this!" stars,
-// tap-to-learn parts, the info card, and Ask Cello.
+// Three.js (Social Science): Elix, the self-ticking "Try this!" stars,
+// tap-to-learn parts, the info card, and Ask Elix.
 //
 // Parts are elements in the stage with data-part="<key>". The page lists its
 // challenges in HTML as <li data-challenge="id">. A challenge called "parts"
@@ -21,7 +21,7 @@ export function createLesson({
   const partCount = Object.keys(parts).length;
   const challenges = [...document.querySelectorAll('[data-challenge]')].map((li) => li.dataset.challenge);
   let progress = loadProgress(topic);
-  const cello = createMascot(document.getElementById('mascot'), { voice: true });
+  const elix = createMascot(document.getElementById('mascot'), { voice: true });
 
   // ---------- Tap to learn ----------
 
@@ -33,7 +33,7 @@ export function createLesson({
     infoEl.hidden = false;
     onPartFound(key);
     document.getElementById('info-found').textContent = `⭐ ${progress.parts.length} of ${partCount} parts found`;
-    // Last, so the card is what Cello reads, not the “You found…” line.
+    // Last, so the card is what Elix reads, not the “You found…” line.
     speak(`${parts[key].name}. ${parts[key].text}`);
   }
 
@@ -74,7 +74,7 @@ export function createLesson({
     renderProgress();
     if (progress.done.length === challenges.length) {
       celebrate(stageEl, 90);
-      setTimeout(() => cello.say(doneLine, { ms: 7000 }), 1200);
+      setTimeout(() => elix.say(doneLine, { ms: 7000 }), 1200);
     } else {
       celebrate(stageEl, 24);
     }
@@ -87,9 +87,9 @@ export function createLesson({
     saveProgress(topic, progress);
     renderProgress();
     if (progress.parts.length === partCount && complete('parts')) {
-      cello.say(allPartsLine, { mood: 'wow', ms: 5000 });
+      elix.say(allPartsLine, { mood: 'wow', ms: 5000 });
     } else {
-      cello.say(`You found the ${parts[key].name.toLowerCase()}!`, { ms: 2500 });
+      elix.say(`You found the ${parts[key].name.toLowerCase()}!`, { ms: 2500 });
     }
   }
 
@@ -97,17 +97,17 @@ export function createLesson({
     clearProgress(topic);
     progress = loadProgress(topic);
     renderProgress();
-    cello.say('Fresh start! Let’s try it all again.');
+    elix.say('Fresh start! Let’s try it all again.');
   });
 
   renderProgress();
-  addAsk({ cello, parts });
+  addAsk({ elix, parts });
   stageEl.classList.add('ready'); // no 3D to wait for
   setTimeout(() => {
     // “Welcome back” is just shown, not said.
     const back = progress.done.length > 0;
-    cello.say(back ? 'Welcome back! Can you get every star?' : greeting, { ms: 6000, aloud: !back });
+    elix.say(back ? 'Welcome back! Can you get every star?' : greeting, { ms: 6000, aloud: !back });
   }, 600);
 
-  return { complete, learn: showInfo, cello };
+  return { complete, learn: showInfo, elix };
 }

@@ -74,7 +74,7 @@ const lesson = createLesson({
   allPartsLine: 'You know all six words. You’re a real civic-minded citizen!',
   doneLine: 'Every star! Green Park is lucky to have you! 🛝',
 });
-const { cello, complete } = lesson;
+const { elix, complete } = lesson;
 
 const byId = Object.fromEntries(PROBLEMS.map((p) => [p.id, p]));
 let state; // id → { stage: 'hidden' | 'spotted' | 'sorted' | 'fixed', worse }
@@ -139,11 +139,11 @@ mapEl.addEventListener('click', (e) => {
     spotted.push(p.id);
     draw();
     if (spotted.length === PROBLEMS.length && complete('spot')) {
-      cello.say('Your list is done: eight things that need attention. Now let’s fix them!', { mood: 'wow', ms: 5000 });
+      elix.say('Your list is done: eight things that need attention. Now let’s fix them!', { mood: 'wow', ms: 5000 });
     } else if (p.owner === 'person') {
-      cello.say('That’s not property, it’s a person! Good neighbors help. Who could help her?', { ms: 5000 });
+      elix.say('That’s not property, it’s a person! Good neighbors help. Who could help her?', { ms: 5000 });
     } else {
-      cello.say(`Found one! ${p.problem} Is it public or private property?`, { ms: 4500 });
+      elix.say(`Found one! ${p.problem} Is it public or private property?`, { ms: 4500 });
     }
     return;
   }
@@ -152,7 +152,7 @@ mapEl.addEventListener('click', (e) => {
     const id = sort.closest('[data-spot]').dataset.spot;
     const p = byId[id];
     if (sort.dataset.sort !== p.owner) {
-      cello.say(p.owner === 'private'
+      elix.say(p.owner === 'private'
         ? 'Look again: the gate is part of the Bose family’s house. It belongs to them.'
         : 'Hmm, no one family owns this. Everyone uses it.', { ms: 4500 });
       return;
@@ -161,9 +161,9 @@ mapEl.addEventListener('click', (e) => {
     draw();
     if (p.owner === 'private') {
       complete('private');
-      cello.say('Yes! Their gate is private property. It belongs to the Bose family.', { ms: 4500 });
+      elix.say('Yes! Their gate is private property. It belongs to the Bose family.', { ms: 4500 });
     } else {
-      cello.say('Right, it’s public property. It belongs to all of us! Now, who can fix it?', { ms: 4500 });
+      elix.say('Right, it’s public property. It belongs to all of us! Now, who can fix it?', { ms: 4500 });
     }
   }
 });
@@ -186,7 +186,7 @@ const drag = createDrag({
     else if (stage === 'spotted') line = 'First decide: is it public or private property?';
     else if (notMyJob) line = SHRUGS[helper];
     else line = p.no[helper];
-    cello.say(line, { ms: 5000 });
+    elix.say(line, { ms: 5000 });
   },
   onDrop: (piece, spot) => {
     const p = byId[spot.dataset.spot];
@@ -196,10 +196,10 @@ const drag = createDrag({
     if (helper === 'kids') complete('kids');
     if (helper === 'city') complete('city');
     if (PROBLEMS.every((q) => state[q.id].stage === 'fixed') && complete('all')) {
-      cello.say('Everything in Green Park is fixed! When everyone does their part, the whole colony shines.', { mood: 'wow', ms: 6000 });
+      elix.say('Everything in Green Park is fixed! When everyone does their part, the whole colony shines.', { mood: 'wow', ms: 6000 });
       return;
     }
-    cello.say(`${p.fixed} Thanks to ${HELPERS[helper]}.`, { ms: 4500 });
+    elix.say(`${p.fixed} Thanks to ${HELPERS[helper]}.`, { ms: 4500 });
   },
 });
 
@@ -221,7 +221,7 @@ setInterval(() => {
   }
   if (changed) draw(changed);
   if (mess() - messAtStart >= 5 && complete('notmyjob')) {
-    cello.say('Look at it pile up! When everyone waits for someone else, nothing gets fixed.', { mood: 'wow', ms: 6000 });
+    elix.say('Look at it pile up! When everyone waits for someone else, nothing gets fixed.', { mood: 'wow', ms: 6000 });
   }
 }, 2000);
 
@@ -230,7 +230,7 @@ bindToggle('notmyjob', (on) => {
   messAtStart = mess();
   drag.cancel();
   draw();
-  cello.say(on
+  elix.say(on
     ? 'Now everyone says, “It’s not my job.” Wait and watch Green Park…'
     : 'Everyone does their part again. Let’s fix things up!', { mood: on ? 'wow' : 'happy', ms: 4500 });
 });
@@ -253,7 +253,7 @@ function newWalk() {
 
 $('reset').addEventListener('click', () => {
   newWalk();
-  cello.say('A fresh walk around Green Park. What needs fixing?', { important: false });
+  elix.say('A fresh walk around Green Park. What needs fixing?', { important: false });
 });
 
 newWalk();
