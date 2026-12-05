@@ -57,7 +57,7 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 
 ## How it would be built
 
-- Pages in `public/10/mathematics/`: `index.html` (the chapters), `chapter-8.html` (its lessons, “Play now” or “Coming next”), and `topics/<name>.html`. The Singapore book is in chapters, not units, so the menu follows it.
+- Pages in `public/10/mathematics/`: `index.html` (the themes), `measurement.html` (its lessons, “Play now” or “Coming next”), and `topics/<name>.html`. The menu groups by theme, so later chapters on the same idea join the same page; each theme page names the book’s chapter too (“Volume of Cubes and Cuboids, Chapter 8 in your book”), so she can match it to her class.
 - One shared module, `js/cubes.js`: a snapping grid of unit cubes (add, remove, move, count, outline), used by all three pages. Views and the isometric drawing read from it.
 - Topic ids unique across books: `cubebuilder`, `cubeviews`, `cuboidvolume`, `liquidvolume`.
 - The bookshelf card on `10/index.html` goes from “Coming next” to “Open it!”.
@@ -73,9 +73,9 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 
 - 3D (Three.js) for this chapter (2026-12-05).
 - Pages 150 and 151 are scanned and merged into the chapter PDF (2026-12-05).
+- The menu groups by theme (Measurement), and names Chapter 8 beside it (2026-12-05).
 
 ## Open questions
 
 1. Lesson 4 (from book page 164): can it be scanned?
 2. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
-3. The menu: “Chapter 8” as the book calls it, or grouped by theme (Measurement) for when other chapters come?
