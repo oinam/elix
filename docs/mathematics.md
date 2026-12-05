@@ -2,7 +2,7 @@
 
 A proposal, not yet built (2026-12-05). It waits for a decision on the questions at the end.
 
-Her school teaches mathematics in the Singapore style. The first scan is `tmp/books/Mathematics - Chapter-8 Volume of Cubes and Cuboids.pdf` (book pages 147 to 163; pages 150 and 151, and all of Lesson 4, aren’t in the scan).
+Her school teaches mathematics in the Singapore style. The first scan is `tmp/books/Mathematics - Chapter-8 Volume of Cubes and Cuboids.pdf` (book pages 147 to 163, 18 pages with the cover; pages 150 and 151 were scanned later and merged in). Lesson 4 isn’t in the scan.
 
 ## The idea: two models, one page
 
@@ -31,12 +31,13 @@ Big Idea (the book’s): the volume of a cuboid is the product of its length, br
 
 - First, “which takes up more space?”: a watermelon or an orange, a balloon or a tennis ball, a jam jar or a shoe box. She drags each pair into a box; the one that’s full first had more volume.
 - Then a table of unit cubes. Tap a face to add a cube there, tap a cube to take it away. The counter says “6 cubes = 6 cubic units”.
-- Build the book’s Solids A to D from a picture, and the page checks it (any turn of the right shape counts).
+- Build the book’s Solids A to D from a picture, and the page checks it (any turn of the right shape counts). Then line them up from greatest to least volume (the book’s Try 2A): the shelf only accepts the right order.
 - **Same volume, new shape**: start with 6 cubes and only the move tool (no add, no remove). Every shape she makes says 6 cubic units. That’s the idea: volume is how many, not what shape.
 - Tap-to-learn on a cube: face (6, all squares), edge (12, all equal), corner (vertex, 8).
 
 ### 2. Dot paper and views (Lesson 2: Drawing Cubes and Cuboids)
 
+- **One cube on dots first**: the book starts Lesson 2 with a single unit cube on an isometric grid, then the three ways to draw 2 cubes side by side (stacked, left, right). A cuboid is a box-shaped solid with 6 faces.
 - **Isometric dot paper**, beside the 3D model. Build a cuboid and its drawing appears on the dots, edge for edge. Turn the model and see why the drawing uses only three directions.
 - **Draw it yourself**: connect dots to copy a cuboid. Lines only snap along the three cube directions (the rule in the page). It checks the shape, in any of the orientations the book shows.
 - **Top, front, and side views**: three “torches” shine on a solid she builds, and each throws its view onto a squared-paper screen. Move a cube and the views change.
