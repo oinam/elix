@@ -1,0 +1,76 @@
+# Mathematics (ELI10)
+
+A proposal, not yet built (2026-12-05). It waits for a decision on the questions at the end.
+
+Her school teaches mathematics in the Singapore style. The first scan is `tmp/books/Mathematics - Chapter-8 Volume of Cubes and Cuboids.pdf` (book pages 147 to 163; pages 150 and 151, and all of Lesson 4, aren’t in the scan).
+
+## The idea: two models, one page
+
+**Singapore Math** (see `references.md`) teaches every idea in three steps, in this order:
+
+1. **Concrete**: hold the real thing (unit cubes, newspaper sticks).
+2. **Pictorial**: draw it (isometric dots, top, front, and side views on squared paper).
+3. **Abstract**: write it (5 × 4 × 2 = 40 cm³).
+
+Its books say so in their shape: “Before you learn …”, “Learn”, a “Hands-On Activity” in pairs, “Try”, and one “Big Idea” per chapter. A child is asked to explain how she did it, not just give the answer.
+
+**DragDropMath** (see `references.md`) adds the other half: the rule lives in the page. You can only make moves the math allows, so the rule isn’t a sentence to memorize; it’s what the page lets you do.
+
+Together, for every math page:
+
+- **All three steps on one screen, tied together.** The 3D cubes (concrete), the drawing (pictorial), and the number sentence (abstract) sit side by side, and change together. Add a cube and the drawing grows a cube and the sum grows a term. She can start from any of the three.
+- **Only legal moves.** Cubes snap face to face, on the grid; a line on isometric dot paper only goes along the three directions a cube’s edges can; a layer only stacks on a full layer.
+- **The page asks “how did you know?”** After a right answer, Elix asks her to pick how she got there (counted them, counted a layer and multiplied, used the formula). No wrong choice; it’s the Singapore habit of explaining, made tappable.
+- **The same habits as the rest of the site**: Elix reacts, “Try this!” stars, “Fast facts”, tap-to-learn cards, Ask Elix, Pause and Reset view, 44px controls, 390px wide.
+
+## Chapter 8: Volume of Cubes and Cuboids
+
+Big Idea (the book’s): the volume of a cuboid is the product of its length, breadth, and height. Four pages, one per lesson, in the book’s order. These are 3D (Three.js): unit cubes are the whole chapter, and `createStage()` already does lights, shadows, labels, and orbit.
+
+### 1. Cube builder (Lesson 1: Volume of a Solid)
+
+- First, “which takes up more space?”: a watermelon or an orange, a balloon or a tennis ball, a jam jar or a shoe box. She drags each pair into a box; the one that’s full first had more volume.
+- Then a table of unit cubes. Tap a face to add a cube there, tap a cube to take it away. The counter says “6 cubes = 6 cubic units”.
+- Build the book’s Solids A to D from a picture, and the page checks it (any turn of the right shape counts).
+- **Same volume, new shape**: start with 6 cubes and only the move tool (no add, no remove). Every shape she makes says 6 cubic units. That’s the idea: volume is how many, not what shape.
+- Tap-to-learn on a cube: face (6, all squares), edge (12, all equal), corner (vertex, 8).
+
+### 2. Dot paper and views (Lesson 2: Drawing Cubes and Cuboids)
+
+- **Isometric dot paper**, beside the 3D model. Build a cuboid and its drawing appears on the dots, edge for edge. Turn the model and see why the drawing uses only three directions.
+- **Draw it yourself**: connect dots to copy a cuboid. Lines only snap along the three cube directions (the rule in the page). It checks the shape, in any of the orientations the book shows.
+- **Top, front, and side views**: three “torches” shine on a solid she builds, and each throws its view onto a squared-paper screen. Move a cube and the views change.
+- **The puzzle backwards**: given three views, build a solid that makes them. Any solid that matches counts, and Elix points out when two different solids give the same views (a view hides the cubes behind).
+- “Which view is this?” from the book’s Try 2B, as a tap-to-match on the three screens.
+
+### 3. Layer by layer (Lesson 3: Volume of a Cube and a Cuboid)
+
+- Sliders for length and breadth lay one layer of 1-cm cubes; the layer says “5 × 4 = 20 cubes”. The height slider stacks layers, and the sum grows: 20 × 2 = 5 × 4 × 2 = 40 cm³. The formula appears as what she’s been doing, not before it.
+- **Empty box**: a glass box with its sizes marked. How many cubes fit? She guesses, then pours them in to check.
+- **Cube numbers**: the book’s table (edges 1 to 5 cm) fills itself in as she builds each cube, then edge × edge × edge.
+- **How big is 1 m³?** A 1-meter cube made of newspaper sticks, next to a child her size. Then the 1-cm cubes that would fill it: 100 in a row, 10,000 in a layer, 1,000,000 in all. A wow moment, with a slider that fills it layer by layer.
+
+### 4. Volume of a liquid (Lesson 4)
+
+Not in the scan. From the chapter opener (pouring water into a glass box), it’s likely capacity: 1 liter = 1,000 cm³, 1 mL = 1 cm³. Waits for the pages.
+
+## How it would be built
+
+- Pages in `public/10/mathematics/`: `index.html` (the chapters), `chapter-8.html` (its lessons, “Play now” or “Coming next”), and `topics/<name>.html`. The Singapore book is in chapters, not units, so the menu follows it.
+- One shared module, `js/cubes.js`: a snapping grid of unit cubes (add, remove, move, count, outline), used by all three pages. Views and the isometric drawing read from it.
+- Topic ids unique across books: `cubebuilder`, `cubeviews`, `cuboidvolume`, `liquidvolume`.
+- The bookshelf card on `10/index.html` goes from “Coming next” to “Open it!”.
+
+## Keep it right
+
+- Units in American spelling on the page (meter, liter), with the symbols the book uses (cm³, m³). The book’s word “breadth” stays, since her class uses it.
+- A cube has 6 faces, 12 edges, and 8 corners (vertices); the book names only faces and edges.
+- Views show shape, not depth: different solids can give the same three views.
+- 1 m³ = 1,000,000 cm³ (not 100 or 1,000, the easy mistakes).
+
+## Open questions
+
+1. 3D for this chapter, as above? (2D SVG would be lighter, but cubes are the chapter.)
+2. Pages 150 and 151, and Lesson 4 (from page 164): can they be scanned?
+3. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
+4. The menu: “Chapter 8” as the book calls it, or grouped by theme (Measurement) for when other chapters come?
