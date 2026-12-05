@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dot paper and views · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="../../../js/preload.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../measurement.html" aria-label="Back to Measurement">←<span class="wide-only">&nbsp;Measurement</span></a>
+      <h1><span class="wide-only" aria-hidden="true">✏️ </span>Dot paper and views</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky has-counter cubebuilder-stage" id="stage">
+      <div class="hint" id="hint">Tap the board or a cube to add one · Drag to turn</div>
+      <div class="counter" id="volume" aria-live="polite"></div>
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Build and look</span></h2>
+        <div class="buttons">
+          <button class="btn press" data-tool="add" aria-pressed="true">🧊 Add</button>
+          <button class="btn press" data-tool="remove" aria-pressed="false">✋ Take away</button>
+          <button class="btn press" id="clear">🧹 Clear</button>
+          <button class="btn press" id="labels" aria-pressed="false">🏷️ Labels</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🎥 Reset view</button>
+        </div>
+        <p class="sub">Look from …</p>
+        <div class="buttons three">
+          <button class="btn press" data-look="top">⬇️ Top</button>
+          <button class="btn press" data-look="front">↗️ Front</button>
+          <button class="btn press" data-look="side">↖️ Side</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">On dot paper</span></h2>
+        <p class="sub">Your solid, drawn the book’s way.</p>
+        <div class="cubeviews-paper" id="paper"></div>
+        <p class="sub">On squared paper: its views</p>
+        <div class="cubeviews-views">
+          <figure><div id="view-top"></div><figcaption>Top</figcaption></figure>
+          <figure><div id="view-front"></div><figcaption>Front</figcaption></figure>
+          <figure><div id="view-side"></div><figcaption>Side</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--orange)">Draw it on dots</span></h2>
+        <p class="riddle" id="draw-task"></p>
+        <p class="sub">Tap a dot, then another, to draw a line.</p>
+        <svg class="cubeviews-sheet" id="sheet" role="img" aria-label="Isometric dot paper"></svg>
+        <div class="buttons">
+          <button class="btn press" id="draw-undo">↩️ Undo</button>
+          <button class="btn press" id="draw-clear">🧽 Rub out</button>
+          <button class="btn press" id="draw-show">👀 Show it</button>
+          <button class="btn press" id="draw-next">⏭️ Next shape</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--green)">Which view is it?</span> <span class="count" id="name-count"></span></h2>
+        <div class="buttons">
+          <button class="btn big press" id="name-start">🎲 Show me a solid</button>
+        </div>
+        <div class="cubeviews-name" id="name-grid"></div>
+        <div class="buttons three">
+          <button class="btn press" data-name="top">Top</button>
+          <button class="btn press" data-name="front">Front</button>
+          <button class="btn press" data-name="side">Side</button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Build it from its views</span></h2>
+        <div class="buttons">
+          <button class="btn big press" id="goal-start">🧩 New puzzle</button>
+        </div>
+        <div id="goal" hidden>
+          <p class="sub" id="goal-count"></p>
+          <div class="cubeviews-views">
+            <figure><div id="goal-top"></div><figcaption>Top</figcaption></figure>
+            <figure><div id="goal-front"></div><figcaption>Front</figcaption></figure>
+            <figure><div id="goal-side"></div><figcaption>Side</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="look">Look at a solid from the <b>top</b>, the <b>front</b>, and the <b>side</b>.</li>
+          <li data-challenge="cube">Build a <b>cube of 8</b> unit cubes. What do its three views look like?</li>
+          <li data-challenge="draw">Draw all <b>3 shapes</b> on dot paper.</li>
+          <li data-challenge="whichview">Name <b>6 views</b> in Which view is it?</li>
+          <li data-challenge="fromviews">Solve all <b>3 puzzles</b>: build a solid from its views.</li>
+          <li data-challenge="parts">Tap all <b>3 red arrows</b>. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--blue)">Fast facts</span></h2>
+        <ul class="facts">
+          <li><b>Isometric dot paper</b> lets you draw a solid on flat paper. Its lines go only three ways, like a cube’s edges.</li>
+          <li>A drawing shows <b>3 faces</b> of a cube: the top, the front, and the side. The other 3 are hidden behind.</li>
+          <li>A <b>view</b> is what you see from one direction: the <b>top</b>, the <b>front</b>, or the <b>side</b>.</li>
+          <li>Views are flat. They show the shape, but not how deep it goes, so a view can hide cubes.</li>
+          <li>A <b>cube</b> looks like a square from the top, the front, and the side.</li>
+          <li>Builders and engineers draw these views (they call them <b>plans</b> and <b>elevations</b>) to show how to make a building.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/cubeviews.js"></script>
+</body>
+</html>

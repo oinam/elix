@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layer by layer · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="../../../js/preload.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../measurement.html" aria-label="Back to Measurement">←<span class="wide-only">&nbsp;Measurement</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🍰 </span>Layer by layer</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky has-counter cubebuilder-stage" id="stage">
+      <div class="hint" id="hint">Tap a colored edge to learn its name · Drag to turn</div>
+      <div class="counter" id="volume" aria-live="polite"></div>
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Pick a scene</span></h2>
+        <div class="buttons three">
+          <button class="btn press" data-mode="build" aria-pressed="true">🍰 Build</button>
+          <button class="btn press" data-mode="box" aria-pressed="false">📦 Fill a box</button>
+          <button class="btn press" data-mode="meter" aria-pressed="false">📏 1 m³</button>
+        </div>
+        <div class="buttons" style="margin-top: 12px">
+          <button class="btn press" id="labels" aria-pressed="false">🏷️ Labels</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🎥 Reset view</button>
+        </div>
+      </section>
+
+      <section class="chunky" data-for="build">
+        <h2><span class="wavy" style="--wave: var(--purple)">Build a cuboid</span></h2>
+        <label class="control">
+          <span class="name">Length <output id="l-out"></output></span>
+          <input type="range" id="l" min="1" max="8" step="1" value="4">
+        </label>
+        <label class="control">
+          <span class="name">Breadth <output id="b-out"></output></span>
+          <input type="range" id="b" min="1" max="6" step="1" value="3">
+        </label>
+        <label class="control">
+          <span class="name">Height <output id="h-out"></output></span>
+          <input type="range" id="h" min="1" max="6" step="1" value="1">
+        </label>
+        <div class="cuboidvolume-sums">
+          <p id="sum-layer"></p>
+          <p id="sum-layers"></p>
+          <p class="cuboidvolume-total" id="sum-volume"></p>
+        </div>
+        <p class="cuboidvolume-rule">Volume of a cuboid = length × breadth × height</p>
+      </section>
+
+      <section class="chunky" data-for="build">
+        <h2><span class="wavy" style="--wave: var(--orange)">Cube numbers</span></h2>
+        <p class="sub">Make each slider the same, to build a cube. The table fills in.</p>
+        <table class="cuboidvolume-table">
+          <thead><tr><th>Edge</th><th>By counting</th><th>By multiplying</th></tr></thead>
+          <tbody>
+            <tr data-edge="1"><td>1 cm</td><td class="count">?</td><td class="times">?</td></tr>
+            <tr data-edge="2"><td>2 cm</td><td class="count">?</td><td class="times">?</td></tr>
+            <tr data-edge="3"><td>3 cm</td><td class="count">?</td><td class="times">?</td></tr>
+            <tr data-edge="4"><td>4 cm</td><td class="count">?</td><td class="times">?</td></tr>
+            <tr data-edge="5"><td>5 cm</td><td class="count">?</td><td class="times">?</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="chunky" data-for="box" hidden>
+        <h2><span class="wavy" style="--wave: var(--purple)">Fill the box</span></h2>
+        <p class="riddle" id="box-text"></p>
+        <label class="control">
+          <span class="name">My guess <output id="guess-out"></output></span>
+          <input type="range" id="guess" min="1" max="64" step="1" value="10">
+        </label>
+        <div class="buttons">
+          <button class="btn big press" id="pour">🫗 Pour in the cubes</button>
+          <button class="btn press" id="new-box">📦 Another box</button>
+        </div>
+      </section>
+
+      <section class="chunky" data-for="meter" hidden>
+        <h2><span class="wavy" style="--wave: var(--purple)">How big is 1 m³?</span></h2>
+        <p class="riddle" id="fill-text"></p>
+        <label class="control">
+          <span class="name">Fill it <output id="fill-out"></output></span>
+          <input type="range" id="fill" min="0" max="101" step="1" value="0">
+        </label>
+        <p class="sub">1 m = 100 cm, so 1 m³ = 100 × 100 × 100 cm³.</p>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--green)">Try it</span> <span class="count" id="quiz-count"></span></h2>
+        <p class="riddle" id="quiz-q"></p>
+        <div class="buttons three">
+          <button class="btn press" data-choice="0"></button>
+          <button class="btn press" data-choice="1"></button>
+          <button class="btn press" data-choice="2"></button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="layer">Make <b>one layer of 20</b> cubes.</li>
+          <li data-challenge="stack">Stack a cuboid with a volume of <b>40 cm³</b>.</li>
+          <li data-challenge="cubes">Build every cube in the <b>Cube numbers</b> table.</li>
+          <li data-challenge="guess">Guess <b>exactly</b> how many cubes fill a box.</li>
+          <li data-challenge="meter">Fill a <b>1-meter cube</b> with 1-cm cubes.</li>
+          <li data-challenge="quiz">Answer all <b>4 questions</b> in Try it.</li>
+          <li data-challenge="parts">Tap the <b>length</b>, <b>breadth</b>, <b>height</b>, and a cube. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--blue)">Fast facts</span></h2>
+        <ul class="facts">
+          <li><b>Volume of a cuboid = length × breadth × height.</b></li>
+          <li>Length × breadth tells you the cubes in <b>one layer</b>. The height tells you <b>how many layers</b>.</li>
+          <li>A cube’s edges are all equal, so its volume is <b>edge × edge × edge</b>.</li>
+          <li>A cube with 1-cm edges takes up <b>1 cubic centimeter</b> (1 cm³). A cube with 1-m edges takes up <b>1 cubic meter</b> (1 m³).</li>
+          <li>1 m³ = <b>1,000,000 cm³</b>, because 1 m = 100 cm, and 100 × 100 × 100 = 1,000,000.</li>
+          <li>The ³ in cm³ means three lengths multiplied: length, breadth, and height.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/cuboidvolume.js"></script>
+</body>
+</html>

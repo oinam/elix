@@ -74,9 +74,13 @@ index.html               Home: what ELIx is (after ELI5), and a card for each ag
                          each theme page naming the book's chapter: index.html (themes),
                          measurement.html (Chapter 8: Volume of Cubes and Cuboids), and
                          topics/<name>.html. Plan, and what's decided: docs/mathematics.md.
-                         Topics: cube-builder (topic id cubebuilder; unit cubes that snap
-                         and fall, colored by layer, the book's solids drawn on dots).
-                         The rest of Chapter 8 shows as "Coming next"
+                         Topics: cube-builder (cubebuilder; unit cubes that snap and fall,
+                         colored by layer, the book's solids drawn on dots), dot-paper
+                         (cubeviews; a live isometric drawing and top, front, and side
+                         views, red arrows that fly the camera to each view, drawing on
+                         dots, building from views), and layer-by-layer (cuboidvolume;
+                         sliders stack 1-cm layers, fill a box, a 1-meter cube). Lesson 4
+                         (volume of a liquid) is "Coming next" until it's scanned
 _redirects               Old /science/, /topics/, and /organisms/ links go to their
                          new homes under /10/science/ (301)
 css/style.css            All styles, shared by every page
@@ -164,6 +168,10 @@ js/progress.js           Stars per topic in localStorage; showStars() fills the 
                          ozone; 100 bits of air), water (100 cups; water cycle and a well),
                          farming (erosion), pollution (clean up a town; buried trash),
                          global-warming (the gas blanket; ice and sea), and recycling
+js/cubes.js              Unit cubes for the Measurement pages: createCubeBoard() (tap to
+                         add or take away; cubes snap and can't float), isoSvg() (the
+                         book's dot-paper drawing), views() and viewSvg() (top, front,
+                         side on squared paper), shapeKey() (same solid in any of 24 turns)
 js/<name>.js             That page's models, animation, and controls
 ```
 

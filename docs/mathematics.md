@@ -1,6 +1,6 @@
 # Mathematics (ELI10)
 
-The plan for the Mathematics book. The cube builder (Lesson 1) is live, as the pilot (2026-12-05); the other lessons wait on it.
+The plan for the Mathematics book. Chapter 8’s Lessons 1 to 3 are live (2026-12-05): the cube builder, dot paper and views, and layer by layer. Lesson 4 waits for its pages.
 
 Her school teaches mathematics in the Singapore style. The first scan is `tmp/books/Mathematics - Chapter-8 Volume of Cubes and Cuboids.pdf` (book pages 147 to 163, 18 pages with the cover; pages 150 and 151 were scanned later and merged in). Lesson 4 isn’t in the scan.
 
@@ -58,7 +58,7 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 ## How it would be built
 
 - Pages in `public/10/mathematics/`: `index.html` (the themes), `measurement.html` (its lessons, “Play now” or “Coming next”), and `topics/<name>.html`. The menu groups by theme, so later chapters on the same idea join the same page; each theme page names the book’s chapter too (“Volume of Cubes and Cuboids, Chapter 8 in your book”), so she can match it to her class.
-- One shared module, `js/cubes.js`: a snapping grid of unit cubes (add, remove, move, count, outline), used by all three pages. Views and the isometric drawing read from it.
+- One shared module, `js/cubes.js`: the cube board (add, take away, cubes that fall), the dot-paper drawing, the views, and the shape check. The cube builder and dot paper pages build on it; layer by layer uses its colors.
 - Topic ids unique across books: `cubebuilder`, `cubeviews`, `cuboidvolume`, `liquidvolume`.
 - The bookshelf card on `10/index.html` goes from “Coming next” to “Open it!”.
 
@@ -84,3 +84,12 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 - A solid counts as copied however it’s turned, stood up, or flipped over (all 24 turns). Only a true mirror image doesn’t count, and Elix says so.
 - The book’s solids are drawn as isometric pictures in the panel, from the same cells as the 3D check, so the picture and the build can’t disagree.
 - “Same cubes, new shape” is a 6-cube box: no Move tool, just take a cube away and put it somewhere else.
+
+## What Lessons 2 and 3 settled
+
+- **Views follow the book’s arrows.** The camera sits at the front right, so the front view looks along the board from the front-left arrow, and the side view from the right. Flying to a view uses a narrow lens from far away, so it looks nearly flat, the way a view is drawn.
+- **Dot paper accepts any orientation.** A cuboid drawn lying, standing, or end on counts, with or without its unit cubes drawn, anywhere on the paper. Lines snap only along the three cube directions.
+- **Building from views can have more than one answer.** The third puzzle’s views come from 6 cubes, but a 2 × 2 × 2 cube makes them too; Elix says so when she finds the other one.
+- **The sums come before the rule.** Layer by layer writes “5 × 4 = 20 in a layer” and “20 × 2 = 40” as she slides; the rule “length × breadth × height” sits under them, not in front.
+- **1 m³ is shown, not told.** A 1-meter frame beside a 1.4-meter child, filled with 1-cm cubes: a row of 100, a layer of 10,000, then layer on layer to 1,000,000.
+
