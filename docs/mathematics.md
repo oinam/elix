@@ -1,6 +1,6 @@
 # Mathematics (ELI10)
 
-A proposal, not yet built (2026-12-05). It waits for a decision on the questions at the end.
+The plan for the Mathematics book. The cube builder (Lesson 1) is live, as the pilot (2026-12-05); the other lessons wait on it.
 
 Her school teaches mathematics in the Singapore style. The first scan is `tmp/books/Mathematics - Chapter-8 Volume of Cubes and Cuboids.pdf` (book pages 147 to 163, 18 pages with the cover; pages 150 and 151 were scanned later and merged in). Lesson 4 isn’t in the scan.
 
@@ -29,10 +29,10 @@ Big Idea (the book’s): the volume of a cuboid is the product of its length, br
 
 ### 1. Cube builder (Lesson 1: Volume of a Solid)
 
-- First, “which takes up more space?”: a watermelon or an orange, a balloon or a tennis ball, a jam jar or a shoe box. She drags each pair into a box; the one that’s full first had more volume.
-- Then a table of unit cubes. Tap a face to add a cube there, tap a cube to take it away. The counter says “6 cubes = 6 cubic units”.
+- First, “which takes up more space?”: a watermelon or an orange, a tennis ball or a balloon, a shoe box or a jam jar, a juice can or a soccer ball. Tap the bigger one.
+- Then a table of unit cubes. Tap a face to add a cube there, tap a cube to take it away. The counter says “6 cubic units”, and the panel adds it up layer by layer.
 - Build the book’s Solids A to D from a picture, and the page checks it (any turn of the right shape counts). Then line them up from greatest to least volume (the book’s Try 2A): the shelf only accepts the right order.
-- **Same volume, new shape**: start with 6 cubes and only the move tool (no add, no remove). Every shape she makes says 6 cubic units. That’s the idea: volume is how many, not what shape.
+- **Same volume, new shape**: a box of only 6 cubes. Every shape she makes says 6 cubic units. That’s the idea: volume is how many, not what shape.
 - Tap-to-learn on a cube: face (6, all squares), edge (12, all equal), corner (vertex, 8).
 
 ### 2. Dot paper and views (Lesson 2: Drawing Cubes and Cuboids)
@@ -76,6 +76,11 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 - The menu groups by theme (Measurement), and names Chapter 8 beside it (2026-12-05).
 - Lesson 4 (Volume of a Liquid, book page 164 on) comes later, after Lessons 1 to 3; it shows as “Coming next” until then (2026-12-05).
 
-## Open questions
+- The cube builder goes first, as the pilot, the way Election day was for Social Science (2026-12-05). It’s live at `10/mathematics/topics/cube-builder.html`.
 
-1. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
+## What the pilot settled
+
+- Cubes snap face to face, and can’t float: take one out from under others and they drop. Each layer has its own color, and the panel adds the layers up (4 + 2 = 6 cubic units), which leads into Lesson 3.
+- A solid counts as copied however it’s turned, stood up, or flipped over (all 24 turns). Only a true mirror image doesn’t count, and Elix says so.
+- The book’s solids are drawn as isometric pictures in the panel, from the same cells as the 3D check, so the picture and the build can’t disagree.
+- “Same cubes, new shape” is a 6-cube box: no Move tool, just take a cube away and put it somewhere else.

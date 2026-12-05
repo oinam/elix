@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measurement · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="index.html" aria-label="Back to Mathematics">←<span class="wide-only">&nbsp;Mathematics</span></a>
+      <h1><span aria-hidden="true">📏 </span>Measurement</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic big-questions chunky">
+      <h2>Big questions</h2>
+      <ul class="facts">
+        <li>What is <b>volume</b>?</li>
+        <li>How do you draw a solid on flat paper?</li>
+        <li>Why is the volume of a cuboid its <b>length × breadth × height</b>?</li>
+      </ul>
+    </section>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--yellow)">Chapter 8 in your book</p>
+      <h2>Volume of Cubes and Cuboids</h2>
+      <p>The big idea: the volume of a cuboid is its length × breadth × height. Build your way there.</p>
+
+      <div class="cards">
+        <a class="card chunky" href="topics/cube-builder.html">
+          <span class="pill live">Play now!</span>
+          <span class="tile" style="--tile: var(--teal)" aria-hidden="true">🧊</span>
+          <h3>Cube builder</h3>
+          <p>Build solids from unit cubes, and count how much space they take up.</p>
+          <span class="pill stars" id="stars-cubebuilder" hidden></span>
+        </a>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--purple)" aria-hidden="true">✏️</span>
+          <h3>Dot paper and views</h3>
+          <p>Draw solids on dot paper, and see them from the top, front, and side.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--pink)" aria-hidden="true">🍰</span>
+          <h3>Layer by layer</h3>
+          <p>Stack layers of cubes, and find the rule for a cuboid’s volume.</p>
+        </div>
+        <div class="card chunky soon">
+          <span class="pill">Coming next</span>
+          <span class="tile" style="--tile: var(--blue)" aria-hidden="true">💧</span>
+          <h3>Volume of a liquid</h3>
+          <p>Pour water into a tank, and measure it.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const elix = createMascot(document.getElementById('mascot'));
+    elix.say(showStars() ? 'Welcome back! Can you get every star?' : 'This chapter is all about volume: how much space things take up!', { ms: 0 });
+  </script>
+</body>
+</html>

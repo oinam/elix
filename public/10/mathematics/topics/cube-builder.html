@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cube builder · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../css/style.css">
+  <script src="../../../js/theme.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js",
+        "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="../../../js/preload.js"></script>
+</head>
+<body>
+  <div class="explorer">
+    <header class="topbar">
+      <a class="back press" href="../measurement.html" aria-label="Back to Measurement">←<span class="wide-only">&nbsp;Measurement</span></a>
+      <h1><span class="wide-only" aria-hidden="true">🧊 </span>Cube builder</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <main class="stage chunky has-counter cubebuilder-stage" id="stage">
+      <div class="hint" id="hint">Tap the board or a cube to add one · Drag to turn</div>
+      <div class="counter" id="volume" aria-live="polite"></div>
+      <div class="info chunky" id="info" hidden>
+        <button class="close" id="info-close" aria-label="Close">×</button>
+        <h3 id="info-title"></h3>
+        <p id="info-text"></p>
+        <p class="found" id="info-found"></p>
+      </div>
+      <div class="mascot-dock" id="mascot"></div>
+    </main>
+
+    <aside class="panel">
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--teal)">Build</span></h2>
+        <div class="buttons">
+          <button class="btn press" data-tool="add" aria-pressed="true">🧊 Add</button>
+          <button class="btn press" data-tool="remove" aria-pressed="false">✋ Take away</button>
+          <button class="btn press" id="clear">🧹 Clear</button>
+          <button class="btn press" id="labels" aria-pressed="false">🏷️ Labels</button>
+          <button class="btn press" id="pause" aria-pressed="false">⏸️ Pause</button>
+          <button class="btn press" id="reset">🎥 Reset view</button>
+        </div>
+        <p class="sub">Count it layer by layer</p>
+        <p class="cubebuilder-layers" id="layers" aria-live="polite"></p>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--orange)">Which takes up more space?</span> <span class="count" id="space-count"></span></h2>
+        <div class="buttons">
+          <button class="btn big press" data-pick="a"></button>
+          <button class="btn big press" data-pick="b"></button>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--purple)">Copy a solid</span></h2>
+        <p class="sub">Build each one on the board. Turn it any way you like.</p>
+        <div class="cubebuilder-solids">
+          <div class="cubebuilder-solid" data-solid="A" data-copy="A"><span>Solid A</span></div>
+          <div class="cubebuilder-solid" data-solid="B" data-copy="B"><span>Solid B</span></div>
+          <div class="cubebuilder-solid" data-solid="C" data-copy="C"><span>Solid C</span></div>
+          <div class="cubebuilder-solid" data-solid="D" data-copy="D"><span>Solid D</span></div>
+        </div>
+        <div id="explain" hidden>
+          <p class="sub">How did you find its volume?</p>
+          <div class="buttons">
+            <button class="btn press" data-explain="one">☝️ I counted them one by one</button>
+            <button class="btn press" data-explain="layers">🍰 I counted each layer, then added</button>
+            <button class="btn press" data-explain="knew">💡 I just knew!</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--green)">Line them up</span></h2>
+        <p class="sub">From the greatest volume to the least.</p>
+        <div class="cubebuilder-solids">
+          <button class="cubebuilder-solid press" data-solid="A" data-order="A"><span>A</span></button>
+          <button class="cubebuilder-solid press" data-solid="B" data-order="B"><span>B</span></button>
+          <button class="cubebuilder-solid press" data-solid="C" data-order="C"><span>C</span></button>
+          <button class="cubebuilder-solid press" data-solid="D" data-order="D"><span>D</span></button>
+        </div>
+        <p class="cubebuilder-shelf" id="shelf" aria-live="polite"></p>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--pink)">Same cubes, new shape</span></h2>
+        <p class="sub">Only 6 cubes. Make three different shapes. <span id="six-left"></span></p>
+        <div class="buttons">
+          <button class="btn big press" id="six" aria-pressed="false">🎲 Only 6 cubes</button>
+        </div>
+        <p class="riddle" id="six-count" hidden></p>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--yellow)">Try this!</span> <span class="count" id="try-count"></span></h2>
+        <ul class="try">
+          <li data-challenge="space">Answer all 4 <b>Which takes up more space?</b> questions.</li>
+          <li data-challenge="build">Build a solid with <b>10 cubes</b>. What is its volume?</li>
+          <li data-challenge="tower">Stack a <b>tower 5 cubes tall</b>.</li>
+          <li data-challenge="copy">Copy all <b>4 solids</b>, A to D.</li>
+          <li data-challenge="explain">Tell Elix <b>how you found</b> a volume.</li>
+          <li data-challenge="order">Line the solids up from the <b>greatest volume</b> to the least.</li>
+          <li data-challenge="same">With <b>only 6 cubes</b>, make 3 different shapes.</li>
+          <li data-challenge="parts">Tap the big cube’s <b>face, edge, and corner</b>. <span id="parts-count"></span></li>
+        </ul>
+        <button class="link-btn" id="reset-stars">Start over</button>
+      </section>
+
+      <section class="chunky">
+        <h2><span class="wavy" style="--wave: var(--blue)">Fast facts</span></h2>
+        <ul class="facts">
+          <li>The <b>volume</b> of a solid is the amount of space it takes up.</li>
+          <li>A <b>unit cube</b> has every edge 1 unit long. Its volume is <b>1 cubic unit</b>.</li>
+          <li>Count the unit cubes in a solid, and you know its volume.</li>
+          <li>The same cubes can make lots of shapes, and the volume stays the same.</li>
+          <li>A cube has <b>6 faces</b>, <b>12 edges</b>, and <b>8 corners</b> (vertices).</li>
+          <li>A <b>cuboid</b> is a box shape with 6 rectangle faces, like a brick or a shoe box. A cube is a cuboid with all its edges equal.</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="../../../js/cubebuilder.js"></script>
+</body>
+</html>

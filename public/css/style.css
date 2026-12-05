@@ -1625,6 +1625,33 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--accent); cu
   .clues-chip { font-size: .95rem; padding: 6px 10px; }
 }
 
+/* ---------- Cube builder (Mathematics, Measurement) ---------- */
+
+.cubebuilder-layers { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 2; }
+.cubebuilder-swatch {
+  display: inline-block; min-width: 2em; padding: 0 8px; border-radius: 10px;
+  border: 2px solid var(--ink); background: var(--swatch); color: var(--pill-ink);
+  text-align: center; line-height: 1.5;
+}
+.cubebuilder-solids { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cubebuilder-solid {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px;
+  min-height: 96px; padding: 8px 4px; border-radius: 14px;
+  border: var(--line) solid var(--ink); background: var(--surface-2); color: var(--text);
+  font: inherit; font-weight: 800; font-size: .95rem;
+}
+button.cubebuilder-solid { cursor: pointer; }
+.cubebuilder-solid:disabled { opacity: .35; cursor: default; transform: none; }
+.cubebuilder-solid.solved { background: var(--green); color: var(--pill-ink); }
+.cubebuilder-solid.solved span::after { content: " ✓"; }
+.cubebuilder-iso { width: 100%; max-height: 64px; flex: 1; }
+.cubebuilder-iso polygon { stroke: var(--ink); stroke-width: .05; stroke-linejoin: round; }
+.cubebuilder-stage.has-counter .hint { max-width: calc(100% - 210px); }
+@media (max-width: 600px) {
+  .cubebuilder-stage.has-counter .hint { top: 64px; max-width: none; }
+}
+.cubebuilder-shelf { margin: 12px 0 0; font-weight: 800; white-space: pre-wrap; }
+
 /* ---------- Mascot ---------- */
 
 .mascot-dock {

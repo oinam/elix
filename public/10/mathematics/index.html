@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematics · ELIx</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/style.css">
+  <script src="../../js/theme.js"></script>
+</head>
+<body>
+  <main class="home menu">
+    <header class="topbar">
+      <a class="back press" href="../" aria-label="Back to Books">←<span class="wide-only">&nbsp;Books</span></a>
+      <h1><span aria-hidden="true">➗ </span>Mathematics</h1>
+      <button class="theme-toggle press" data-theme-toggle></button>
+    </header>
+
+    <div class="menu-mascot" id="mascot"></div>
+
+    <section class="topic">
+      <p class="kicker wavy" style="--wave: var(--yellow)">📖 Themes</p>
+      <h2>Pick a theme.</h2>
+      <p>Each theme gathers the chapters about one big idea. More show up as new chapters get added.</p>
+
+      <div class="cards">
+        <a class="card chunky" href="measurement.html">
+          <span class="pill live">Play now!</span>
+          <span class="tile" style="--tile: var(--yellow)" aria-hidden="true">📏</span>
+          <h3>Measurement</h3>
+          <p>How much space a solid takes up: build it with cubes and count. Chapter 8 in your book.</p>
+          <span class="pill stars" data-topics="cubebuilder" hidden></span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Questions, ideas, or spotted a mistake? Email us at <a href="mailto:hi@oinam.com">hi@oinam.com</a>.</p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { createMascot } from '../../js/mascot.js';
+    import { showStars } from '../../js/progress.js';
+
+    const elix = createMascot(document.getElementById('mascot'));
+    elix.say(showStars() ? 'Welcome back! Ready for more?' : 'Pick a theme, and let’s play with numbers and shapes!', { ms: 0 });
+  </script>
+</body>
+</html>

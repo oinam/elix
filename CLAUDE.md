@@ -54,7 +54,7 @@ favicon.ico, favicon-*.png, apple-touch-icon.png, android-chrome-*.png
 oinam-logo.svg, oinam-logo-light.svg
                          The Oinam logo (dark mark, and the knockout version), from ~/dev/oinam.com
 index.html               Home: what ELIx is (after ELI5), and a card for each age (ELI10 so far)
-10/index.html            ELI10: the bookshelf (Science and Social Science; Mathematics coming)
+10/index.html            ELI10: the bookshelf (Science, Mathematics, and Social Science)
 10/science/index.html    Science: its units (Units 4 to 7). Back goes to /10/
 10/science/unit-4.html   Unit 4: Organization in Systems. Topic cards in the book's order,
                          "Play now" or "Coming next". Every topic page's Back goes here
@@ -70,6 +70,13 @@ index.html               Home: what ELIx is (after ELI5), and a card for each ag
                          vedic-village, janapadas, timeline (topic id historytimeline).
                          Each lesson's CSS is one block in style.css, its classes prefixed
                          with its topic id, placed before the Mascot section
+10/mathematics/          Mathematics (Singapore style; her school's book), grouped by theme,
+                         each theme page naming the book's chapter: index.html (themes),
+                         measurement.html (Chapter 8: Volume of Cubes and Cuboids), and
+                         topics/<name>.html. Plan, and what's decided: docs/mathematics.md.
+                         Topics: cube-builder (topic id cubebuilder; unit cubes that snap
+                         and fall, colored by layer, the book's solids drawn on dots).
+                         The rest of Chapter 8 shows as "Coming next"
 _redirects               Old /science/, /topics/, and /organisms/ links go to their
                          new homes under /10/science/ (301)
 css/style.css            All styles, shared by every page

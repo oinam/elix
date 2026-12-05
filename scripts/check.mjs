@@ -115,7 +115,8 @@ for (const f of menuPages) {
 
 // ---------- topics ----------
 
-const unitPages = html.filter((f) => /\/unit-\d+\.html$/.test(f));
+// A book's units (unit-5.html) or themes (measurement.html): every page in a book's folder but its index.
+const unitPages = html.filter((f) => /\/10\/[\w-]+\/(?!index\.html$)[\w-]+\.html$/.test(f));
 // Every data-topics list on a page (the ELI10 shelf has one per book).
 const listed = (f) => new Set([...source[f].matchAll(/data-topics="([^"]+)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean));
 const menus = ['index.html', '10/index.html'].map((p) => join(PUBLIC, p));
