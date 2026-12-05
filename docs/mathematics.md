@@ -74,8 +74,8 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 - 3D (Three.js) for this chapter (2026-12-05).
 - Pages 150 and 151 are scanned and merged into the chapter PDF (2026-12-05).
 - The menu groups by theme (Measurement), and names Chapter 8 beside it (2026-12-05).
+- Lesson 4 (Volume of a Liquid, book page 164 on) comes later, after Lessons 1 to 3; it shows as “Coming next” until then (2026-12-05).
 
 ## Open questions
 
-1. Lesson 4 (from book page 164): can it be scanned?
-2. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
+1. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
