@@ -69,9 +69,13 @@ Not in the scan. From the chapter opener (pouring water into a glass box), it’
 - Views show shape, not depth: different solids can give the same three views.
 - 1 m³ = 1,000,000 cm³ (not 100 or 1,000, the easy mistakes).
 
+## Decided
+
+- 3D (Three.js) for this chapter (2026-12-05).
+- Pages 150 and 151 are scanned and merged into the chapter PDF (2026-12-05).
+
 ## Open questions
 
-1. 3D for this chapter, as above? (2D SVG would be lighter, but cubes are the chapter.)
-2. Pages 150 and 151, and Lesson 4 (from page 164): can they be scanned?
-3. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
-4. The menu: “Chapter 8” as the book calls it, or grouped by theme (Measurement) for when other chapters come?
+1. Lesson 4 (from book page 164): can it be scanned?
+2. Three pages to start (Lessons 1 to 3), or the cube builder first as a pilot, the way Election day was for Social Science?
+3. The menu: “Chapter 8” as the book calls it, or grouped by theme (Measurement) for when other chapters come?
